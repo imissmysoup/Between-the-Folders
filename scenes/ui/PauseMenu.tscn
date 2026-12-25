@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ba3oumsx0i5pn"]
+
+[ext_resource type="Script" uid="uid://bbg7poflcy0kv" path="res://scripts/ui/PauseMenu.cs" id="1_vb6pq"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1519201046 node_paths=PackedStringArray("ResumeButton", "MainMenuButton")]
+process_mode = 3
+script = ExtResource("1_vb6pq")
+ResumeButton = NodePath("Panel/ResumeButton")
+MainMenuButton = NodePath("Panel/MainMenuButton")
+
+[node name="Panel" type="Panel" parent="." unique_id=1468986536]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ResumeButton" type="Button" parent="Panel" unique_id=187141354]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="MainMenuButton" type="Button" parent="Panel" unique_id=341585102]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0

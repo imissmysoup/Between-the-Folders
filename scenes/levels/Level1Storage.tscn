@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://c7oj3qbo58vdu"]
+
+[ext_resource type="Script" uid="uid://c8wkkbs0q8swt" path="res://scripts/levels/LevelController.cs" id="1_07w05"]
+[ext_resource type="PackedScene" uid="uid://cc44kbhkw5i6u" path="res://scenes/player/Player.tscn" id="2_nf787"]
+[ext_resource type="PackedScene" uid="uid://bv17vykanbhtn" path="res://scenes/ui/Hud.tscn" id="3_dv6aw"]
+[ext_resource type="PackedScene" uid="uid://ba3oumsx0i5pn" path="res://scenes/ui/PauseMenu.tscn" id="4_71f0s"]
+[ext_resource type="Script" uid="uid://bqcgxw2ahn0he" path="res://scripts/interactables/KeyPickup.cs" id="5_dv6aw"]
+[ext_resource type="Script" uid="uid://u5ixysmr753w" path="res://scripts/interactables/LockedDoor.cs" id="6_71f0s"]
+
+[sub_resource type="Environment" id="Environment_didx6"]
+background_mode = 1
+ambient_light_energy = 0.05
+
+[sub_resource type="BoxMesh" id="BoxMesh_1gnn7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_didx6"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_didx6"]
+size = Vector3(0.85, 2.1, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1gnn7"]
+size = Vector3(0.85, 2.1, 0.25)
+
+[node name="Level1Storage" type="Node3D" unique_id=1357836602]
+script = ExtResource("1_07w05")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=431593921]
+environment = SubResource("Environment_didx6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=929231115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+use_collision = true
+size = Vector3(10, 1, 10)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=171178169]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 4.5, -4.5)
+use_collision = true
+size = Vector3(10, 1, 10)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=607936242]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 4.5, 4.5)
+use_collision = true
+size = Vector3(10, 1, 10)
+
+[node name="Player" parent="." unique_id=1040990758 instance=ExtResource("2_nf787")]
+
+[node name="Hud" parent="." unique_id=105790112 instance=ExtResource("3_dv6aw")]
+
+[node name="PauseMenu" parent="." unique_id=1519201046 instance=ExtResource("4_71f0s")]
+
+[node name="TestKey" type="StaticBody3D" parent="." unique_id=984542891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4900744, 3.0741987)
+script = ExtResource("5_dv6aw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TestKey" unique_id=1965995354]
+mesh = SubResource("BoxMesh_1gnn7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestKey" unique_id=770434938]
+shape = SubResource("BoxShape3D_didx6")
+
+[node name="TestDoor" type="StaticBody3D" parent="." unique_id=729535779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.55, 3.065)
+script = ExtResource("6_71f0s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TestDoor" unique_id=1358579769]
+mesh = SubResource("BoxMesh_didx6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestDoor" unique_id=1153362005]
+shape = SubResource("BoxShape3D_1gnn7")

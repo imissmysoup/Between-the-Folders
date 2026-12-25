@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://bv17vykanbhtn"]
+
+[ext_resource type="Script" uid="uid://wq2akvxwlme4" path="res://scripts/ui/Hud.cs" id="1_emh6u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1gnn7"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Hud" type="CanvasLayer" unique_id=105790112 node_paths=PackedStringArray("RoomLabel", "PromptLabel", "FlashlightIcon", "NotePanel", "NoteTitle", "NoteBody", "CloseNoteButton")]
+script = ExtResource("1_emh6u")
+RoomLabel = NodePath("RoomLabel")
+PromptLabel = NodePath("PromptLabel")
+FlashlightIcon = NodePath("FlashlightIcon")
+NotePanel = NodePath("NotePanel")
+NoteTitle = NodePath("NotePanel/NoteTitle")
+NoteBody = NodePath("NotePanel/NoteBody")
+CloseNoteButton = NodePath("NotePanel/CloseNoteButton")
+
+[node name="RoomLabel" type="Label" parent="." unique_id=2118847110]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Storage Room"
+
+[node name="Crosshair" type="Panel" parent="." unique_id=1101648938]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1gnn7")
+
+[node name="PromptLabel" type="Label" parent="." unique_id=1201785314]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="FlashlightIcon" type="TextureRect" parent="." unique_id=120630352]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="NotePanel" type="Panel" parent="." unique_id=1374404302]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NoteTitle" type="Label" parent="NotePanel" unique_id=688064636]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="NoteBody" type="RichTextLabel" parent="NotePanel" unique_id=1015072838]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CloseNoteButton" type="Button" parent="NotePanel" unique_id=504736254]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
