@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://h7cry20lvsyr"]
+
+[ext_resource type="Script" uid="uid://613kht6o8e3k" path="res://scripts/interactables/Drawer.cs" id="1_2lb16"]
+[ext_resource type="PackedScene" uid="uid://ddspsgtjwwfgh" path="res://assets/models/laci.glb" id="2_j3qtm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r7iy7"]
+size = Vector3(0.515957, 0.20111084, 0.033775806)
+
+[node name="DrawerUnit" type="StaticBody3D" unique_id=805616572]
+script = ExtResource("1_2lb16")
+
+[node name="FrontCollider" type="CollisionShape3D" parent="." unique_id=496448832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0001449585, 0.63786674, 0.33701777)
+shape = SubResource("BoxShape3D_r7iy7")
+
+[node name="laci" parent="." unique_id=555309051 instance=ExtResource("2_j3qtm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54555106, 0.050056458)

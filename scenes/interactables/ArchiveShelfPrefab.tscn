@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bhptwu011k072"]
+
+[ext_resource type="PackedScene" uid="uid://m8mawoyupk72" path="res://assets/models/rak_arsip.glb" id="1_5kmew"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5kmew"]
+size = Vector3(1.184851, 0.04244384, 0.392128)
+
+[node name="ArchiveShelfPrefab" type="Node3D" unique_id=2090214841]
+
+[node name="rak_arsip" parent="." unique_id=1653321056 instance=ExtResource("1_5kmew")]
+
+[node name="partition" type="CollisionShape3D" parent="." unique_id=556196728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.02, 0.008)
+shape = SubResource("BoxShape3D_5kmew")
+
+[node name="partition2" type="CollisionShape3D" parent="." unique_id=836907425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.54, 0.008)
+shape = SubResource("BoxShape3D_5kmew")
+
+[node name="partition3" type="CollisionShape3D" parent="." unique_id=1625782140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, 0.008)
+shape = SubResource("BoxShape3D_5kmew")
+
+[node name="partition4" type="CollisionShape3D" parent="." unique_id=828091822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0.008)
+shape = SubResource("BoxShape3D_5kmew")
+
+[node name="partition5" type="CollisionShape3D" parent="." unique_id=1381441631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.682209e-07, 0.099999994, 0.00786081)
+shape = SubResource("BoxShape3D_5kmew")

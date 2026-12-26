@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cenifxnq62oaj"]
+
+[ext_resource type="PackedScene" uid="uid://d1e1rihki55a1" path="res://assets/models/kunci.glb" id="1_2a5l1"]
+[ext_resource type="Script" uid="uid://bqcgxw2ahn0he" path="res://scripts/interactables/KeyPickup.cs" id="1_matad"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_matad"]
+size = Vector3(0.08, 0.023, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hovp0"]
+size = Vector3(0.035288088, 0.023, 0.10942676)
+
+[node name="KeyPrefab" type="StaticBody3D" unique_id=1801030100]
+script = ExtResource("1_matad")
+
+[node name="kunci" parent="." unique_id=512657220 instance=ExtResource("1_2a5l1")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1302185266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008076191, -0.05143547)
+shape = SubResource("BoxShape3D_matad")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=281525331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01045166, 0.008076191, 0.04353857)
+shape = SubResource("BoxShape3D_hovp0")

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bdkm685qahox1"]
+
+[ext_resource type="PackedScene" uid="uid://oopjkoi5rauu" path="res://assets/models/brankas_bodi.glb" id="1_d62qe"]
+[ext_resource type="Script" uid="uid://b3df6ia6kmwax" path="res://scripts/interactables/SafeBox.cs" id="2_jgwy2"]
+[ext_resource type="PackedScene" uid="uid://cmunpubq3mdly" path="res://assets/models/brankas_pintu.glb" id="3_l3e8d"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jy7tr"]
+size = Vector3(0.50146484, 0.53356934, 0.09655762)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8mxh"]
+size = Vector3(0.54375243, 0.045181274, 0.60491943)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ayxdh"]
+size = Vector3(0.54375243, 0.045181274, 0.60491943)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cs0tf"]
+size = Vector3(0.54375243, 0.045181274, 0.60491943)
+
+[node name="SafeBoxPrefab" type="StaticBody3D" unique_id=125250462]
+
+[node name="brankas_bodi" parent="." unique_id=813950735 instance=ExtResource("1_d62qe")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -0.42431945, 0)
+
+[node name="PintuSafe" type="StaticBody3D" parent="." unique_id=1588218402]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.25, -0.065, 0.255)
+script = ExtResource("2_jgwy2")
+
+[node name="brankas_pintu" parent="PintuSafe" unique_id=1388326091 instance=ExtResource("3_l3e8d")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PintuSafe" unique_id=27116964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0, 0)
+shape = SubResource("BoxShape3D_jy7tr")
+
+[node name="top" type="CollisionShape3D" parent="." unique_id=1135192035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00026988983, 0.23361969, 0.00015258789)
+shape = SubResource("BoxShape3D_v8mxh")
+
+[node name="bottom" type="CollisionShape3D" parent="." unique_id=1101506729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36112458, 0)
+shape = SubResource("BoxShape3D_v8mxh")
+
+[node name="wall" type="CollisionShape3D" parent="." unique_id=405246989]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -1.2189531e-08, -0.0643172, -0.2788639)
+shape = SubResource("BoxShape3D_ayxdh")
+
+[node name="wall2" type="CollisionShape3D" parent="." unique_id=547198998]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 1.2181786e-08, -0.0643172, 0.278687)
+shape = SubResource("BoxShape3D_cs0tf")
+
+[node name="wall3" type="CollisionShape3D" parent="." unique_id=1676650599]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 0.24803412, -0.0643172, -0.0017943382)
+shape = SubResource("BoxShape3D_cs0tf")

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c42p3jkr2m7fe"]
+
+[ext_resource type="PackedScene" uid="uid://cv4m3e0vegkak" path="res://assets/models/bingkai_foto.glb" id="1_bqhlj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_didx6"]
+size = Vector3(0.64, 0.5, 0.045)
+
+[node name="PhotoFramePrefab" type="StaticBody3D" unique_id=342304226]
+
+[node name="bingkai_foto" parent="." unique_id=625212069 instance=ExtResource("1_bqhlj")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1722162564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.022)
+shape = SubResource("BoxShape3D_didx6")

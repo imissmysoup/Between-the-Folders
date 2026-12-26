@@ -30,6 +30,10 @@ window/stretch/aspect="expand"
 
 project/assembly_name="Between the Folders"
 
+[filesystem]
+
+import/blender/enabled=false
+
 [input]
 
 move_forward={
