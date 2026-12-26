@@ -6,6 +6,11 @@
 [ext_resource type="PackedScene" uid="uid://ba3oumsx0i5pn" path="res://scenes/ui/PauseMenu.tscn" id="4_71f0s"]
 [ext_resource type="Script" uid="uid://bqcgxw2ahn0he" path="res://scripts/interactables/KeyPickup.cs" id="5_dv6aw"]
 [ext_resource type="Script" uid="uid://u5ixysmr753w" path="res://scripts/interactables/LockedDoor.cs" id="6_71f0s"]
+[ext_resource type="Script" uid="uid://co8srh0hhfk8y" path="res://scripts/interactables/NoteItem.cs" id="7_bf2ln"]
+[ext_resource type="Script" uid="uid://613kht6o8e3k" path="res://scripts/interactables/Drawer.cs" id="7_wx1oi"]
+[ext_resource type="Script" uid="uid://hsm4mw22ljna" path="res://scripts/interactables/PhotoSequencePuzzle.cs" id="9_cu0by"]
+[ext_resource type="Script" uid="uid://c86wdwhp3m7sw" path="res://scripts/interactables/SequenceSwitch.cs" id="10_ihwdb"]
+[ext_resource type="Script" uid="uid://b3df6ia6kmwax" path="res://scripts/interactables/SafeBox.cs" id="11_b51en"]
 
 [sub_resource type="Environment" id="Environment_didx6"]
 background_mode = 1
@@ -20,6 +25,46 @@ size = Vector3(0.85, 2.1, 0.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1gnn7"]
 size = Vector3(0.85, 2.1, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_71f0s"]
+size = Vector3(0.25, 2.3, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bf2ln"]
+size = Vector3(0.25, 2.3, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q2nm5"]
+size = Vector3(0.6, 0.06, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ban8"]
+size = Vector3(0.6, 0.06, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1l6rk"]
+size = Vector3(0.21, 0.01, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q2nm5"]
+size = Vector3(0.21, 0.05, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pfqoc"]
+size = Vector3(0.5, 0.4, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w2kim"]
+size = Vector3(0.5, 0.4, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w2kim"]
+size = Vector3(0.25, 0.25, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ugmbt"]
+size = Vector3(0.25, 0.25, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ihwdb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b51en"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_b51en"]
+size = Vector3(0.1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ja6yf"]
+size = Vector3(0.1, 1, 1)
 
 [node name="Level1Storage" type="Node3D" unique_id=1357836602]
 script = ExtResource("1_07w05")
@@ -63,7 +108,109 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.55, 3.065)
 script = ExtResource("6_71f0s")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="TestDoor" unique_id=1358579769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.425, 0, 0)
 mesh = SubResource("BoxMesh_didx6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TestDoor" unique_id=1153362005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.425, 0, 0)
 shape = SubResource("BoxShape3D_1gnn7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="TestDoor" unique_id=1781196848]
+mesh = SubResource("BoxMesh_71f0s")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="TestDoor" unique_id=1147770138]
+shape = SubResource("BoxShape3D_bf2ln")
+
+[node name="TestDrawer" type="StaticBody3D" parent="." unique_id=2042852580]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7134159, 0, 3.082828)
+script = ExtResource("7_wx1oi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TestDrawer" unique_id=283471609]
+mesh = SubResource("BoxMesh_q2nm5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestDrawer" unique_id=1715672881]
+shape = SubResource("BoxShape3D_8ban8")
+
+[node name="TestNote" type="StaticBody3D" parent="TestDrawer" unique_id=1425707928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+script = ExtResource("7_bf2ln")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TestDrawer/TestNote" unique_id=2045300996]
+mesh = SubResource("BoxMesh_1l6rk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestDrawer/TestNote" unique_id=1428764731]
+shape = SubResource("BoxShape3D_q2nm5")
+
+[node name="PhotoPuzzle" type="Node3D" parent="." unique_id=1476773434 node_paths=PackedStringArray("RewardObject")]
+script = ExtResource("9_cu0by")
+RewardObject = NodePath("Key3")
+
+[node name="Photo1" type="StaticBody3D" parent="PhotoPuzzle" unique_id=1193267874 node_paths=PackedStringArray("PuzzleManager")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.532, 1.654, -3.9)
+script = ExtResource("10_ihwdb")
+PuzzleManager = NodePath("..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PhotoPuzzle/Photo1" unique_id=152341559]
+mesh = SubResource("BoxMesh_pfqoc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PhotoPuzzle/Photo1" unique_id=1293199562]
+shape = SubResource("BoxShape3D_w2kim")
+
+[node name="Photo2" type="StaticBody3D" parent="PhotoPuzzle" unique_id=838449731 node_paths=PackedStringArray("PuzzleManager")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -3.9)
+script = ExtResource("10_ihwdb")
+PuzzleManager = NodePath("..")
+SwitchId = 2
+ItemLabel = "Photo #2"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PhotoPuzzle/Photo2" unique_id=823344636]
+mesh = SubResource("BoxMesh_pfqoc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PhotoPuzzle/Photo2" unique_id=1927759946]
+shape = SubResource("BoxShape3D_w2kim")
+
+[node name="Photo3" type="StaticBody3D" parent="PhotoPuzzle" unique_id=858255112 node_paths=PackedStringArray("PuzzleManager")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.65, -3.9)
+script = ExtResource("10_ihwdb")
+PuzzleManager = NodePath("..")
+SwitchId = 3
+ItemLabel = "Photo #3"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PhotoPuzzle/Photo3" unique_id=726575049]
+mesh = SubResource("BoxMesh_pfqoc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PhotoPuzzle/Photo3" unique_id=377201856]
+shape = SubResource("BoxShape3D_w2kim")
+
+[node name="Key3" type="StaticBody3D" parent="PhotoPuzzle" unique_id=1137888426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.72682)
+script = ExtResource("5_dv6aw")
+KeyId = "key_3"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PhotoPuzzle/Key3" unique_id=1603925829]
+mesh = SubResource("BoxMesh_w2kim")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PhotoPuzzle/Key3" unique_id=836137711]
+shape = SubResource("BoxShape3D_ugmbt")
+
+[node name="TestSafe" type="StaticBody3D" parent="." unique_id=512287346 node_paths=PackedStringArray("DoorPivot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3319345, 0, 0)
+script = ExtResource("11_b51en")
+DoorPivot = NodePath("Engsel Pintu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TestSafe" unique_id=198899832]
+mesh = SubResource("BoxMesh_ihwdb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestSafe" unique_id=1992608639]
+shape = SubResource("BoxShape3D_b51en")
+
+[node name="Engsel Pintu" type="StaticBody3D" parent="TestSafe" unique_id=147719723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0.5)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="TestSafe/Engsel Pintu" unique_id=64430175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0, -0.5)
+mesh = SubResource("BoxMesh_b51en")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="TestSafe/Engsel Pintu" unique_id=644453214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0, -0.5)
+shape = SubResource("BoxShape3D_ja6yf")

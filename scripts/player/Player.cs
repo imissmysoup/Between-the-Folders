@@ -86,7 +86,9 @@ public partial class Player : CharacterBody3D
 			velocity.Y -= _gravity * dt;
 
 		float currentSpeed = GetCurrentSpeed();
-		Vector2 inputDir = Input.GetVector("move_left", "move_right", "move_forward", "move_backward");
+		Vector2 inputDir = Input.MouseMode == Input.MouseModeEnum.Captured
+			? Input.GetVector("move_left", "move_right", "move_forward", "move_backward")
+			: Vector2.Zero;
 		Vector3 direction = (Transform.Basis * new Vector3(inputDir.X, 0f, inputDir.Y)).Normalized();
 
 		if (direction != Vector3.Zero)

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://baqhsrhkoxad7"]
+
+[ext_resource type="Script" uid="uid://ktklq4si3ow7" path="res://scripts/ui/EndScreen.cs" id="1_1ad5n"]
+
+[node name="EndScreen" type="Control" unique_id=705495006 node_paths=PackedStringArray("PlayAgainButton", "MainMenuButton")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1ad5n")
+PlayAgainButton = NodePath("VBoxContainer/PlayAgainButton")
+MainMenuButton = NodePath("VBoxContainer/MainMenuButton")
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=136632372]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.050543427, 0.050543427, 0.05054342, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1453193930]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=2090029264]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "Keluar dari Arsip"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=1279688795]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Kamu berhasil membuka pintu utama dan lolos dari gedung arsip."
+horizontal_alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="VBoxContainer" unique_id=870242337]
+layout_mode = 2
+text = "Main Lagi"
+
+[node name="MainMenuButton" type="Button" parent="VBoxContainer" unique_id=33998853]
+layout_mode = 2
+text = "Menu Utama"

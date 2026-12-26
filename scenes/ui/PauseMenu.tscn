@@ -5,19 +5,35 @@
 [node name="PauseMenu" type="CanvasLayer" unique_id=1519201046 node_paths=PackedStringArray("ResumeButton", "MainMenuButton")]
 process_mode = 3
 script = ExtResource("1_vb6pq")
-ResumeButton = NodePath("Panel/ResumeButton")
-MainMenuButton = NodePath("Panel/MainMenuButton")
+ResumeButton = NodePath("Panel/VBoxContainer/ResumeButton")
+MainMenuButton = NodePath("Panel/VBoxContainer/MainMenuButton")
+MainMenuScenePath = "uid://cmae6xwgrrvlu"
 
 [node name="Panel" type="Panel" parent="." unique_id=1468986536]
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="ResumeButton" type="Button" parent="Panel" unique_id=187141354]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=905182765]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -54.5
+offset_top = -33.0
+offset_right = 54.5
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="MainMenuButton" type="Button" parent="Panel" unique_id=341585102]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+[node name="ResumeButton" type="Button" parent="Panel/VBoxContainer" unique_id=187141354]
+layout_mode = 2
+text = "Lanjutkan"
+
+[node name="MainMenuButton" type="Button" parent="Panel/VBoxContainer" unique_id=341585102]
+layout_mode = 2
+text = "Menu Utama"
