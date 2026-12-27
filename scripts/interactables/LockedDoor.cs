@@ -12,6 +12,7 @@ public partial class LockedDoor : Interactable
 	[Export] public Node3D HandlePivot { get; set; }
 	[Export] public AudioStreamPlayer3D LockedAudio { get; set; }
 	[Export] public AudioStreamPlayer3D OpenAudio { get; set; }
+	[Export] public AudioStreamPlayer3D CloseAudio { get; set; }
 
 	private bool _isUnlocked = false;
 	private bool _isOpen = false;
@@ -25,6 +26,7 @@ public partial class LockedDoor : Interactable
 		HandlePivot ??= GetNodeOrNull<Node3D>("gagang_pintu");
 		LockedAudio ??= GetNodeOrNull<AudioStreamPlayer3D>("LockedAudio");
 		OpenAudio ??= GetNodeOrNull<AudioStreamPlayer3D>("OpenAudio");
+		CloseAudio ??= GetNodeOrNull<AudioStreamPlayer3D>("CloseAudio");
 	}
 
 	public override string GetPrompt(Player player)
@@ -58,8 +60,9 @@ public partial class LockedDoor : Interactable
 		_isMoving = true;
 		_isOpen = !_isOpen;
 
-		if (OpenAudio != null && OpenAudio.Stream != null)
-			OpenAudio.Play();
+		AudioStreamPlayer3D doorSfx = _isOpen ? OpenAudio : (CloseAudio ?? OpenAudio);
+		if (doorSfx != null && doorSfx.Stream != null)
+			doorSfx.Play();
 
 		// Animasi gagang ditekan turun lalu kembali saat pintu berayun
 		if (HandlePivot != null)

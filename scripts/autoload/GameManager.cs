@@ -177,4 +177,19 @@ public partial class GameManager : Node
 		if (!string.IsNullOrEmpty(message))
 			EmitSignal(SignalName.FeedbackMessageRequested, message);
 	}
+	
+	public void PlayOneShotSfx(AudioStream stream, float volumeDb = 0f, float pitchMin = 0.95f, float pitchMax = 1.05f)
+	{
+		if (stream == null) return;
+
+		AudioStreamPlayer player = new()
+		{
+			Stream = stream,
+			VolumeDb = volumeDb,
+			PitchScale = (float)GD.RandRange(pitchMin, pitchMax)
+		};
+		AddChild(player);
+		player.Finished += () => player.QueueFree();
+		player.Play();
+	}
 }

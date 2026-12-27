@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://ddmj042dpvyq8"]
 
 [ext_resource type="Script" uid="uid://c8wkkbs0q8swt" path="res://scripts/levels/LevelController.cs" id="1_sdg78"]
+[ext_resource type="FontFile" uid="uid://biyxyp6kwt6nb" path="res://assets/ui/georgia.ttf" id="2_2cipf"]
 [ext_resource type="PackedScene" uid="uid://cc44kbhkw5i6u" path="res://scenes/player/Player.tscn" id="2_3rsmj"]
+[ext_resource type="AudioStream" uid="uid://v4w13ewqw12o" path="res://assets/audio/ambience/ambience.ogg" id="3_2cc3i"]
 [ext_resource type="PackedScene" uid="uid://bv17vykanbhtn" path="res://scenes/ui/Hud.tscn" id="3_xem18"]
 [ext_resource type="PackedScene" uid="uid://ba3oumsx0i5pn" path="res://scenes/ui/PauseMenu.tscn" id="4_vmbt0"]
 [ext_resource type="PackedScene" uid="uid://ghlug2ige27a" path="res://scenes/ui/InventoryMenu.tscn" id="5_e057y"]
@@ -21,18 +23,24 @@ ssao_enabled = true
 [node name="ArchiveBulding" type="Node3D" unique_id=1357836602]
 script = ExtResource("1_sdg78")
 OpeningMessage = "You wake up in a room you're not familiar with. Find a way out."
+MessageFont = ExtResource("2_2cipf")
 
 [node name="MoonLight" type="DirectionalLight3D" parent="." unique_id=1143170216]
 transform = Transform3D(-0.7071068, -0.4055798, 0.579228, 0, 0.81915206, 0.57357645, -0.7071068, 0.4055798, -0.579228, -2.9133444, 10.802415, 9.0443325)
 light_color = Color(0.50980395, 0.6784314, 0.8509804, 1)
 light_energy = 0.8
-light_angular_distance = 2.0
+light_angular_distance = 0.1
 shadow_enabled = true
 shadow_bias = 0.04
 directional_shadow_max_distance = 40.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=431593921]
 environment = SubResource("Environment_didx6")
+
+[node name="AmbiencePlayer" type="AudioStreamPlayer" parent="." unique_id=968482464]
+stream = ExtResource("3_2cc3i")
+volume_db = -18.0
+autoplay = true
 
 [node name="Player" parent="." unique_id=1040990758 instance=ExtResource("2_3rsmj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4326359, 0, 2.8286738)

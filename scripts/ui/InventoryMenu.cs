@@ -264,7 +264,7 @@ void fragment() {
 		outerVBox.AddChild(tabs);
 
 		// --- SUBTAB 1: INVENTORY ---
-		HSplitContainer invSplit = new() { Name = "Inventory", SplitOffset = 230 };
+		HSplitContainer invSplit = new() { Name = "Inventory", SplitOffsets = new int[] { 230 }};
 		tabs.AddChild(invSplit);
 
 		_itemList = new ItemList { CustomMinimumSize = new Vector2(220, 0) };
@@ -291,7 +291,7 @@ void fragment() {
 		itemDetailBox.AddChild(_itemDescLabel);
 
 		// --- SUBTAB 2: NOTES (Lembar Kertas + Font Tulisan Tangan LHANDW.TTF) ---
-		HSplitContainer noteSplit = new() { Name = "Notes", SplitOffset = 230 };
+		HSplitContainer noteSplit = new() { Name = "Notes", SplitOffsets = new int[] { 230 }};
 		tabs.AddChild(noteSplit);
 
 		_noteList = new ItemList { CustomMinimumSize = new Vector2(220, 0) };

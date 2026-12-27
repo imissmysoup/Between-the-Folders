@@ -34,6 +34,12 @@ project/assembly_name="Between the Folders"
 
 import/blender/enabled=false
 
+[global_group]
+
+stone=""
+carpet=""
+wood=""
+
 [input]
 
 move_forward={

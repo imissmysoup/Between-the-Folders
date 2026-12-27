@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cwtnl0y45w2tv"]
+
+[ext_resource type="PackedScene" uid="uid://n2rriydn662i" path="res://assets/models/fancy_window.glb" id="1_8cir8"]
+
+[node name="FancyWindowPrefab" unique_id=258877257 instance=ExtResource("1_8cir8")]
+
+[node name="FancyGlass" parent="." index="1" unique_id=1546381759]
+cast_shadow = 0

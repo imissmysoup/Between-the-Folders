@@ -1,19 +1,65 @@
 [gd_scene format=3 uid="uid://cc44kbhkw5i6u"]
 
 [ext_resource type="Script" uid="uid://hrnxlkevg4m6" path="res://scripts/player/Player.cs" id="1_wr5hl"]
+[ext_resource type="AudioStream" uid="uid://dkhxrqp704eef" path="res://assets/audio/footsteps/concrete/footstep_concrete_000.ogg" id="2_ejd4k"]
 [ext_resource type="PackedScene" uid="uid://crgiynai0qlwq" path="res://assets/models/senter.glb" id="2_gfjak"]
+[ext_resource type="AudioStream" uid="uid://cjwqfxe1b8g60" path="res://assets/audio/footsteps/concrete/footstep_concrete_001.ogg" id="3_2xrq6"]
+[ext_resource type="AudioStream" uid="uid://ctgq6xyn4l2hm" path="res://assets/audio/footsteps/concrete/footstep_concrete_002.ogg" id="4_pi3ps"]
+[ext_resource type="AudioStream" uid="uid://dti60268cdb6p" path="res://assets/audio/footsteps/concrete/footstep_concrete_003.ogg" id="5_kswpp"]
+[ext_resource type="AudioStream" uid="uid://grltjguc5ryt" path="res://assets/audio/footsteps/concrete/footstep_concrete_004.ogg" id="6_v5i4m"]
+[ext_resource type="AudioStream" uid="uid://gnxs0dywu3f" path="res://assets/audio/footsteps/wood/footstep_wood_000.ogg" id="7_p1lr0"]
+[ext_resource type="AudioStream" uid="uid://qvo12t86cs7l" path="res://assets/audio/footsteps/wood/footstep_wood_001.ogg" id="8_ro0t8"]
+[ext_resource type="AudioStream" uid="uid://422txyro2tes" path="res://assets/audio/footsteps/wood/footstep_wood_002.ogg" id="9_8nn5r"]
+[ext_resource type="AudioStream" uid="uid://dge0byc2wi07a" path="res://assets/audio/footsteps/wood/footstep_wood_003.ogg" id="10_kvwax"]
+[ext_resource type="AudioStream" uid="uid://i3g70oewg2nw" path="res://assets/audio/footsteps/wood/footstep_wood_004.ogg" id="11_x3qp0"]
+[ext_resource type="AudioStream" uid="uid://db2uvqyntrw5e" path="res://assets/audio/footsteps/carpet/footstep_carpet_000.ogg" id="12_76i7i"]
+[ext_resource type="AudioStream" uid="uid://brv38vlw71dwx" path="res://assets/audio/footsteps/carpet/footstep_carpet_001.ogg" id="13_mndc6"]
+[ext_resource type="AudioStream" uid="uid://b8d1ued5e7c2o" path="res://assets/audio/footsteps/carpet/footstep_carpet_002.ogg" id="14_1hh02"]
+[ext_resource type="AudioStream" uid="uid://r8og3ct6252f" path="res://assets/audio/footsteps/carpet/footstep_carpet_003.ogg" id="15_5ttev"]
+[ext_resource type="AudioStream" uid="uid://bgmkl6gg7tyxf" path="res://assets/audio/footsteps/carpet/footstep_carpet_004.ogg" id="16_geaob"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_didx6"]
+random_pitch = 1.0594631
+random_volume_offset_db = 1.5
+streams_count = 5
+stream_0/stream = ExtResource("2_ejd4k")
+stream_1/stream = ExtResource("3_2xrq6")
+stream_2/stream = ExtResource("4_pi3ps")
+stream_3/stream = ExtResource("5_kswpp")
+stream_4/stream = ExtResource("6_v5i4m")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1gnn7"]
+random_pitch = 1.0594631
+random_volume_offset_db = 1.5
+streams_count = 5
+stream_0/stream = ExtResource("7_p1lr0")
+stream_1/stream = ExtResource("8_ro0t8")
+stream_2/stream = ExtResource("9_8nn5r")
+stream_3/stream = ExtResource("10_kvwax")
+stream_4/stream = ExtResource("11_x3qp0")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1l6rk"]
+random_pitch = 1.0594631
+random_volume_offset_db = 1.5
+streams_count = 5
+stream_0/stream = ExtResource("12_76i7i")
+stream_1/stream = ExtResource("13_mndc6")
+stream_2/stream = ExtResource("14_1hh02")
+stream_3/stream = ExtResource("15_5ttev")
+stream_4/stream = ExtResource("16_geaob")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_didx6"]
 radius = 0.35
 height = 1.6
 
-[node name="Player" type="CharacterBody3D" unique_id=1040990758 node_paths=PackedStringArray("Head", "Camera", "InteractRay", "CeilingCheck", "Flashlight", "BodyCollision", "FootstepAudio", "HandFlashlightModel")]
+[node name="Player" type="CharacterBody3D" unique_id=1040990758 node_paths=PackedStringArray("Head", "Camera", "InteractRay", "CeilingCheck", "Flashlight", "BodyCollision", "FootstepAudio", "HandFlashlightModel", "FloorCheck")]
 script = ExtResource("1_wr5hl")
 WalkSpeed = 1.0
 JogSpeed = 2.0
 SprintSpeed = 3.5
 StandingEyeHeight = 1.5
 CrouchingEyeHeight = 0.75
+PlayWakeUpAnimation = false
 BlackoutHoldDuration = 0.6
 BlackoutFadeDuration = 5.0
 WakeUpDuration = 11.0
@@ -25,6 +71,10 @@ Flashlight = NodePath("Head/Camera3D/Flashlight")
 BodyCollision = NodePath("CollisionShape3D")
 FootstepAudio = NodePath("FootstepAudio")
 HandFlashlightModel = NodePath("Head/Camera3D/HandFlashlight")
+FloorCheck = NodePath("FloorCheck")
+StoneFootstep = SubResource("AudioStreamRandomizer_didx6")
+WoodFootstep = SubResource("AudioStreamRandomizer_1gnn7")
+CarpetFootstep = SubResource("AudioStreamRandomizer_1l6rk")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=839121876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
@@ -53,3 +103,9 @@ transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.3, -0.24, -0.275)
 
 [node name="FootstepAudio" type="AudioStreamPlayer3D" parent="." unique_id=2109608716]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="FloorCheck" type="RayCast3D" parent="." unique_id=148838417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+target_position = Vector3(0, -0.5, 0)
+
+[node name="FlashlightClickAudio" type="AudioStreamPlayer3D" parent="." unique_id=1152303061]

@@ -10,6 +10,7 @@ public partial class NoteItem : Interactable
 	[Export] public string NoteAuthor { get; set; } = "- ???";
 	[Export] public bool RevealsLocationOnClose { get; set; } = false;
 	[Export] public bool RemoveFromWorldOnRead { get; set; } = true;
+	[Export] public AudioStream PaperSound { get; set; }
 
 	public override string GetPrompt(Player player)
 	{
@@ -19,6 +20,7 @@ public partial class NoteItem : Interactable
 	public override void Interact(Player player)
 	{
 		GameManager.Instance?.SaveAndOpenNote(NoteTitle, NoteContent, NoteAuthor, RevealsLocationOnClose);
+		GameManager.Instance?.PlayOneShotSfx(PaperSound, -2f);
 
 		if (RemoveFromWorldOnRead)
 			QueueFree();

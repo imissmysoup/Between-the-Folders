@@ -40,6 +40,19 @@ public partial class Player : CharacterBody3D
 	[Export] public Node3D HandFlashlightModel { get; set; }
 	[Export] public bool StartWithFlashlight { get; set; } = false;
 	[Export] public float FlashlightAnimDuration { get; set; } = 0.24f;
+	
+	[ExportGroup("Audio (Modul 4)")]
+	[Export] public RayCast3D FloorCheck { get; set; }
+	[Export] public AudioStreamPlayer FlashlightClickAudio { get; set; }
+	[Export] public AudioStream StoneFootstep { get; set; }
+	[Export] public AudioStream WoodFootstep { get; set; }
+	[Export] public AudioStream CarpetFootstep { get; set; }
+	
+	[ExportGroup("Footstep Intervals (Detik per Langkah)")]
+	[Export] public float CrouchStepInterval { get; set; } = 0.68f; // 1.0 m/s
+	[Export] public float WalkStepInterval { get; set; } = 0.52f;   // 2.0 m/s
+	[Export] public float JogStepInterval { get; set; } = 0.40f;    // 3.0 m/s
+	[Export] public float SprintStepInterval { get; set; } = 0.28f; // 5.0 m/s
 
 	private Vector3 _flashlightUpPos;
 	private Vector3 _flashlightUpRot;
@@ -77,6 +90,8 @@ public partial class Player : CharacterBody3D
 		BodyCollision ??= GetNode<CollisionShape3D>("CollisionShape3D");
 		FootstepAudio ??= GetNodeOrNull<AudioStreamPlayer3D>("FootstepAudio");
 		HandFlashlightModel ??= GetNodeOrNull<Node3D>("Head/Camera3D/HandFlashlight");
+		FloorCheck ??= GetNodeOrNull<RayCast3D>("FloorCheck");
+		FlashlightClickAudio ??= GetNodeOrNull<AudioStreamPlayer>("FlashlightClickAudio");
 
 		_capsule = BodyCollision.Shape as CapsuleShape3D;
 
@@ -310,7 +325,7 @@ public partial class Player : CharacterBody3D
 		{
 			velocity.X = Mathf.MoveToward(Velocity.X, 0f, currentSpeed * 10f * dt);
 			velocity.Z = Mathf.MoveToward(Velocity.Z, 0f, currentSpeed * 10f * dt);
-			_footstepTimer = 0f;
+			_footstepTimer = 0.2f;
 		}
 
 		Velocity = velocity;
@@ -393,17 +408,56 @@ public partial class Player : CharacterBody3D
 
 	private void HandleFootsteps(float dt, float speed)
 	{
-		if (!IsOnFloor() || FootstepAudio == null || FootstepAudio.Stream == null)
+		if (!IsOnFloor() || FootstepAudio == null)
 			return;
 
-		float interval = Mathf.Clamp(1.8f / Mathf.Max(speed, 1.0f), 0.32f, 0.85f);
+		float interval;
+		float volumeDb;
+
+		if (_isCrouching)
+		{
+			interval = CrouchStepInterval;
+			volumeDb = -12f;
+		}
+		else if (speed <= WalkSpeed + 0.05f)
+		{
+			interval = WalkStepInterval;
+			volumeDb = -8f;
+		}
+		else if (speed >= SprintSpeed - 0.05f)
+		{
+			interval = SprintStepInterval;
+			volumeDb = -1f;
+		}
+		else
+		{
+			interval = JogStepInterval;
+			volumeDb = -4f;
+		}
+
 		_footstepTimer += dt;
 		if (_footstepTimer >= interval)
 		{
 			_footstepTimer = 0f;
+			AudioStream chosen = GetSurfaceFootstep();
+			if (chosen == null) return;
+
+			FootstepAudio.Stream = chosen;
+			FootstepAudio.VolumeDb = volumeDb;
 			FootstepAudio.PitchScale = (float)GD.RandRange(0.92, 1.08);
 			FootstepAudio.Play();
 		}
+	}
+
+	private AudioStream GetSurfaceFootstep()
+	{
+		if (FloorCheck != null && FloorCheck.IsColliding() && FloorCheck.GetCollider() is Node floorNode)
+		{
+			if (floorNode.IsInGroup("wood") && WoodFootstep != null) return WoodFootstep;
+			if (floorNode.IsInGroup("carpet") && CarpetFootstep != null) return CarpetFootstep;
+			if (floorNode.IsInGroup("stone") && StoneFootstep != null) return StoneFootstep;
+		}
+		return StoneFootstep ?? WoodFootstep ?? CarpetFootstep;
 	}
 
 	public void AcquireFlashlight(string tutorialMessage)
@@ -421,6 +475,11 @@ public partial class Player : CharacterBody3D
 	{
 		_isFlashlightOn = turnOn;
 		Flashlight.Visible = turnOn;
+		if (FlashlightClickAudio != null && FlashlightClickAudio.Stream != null)
+		{
+			FlashlightClickAudio.PitchScale = turnOn ? 1.05f : 0.92f;
+			FlashlightClickAudio.Play();
+		}
 		GameManager.Instance?.NotifyFlashlight(turnOn);
 
 		if (HandFlashlightModel == null) return;
