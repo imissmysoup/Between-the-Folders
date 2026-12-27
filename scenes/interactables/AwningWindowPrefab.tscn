@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bcn7p5fdxypqo"]
+
+[ext_resource type="PackedScene" uid="uid://cuxmcjyv58c5k" path="res://assets/models/awning_window.glb" id="1_fajg1"]
+
+[node name="AwningWindowPrefab" unique_id=1912388550 instance=ExtResource("1_fajg1")]
+
+[node name="AwningGlass" parent="." index="1" unique_id=1560626834]
+cast_shadow = 0

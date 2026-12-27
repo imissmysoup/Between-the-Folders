@@ -49,7 +49,6 @@ def batang_antar(nama, p1, p2, tebal_x, tebal_y, mat):
     return obj
 
 def titik_lengkung_gotik(hw, r, z_dasar, segmen=16):
-    """Menghasilkan titik-titik (x, z) dari kiri bawah -> puncak runcing -> kanan bawah."""
     cx = r - hw
     sudut_puncak = math.acos(cx / r)
     titik = []
@@ -64,7 +63,6 @@ def titik_lengkung_gotik(hw, r, z_dasar, segmen=16):
     return titik
 
 def buat_pita_lengkung(nama, pts_in, pts_out, y_depan, y_belakang, mat):
-    """Membuat bingkai lengkung 3D mulus menyambung tanpa celah V."""
     mesh = bpy.data.meshes.new(nama)
     obj = bpy.data.objects.new(nama, mesh)
     bpy.context.collection.objects.link(obj)
@@ -82,7 +80,6 @@ def buat_pita_lengkung(nama, pts_in, pts_out, y_depan, y_belakang, mat):
         bm.faces.new((f_in[i], f_in[i + 1], b_in[i + 1], b_in[i]))
         bm.faces.new((f_out[i + 1], f_out[i], b_out[i], b_out[i + 1]))
 
-    # Tutup ujung kiri & kanan bawah lengkungan
     bm.faces.new((f_in[0], b_in[0], b_out[0], f_out[0]))
     bm.faces.new((f_out[-1], b_out[-1], b_in[-1], f_in[-1]))
 
@@ -122,7 +119,6 @@ def buat_fancy_window():
     mat_besi = buat_material("BesiTempaHitam", (0.04, 0.04, 0.05, 1.0), metallic=0.82, roughness=0.38)
     mat_kaca = buat_material("KacaBening", (0.72, 0.84, 0.90, 1.0), metallic=0.05, roughness=0.08, alpha=0.30)
 
-    # Ubah mat_kisi_atas ke mat_besi juga jika ingin lengkungan atas ikut hitam
     mat_kisi_atas = mat_emas
     mat_kisi_bawah = mat_besi
 
@@ -131,8 +127,9 @@ def buat_fancy_window():
     r_in = 0.86
     d = 0.24
     bagian = []
+    bagian_kaca = []
 
-    # 1. PILAR KUSEN KIRI-KANAN, AMBANG BAWAH, & BALOK TRANSOM HORIZONTAL
+    # 1. PILAR KUSEN, AMBANG BAWAH, & BALOK TRANSOM
     bagian.append(balok("AmbangBawah", (1.28, d + 0.06, 0.07), (0.0, -0.02, 0.035), mat_batu))
     for sisi in (-1, 1):
         bagian.append(balok("PilarBatuLuar", (0.11, d, z_arch), (sisi * (hw_in + 0.095), 0.0, z_arch / 2), mat_batu))
@@ -141,11 +138,11 @@ def buat_fancy_window():
 
     bagian.append(balok("BalokTransom", (2 * hw_in + 0.08, d - 0.04, 0.065), (0.0, 0.0, z_arch), mat_kusen_gelap))
 
-    # 2. DUA DAUN JENDELA GANDA BERSEKAT DI BAGIAN BAWAH
+    # 2. DUA DAUN JENDELA GANDA BERSEKAT (kaca dipisah ke bagian_kaca)
     y_daun = 0.02
     h_bawah = z_arch - 0.10
     z_mid_bawah = 0.07 + h_bawah / 2
-    bagian.append(balok("KacaBawah", (2 * hw_in, 0.014, h_bawah), (0.0, y_daun + 0.015, z_mid_bawah), mat_kaca))
+    bagian_kaca.append(balok("KacaBawah", (2 * hw_in, 0.014, h_bawah), (0.0, y_daun + 0.015, z_mid_bawah), mat_kaca))
     bagian.append(balok("TiangTengah", (0.055, 0.045, h_bawah), (0.0, y_daun, z_mid_bawah), mat_daun_krem))
     bagian.append(balok("RangkaAtasDaun", (2 * hw_in, 0.045, 0.05), (0.0, y_daun, z_arch - 0.055), mat_daun_krem))
     bagian.append(balok("RangkaBawahDaun", (2 * hw_in, 0.045, 0.06), (0.0, y_daun, 0.10), mat_daun_krem))
@@ -154,16 +151,16 @@ def buat_fancy_window():
     for z_sekat in (0.45, 0.83, 1.21):
         bagian.append(balok("SekatKaca", (2 * hw_in - 0.04, 0.032, 0.026), (0.0, y_daun, z_sekat), mat_daun_krem))
 
-    # 3. LENGKUNGAN RUNCING ATAS (mulus tanpa gerigi)
+    # 3. LENGKUNGAN RUNCING ATAS
     pts_kaca = titik_lengkung_gotik(hw_in, r_in, z_arch, segmen=18)
     pts_mid = titik_lengkung_gotik(hw_in + 0.04, r_in + 0.04, z_arch, segmen=18)
     pts_luar = titik_lengkung_gotik(hw_in + 0.15, r_in + 0.15, z_arch, segmen=18)
 
     bagian.append(buat_pita_lengkung("LengkungGelap", pts_kaca, pts_mid, -(d - 0.04) / 2, (d - 0.04) / 2, mat_kusen_gelap))
     bagian.append(buat_pita_lengkung("LengkungBatu", pts_mid, pts_luar, -d / 2, d / 2, mat_batu))
-    bagian.append(buat_bidang_kaca_lengkung("KacaLengkung", pts_kaca, y_daun + 0.015, mat_kaca))
+    bagian_kaca.append(buat_bidang_kaca_lengkung("KacaLengkung", pts_kaca, y_daun + 0.015, mat_kaca))
 
-    # 4. KISI-KISI BELAH KETUPAT DI LENGKUNGAN ATAS
+    # 4. KISI-KISI BELAH KETUPAT ATAS
     cx_in = r_in - hw_in
     r_batas = r_in - 0.015
     y_kisi_atas = y_daun - 0.008
@@ -185,22 +182,19 @@ def buat_fancy_window():
                 if batang:
                     bagian.append(batang)
 
-    # 5. KISI-KISI BELAH KETUPAT BESI HITAM PENUH DI AREA KOTAK BAWAH (pengganti pagar)
+    # 5. KISI-KISI BELAH KETUPAT BESI HITAM BAWAH
     y_kisi_bawah = -d / 2 + 0.035
     x_min, x_max = -hw_in + 0.012, hw_in - 0.012
     z_min, z_max = 0.082, z_arch - 0.042
     tinggi_kisi = z_max - z_min
 
-    # Bingkai besi hitam tipis mengelilingi kisi-kisi bawah
     bagian.append(balok("BingkaiKisiBawah", (x_max - x_min + 0.02, 0.018, 0.018), (0.0, y_kisi_bawah, z_min), mat_kisi_bawah))
     bagian.append(balok("BingkaiKisiAtas", (x_max - x_min + 0.02, 0.018, 0.018), (0.0, y_kisi_bawah, z_max), mat_kisi_bawah))
     bagian.append(balok("BingkaiKisiKiri", (0.018, 0.018, tinggi_kisi), (x_min, y_kisi_bawah, (z_min + z_max) / 2), mat_kisi_bawah))
     bagian.append(balok("BingkaiKisiKanan", (0.018, 0.018, tinggi_kisi), (x_max, y_kisi_bawah, (z_min + z_max) / 2), mat_kisi_bawah))
 
-    # Garis-garis diagonal belah ketupat (+45 & -45 derajat) terpotong presisi di dalam bingkai
     for k in range(-10, 22):
         c = k * step_kisi
-        # Diagonal miring ke kanan atas: z = z_min + x + c
         xa = max(x_min, -c)
         xb = min(x_max, tinggi_kisi - c)
         if xb - xa > 0.015:
@@ -208,7 +202,6 @@ def buat_fancy_window():
             if b1:
                 bagian.append(b1)
 
-        # Diagonal miring ke kiri atas: z = z_min - x + c
         xa2 = max(x_min, c - tinggi_kisi)
         xb2 = min(x_max, c)
         if xb2 - xa2 > 0.015:
@@ -216,20 +209,36 @@ def buat_fancy_window():
             if b2:
                 bagian.append(b2)
 
-    # Gabungkan semua bagian dengan origin di tengah ambang bawah (0, 0, 0)
+    # Gabungkan rangka saja (FancyWindow) & kaca saja (FancyGlass)
     bpy.ops.object.select_all(action='DESELECT')
     for b in bagian:
         b.select_set(True)
     bpy.context.view_layer.objects.active = bagian[0]
     bpy.ops.object.join()
-
     hasil = bpy.context.active_object
     hasil.name = "FancyWindow"
-    bpy.context.scene.cursor.location = (0.0, 0.0, 0.0)
-    bpy.ops.object.origin_set(type='ORIGIN_CURSOR')
 
+    bpy.ops.object.select_all(action='DESELECT')
+    for k in bagian_kaca:
+        k.select_set(True)
+    bpy.context.view_layer.objects.active = bagian_kaca[0]
+    bpy.ops.object.join()
+    kaca = bpy.context.active_object
+    kaca.name = "FancyGlass"
+
+    # Samakan origin keduanya di (0, 0, 0) lalu ekspor berdua dalam 1 file .glb
+    bpy.context.scene.cursor.location = (0.0, 0.0, 0.0)
+    for obj in (hasil, kaca):
+        bpy.ops.object.select_all(action='DESELECT')
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.origin_set(type='ORIGIN_CURSOR')
+
+    bpy.ops.object.select_all(action='DESELECT')
+    hasil.select_set(True)
+    kaca.select_set(True)
     out_path = os.path.join(EXPORT_DIR, "fancy_window.glb")
     bpy.ops.export_scene.gltf(filepath=out_path, export_format='GLB', use_selection=True)
-    print("Berhasil ekspor:", out_path)
+    print("Berhasil ekspor (rangka & kaca terpisah):", out_path)
 
 buat_fancy_window()

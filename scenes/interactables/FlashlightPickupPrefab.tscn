@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dtj756qcdqe1f"]
+
+[ext_resource type="PackedScene" uid="uid://crgiynai0qlwq" path="res://assets/models/senter.glb" id="1_26y4w"]
+[ext_resource type="Script" uid="uid://ccyd6rp6wborv" path="res://scripts/interactables/FlashlightPickup.cs" id="1_m7phd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_didx6"]
+size = Vector3(0.14, 0.09, 0.28)
+
+[node name="FlashlightPickupPrefab" type="StaticBody3D" unique_id=940124375]
+script = ExtResource("1_m7phd")
+
+[node name="senter" parent="." unique_id=780272780 instance=ExtResource("1_26y4w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=543727246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.13)
+shadow_enabled = true
+spot_range = 10.0
+spot_angle = 35.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1340217641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+shape = SubResource("BoxShape3D_didx6")

@@ -2,14 +2,14 @@ using Godot;
 
 public partial class NoteItem : Interactable
 {
-	[Export] public string NoteTitle { get; set; } = "Archive Note #1";
+	[Export] public string NoteTitle { get; set; } = "Catatan Arsip #1";
 
 	[Export(PropertyHint.MultilineText)]
-	public string NoteContent { get; set; } = "The doors were locked from the outside.\nCheck drawer #3 at the reception desk..";
+	public string NoteContent { get; set; } = "Pintu-pintu sengaja dikunci dari luar.\nCarilah jalan keluar melalui Pintu Utama di Main Hall.";
 
-	[Export] public string NoteAuthor { get; set; } = "- Head Archivist";
-
-	[Export] public bool RemoveFromWorldOnRead { get; set; } = false;
+	[Export] public string NoteAuthor { get; set; } = "- ???";
+	[Export] public bool RevealsLocationOnClose { get; set; } = false;
+	[Export] public bool RemoveFromWorldOnRead { get; set; } = true;
 
 	public override string GetPrompt(Player player)
 	{
@@ -18,7 +18,7 @@ public partial class NoteItem : Interactable
 
 	public override void Interact(Player player)
 	{
-		GameManager.Instance?.SaveAndOpenNote(NoteTitle, NoteContent, NoteAuthor);
+		GameManager.Instance?.SaveAndOpenNote(NoteTitle, NoteContent, NoteAuthor, RevealsLocationOnClose);
 
 		if (RemoveFromWorldOnRead)
 			QueueFree();

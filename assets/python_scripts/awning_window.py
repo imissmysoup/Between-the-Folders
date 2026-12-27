@@ -56,20 +56,18 @@ def buat_awning_window():
     mat_karet = buat_material("LisKaretGelap", (0.10, 0.11, 0.12, 1.0), roughness=0.80)
     mat_besi = buat_material("EngselBesi", (0.62, 0.64, 0.67, 1.0), metallic=0.88, roughness=0.28)
     mat_tuas = buat_material("TuasHitam", (0.06, 0.06, 0.07, 1.0), metallic=0.40, roughness=0.45)
-    # Kaca bening agak kebiruan transparan (tanpa penghalang biru pekat)
     mat_kaca = buat_material("KacaBening", (0.72, 0.84, 0.90, 1.0), metallic=0.05, roughness=0.08, alpha=0.30)
 
-    w, h, d = 1.00, 0.72, 0.14  # Lebih ramping sesuai gambar referensi
+    w, h, d = 1.00, 0.72, 0.14
     t = 0.055
     bagian = []
 
-    # 1. KUSEN LUAR BERLUBANG TEMBUS (tanpa PanelMalam)
+    # 1. KUSEN LUAR & FLANGE
     bagian.append(balok("KusenAtas", (w, d, t), (0.0, 0.0, h / 2 - t / 2), mat_kusen))
     bagian.append(balok("KusenBawah", (w, d, t), (0.0, 0.0, -h / 2 + t / 2), mat_kusen))
     bagian.append(balok("KusenKiri", (t, d, h - 2 * t), (-w / 2 + t / 2, 0.0, 0.0), mat_kusen))
     bagian.append(balok("KusenKanan", (t, d, h - 2 * t), (w / 2 - t / 2, 0.0, 0.0), mat_kusen))
 
-    # Lis luar (flange) tipis di tepi dinding sisi dalam (-Y)
     f_w, f_t = 0.04, 0.012
     y_flange = -d / 2 - f_t / 2
     bagian.append(balok("FlangeAtas", (w + 2 * f_w, f_t, f_w), (0.0, y_flange, h / 2 + f_w / 2 - 0.01), mat_kusen))
@@ -77,7 +75,7 @@ def buat_awning_window():
     bagian.append(balok("FlangeKiri", (f_w, f_t, h), (-w / 2 - f_w / 2 + 0.01, y_flange, 0.0), mat_kusen))
     bagian.append(balok("FlangeKanan", (f_w, f_t, h), (w / 2 + f_w / 2 - 0.01, y_flange, 0.0), mat_kusen))
 
-    # 2. DAUN JENDELA JUNGKIT (engsel di atas, mengayun bersih ke luar +Y sebesar 26 derajat)
+    # 2. DAUN JENDELA JUNGKIT (rangka dipisah dari kaca)
     sw, sh, sd, st = w - 2 * t - 0.01, h - 2 * t - 0.01, 0.045, 0.06
     sash_parts = [
         balok("SashAtas", (sw, sd, st), (0.0, 0.0, sh / 2 - st / 2), mat_sash),
@@ -85,8 +83,10 @@ def buat_awning_window():
         balok("SashKiri", (st, sd, sh - 2 * st), (-sw / 2 + st / 2, 0.0, 0.0), mat_sash),
         balok("SashKanan", (st, sd, sh - 2 * st), (sw / 2 - st / 2, 0.0, 0.0), mat_sash),
         balok("KaretBawah", (sw + 0.004, 0.01, 0.012), (0.0, -sd / 2 + 0.005, -sh / 2 - 0.002), mat_karet),
-        balok("KacaSash", (sw - 2 * st + 0.01, 0.008, sh - 2 * st + 0.01), (0.0, 0.0, 0.0), mat_kaca),
     ]
+
+    # Kaca dibuat sebagai objek terpisah agar Cast Shadow bisa dimatikan sendiri di Godot
+    kaca = balok("AwningGlass", (sw - 2 * st + 0.01, 0.008, sh - 2 * st + 0.01), (0.0, 0.0, 0.0), mat_kaca)
 
     bpy.ops.object.select_all(action='DESELECT')
     for sp in sash_parts:
@@ -96,17 +96,22 @@ def buat_awning_window():
     sash = bpy.context.active_object
     sash.name = "DaunJungkit"
 
-    # Letakkan engsel atas daun jendela dekat sisi luar (+Y) agar mengayun rapi keluar kusen
-    bpy.context.scene.cursor.location = (0.0, 0.0, sh / 2)
-    bpy.ops.object.origin_set(type='ORIGIN_CURSOR')
+    # Putar rangka daun & kaca bersama dengan engsel yang persis sama
     y_engsel = d / 2 - sd / 2
-    sash.location = (0.0, y_engsel, sh / 2)
     sudut_buka = math.radians(26.0)
-    sash.rotation_euler = (sudut_buka, 0.0, 0.0)
-    bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+    for obj_miring in (sash, kaca):
+        bpy.ops.object.select_all(action='DESELECT')
+        obj_miring.select_set(True)
+        bpy.context.view_layer.objects.active = obj_miring
+        bpy.context.scene.cursor.location = (0.0, 0.0, sh / 2)
+        bpy.ops.object.origin_set(type='ORIGIN_CURSOR')
+        obj_miring.location = (0.0, y_engsel, sh / 2)
+        obj_miring.rotation_euler = (sudut_buka, 0.0, 0.0)
+        bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+
     bagian.append(sash)
 
-    # 3. LENGAN ENGSEL SAMPING (menghubungkan sisi kusen ke daun jendela yang terbuka)
+    # 3. LENGAN ENGSEL SAMPING & TUAS PENGUNCI
     panjang_lengan = sh * 0.55
     y_sash_tengah = y_engsel + math.sin(sudut_buka) * panjang_lengan
     z_sash_tengah = sh / 2 - math.cos(sudut_buka) * panjang_lengan
@@ -120,24 +125,31 @@ def buat_awning_window():
         if lengan:
             bagian.append(lengan)
 
-    # 4. TUAS PENGUNCI HITAM DI SISI DALAM KANAN
     bagian.append(balok("DudukanTuas", (0.018, 0.022, 0.11), (w / 2 - t - 0.012, -d / 2 + 0.03, -0.06), mat_tuas))
     bagian.append(balok("PeganganTuas", (0.012, 0.048, 0.018), (w / 2 - t - 0.024, -d / 2 + 0.012, -0.04), mat_tuas))
 
-    # Gabungkan semua bagian dengan origin di pusat (0, 0, 0)
+    # Gabungkan rangka kusen saja (tanpa kaca)
     bpy.ops.object.select_all(action='DESELECT')
     for b in bagian:
         b.select_set(True)
     bpy.context.view_layer.objects.active = bagian[0]
     bpy.ops.object.join()
-
     hasil = bpy.context.active_object
     hasil.name = "AwningWindow"
-    bpy.context.scene.cursor.location = (0.0, 0.0, 0.0)
-    bpy.ops.object.origin_set(type='ORIGIN_CURSOR')
 
+    # Samakan origin keduanya di (0, 0, 0) lalu ekspor berdua dalam 1 file .glb
+    bpy.context.scene.cursor.location = (0.0, 0.0, 0.0)
+    for obj in (hasil, kaca):
+        bpy.ops.object.select_all(action='DESELECT')
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.origin_set(type='ORIGIN_CURSOR')
+
+    bpy.ops.object.select_all(action='DESELECT')
+    hasil.select_set(True)
+    kaca.select_set(True)
     out_path = os.path.join(EXPORT_DIR, "awning_window.glb")
     bpy.ops.export_scene.gltf(filepath=out_path, export_format='GLB', use_selection=True)
-    print("Berhasil ekspor:", out_path)
+    print("Berhasil ekspor (rangka & kaca terpisah):", out_path)
 
 buat_awning_window()

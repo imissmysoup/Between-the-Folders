@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dskeafyeub0hn" path="res://assets/models/kusen_pintu.glb" id="1_w8pdy"]
 [ext_resource type="Script" uid="uid://u5ixysmr753w" path="res://scripts/interactables/LockedDoor.cs" id="2_i1i0j"]
+[ext_resource type="PackedScene" uid="uid://ciyex02aeupun" path="res://assets/models/gagang_pintu.glb" id="3_3huoc"]
 [ext_resource type="PackedScene" uid="uid://b7ycqk30fl5a5" path="res://assets/models/daun_pintu.glb" id="3_i1i0j"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_didx6"]
@@ -14,6 +15,9 @@ size = Vector3(0.89, 2.09, 0.05)
 [node name="LockedDoor" type="StaticBody3D" parent="." unique_id=747219566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.445, 0, 0)
 script = ExtResource("2_i1i0j")
+
+[node name="gagang_pintu" parent="LockedDoor" unique_id=848549671 instance=ExtResource("3_3huoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.795, 1.035, 0)
 
 [node name="daun_pintu" parent="LockedDoor" unique_id=1607649322 instance=ExtResource("3_i1i0j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)

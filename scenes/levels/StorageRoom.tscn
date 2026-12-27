@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bhptwu011k072" path="res://scenes/interactables/ArchiveShelfPrefab.tscn" id="4_nc4x7"]
 [ext_resource type="PackedScene" uid="uid://brvcuuocclbpu" path="res://scenes/interactables/CabinetPrefab.tscn" id="5_33wd7"]
 [ext_resource type="PackedScene" uid="uid://c52mm4lfqowv2" path="res://scenes/interactables/NotePrefab.tscn" id="5_re6b1"]
+[ext_resource type="PackedScene" uid="uid://dtj756qcdqe1f" path="res://scenes/interactables/FlashlightPickupPrefab.tscn" id="6_n4c06"]
 [ext_resource type="PackedScene" uid="uid://oowf7y86kolh" path="res://assets/models/buku_deretan.glb" id="6_o362w"]
 [ext_resource type="PackedScene" uid="uid://cenifxnq62oaj" path="res://scenes/interactables/KeyPrefab.tscn" id="9_5eyx5"]
 [ext_resource type="PackedScene" uid="uid://w6c5g7hapl7o" path="res://scenes/interactables/DrawerKeyPrefab.tscn" id="9_rle7i"]
@@ -119,8 +120,21 @@ material = ExtResource("3_tikl7")
 [node name="Door_ToMainHall" parent="Interactables" unique_id=1630846688 instance=ExtResource("2_pfigg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
 
-[node name="NotePrefab" parent="Interactables" unique_id=1518811306 instance=ExtResource("5_re6b1")]
+[node name="RoomLabelNotes" parent="Interactables" unique_id=1518811306 instance=ExtResource("5_re6b1")]
 transform = Transform3D(0.9426415, 0, -0.33380687, 0, 1, 0, 0.33380687, 0, 0.9426415, -2.371, 0.595, -3.288)
+NoteTitle = "If you wake up here"
+NoteContent = "If you are reading this, he locked you inside the Storage Room too.
+
+The power is dead and every door was sealed from the outside. We were not left here by accident—someone in this building wants us trapped between these folders.
+
+The only way out is through the Main Door in the Main Hall, just beyond this room. Search the shelves and drawers carefully; there is always a spare key hidden where nobody bothers to look.
+
+Keep your light close."
+NoteAuthor = ""
+RevealsLocationOnClose = true
+
+[node name="FlashlightPickupPrefab" parent="Interactables" unique_id=940124375 instance=ExtResource("6_n4c06")]
+transform = Transform3D(0.078459084, 0, -0.9969173, 0, 1, 0, 0.9969173, 0, 0.078459084, 0, 0, -0.562)
 
 [node name="Props" type="Node3D" parent="." unique_id=1577944119]
 
@@ -129,20 +143,38 @@ transform = Transform3D(0.9426415, 0, -0.33380687, 0, 1, 0, 0.33380687, 0, 0.942
 [node name="awning_window" parent="Props/Awnings" unique_id=966772731 instance=ExtResource("3_pfigg")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.1245193, 2.8, 0)
 
+[node name="AwningGlass" parent="Props/Awnings/awning_window" index="1" unique_id=1560626834]
+cast_shadow = 0
+
 [node name="awning_window2" parent="Props/Awnings" unique_id=403605014 instance=ExtResource("3_pfigg")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.125, 2.8, -2)
+
+[node name="AwningGlass" parent="Props/Awnings/awning_window2" index="1" unique_id=1560626834]
+cast_shadow = 0
 
 [node name="awning_window3" parent="Props/Awnings" unique_id=1227622948 instance=ExtResource("3_pfigg")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.125, 2.8, 2)
 
+[node name="AwningGlass" parent="Props/Awnings/awning_window3" index="1" unique_id=1560626834]
+cast_shadow = 0
+
 [node name="awning_window4" parent="Props/Awnings" unique_id=133910711 instance=ExtResource("3_pfigg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -3.625)
+
+[node name="AwningGlass" parent="Props/Awnings/awning_window4" index="1" unique_id=1560626834]
+cast_shadow = 0
 
 [node name="awning_window5" parent="Props/Awnings" unique_id=401545646 instance=ExtResource("3_pfigg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.8, -3.625)
 
+[node name="AwningGlass" parent="Props/Awnings/awning_window5" index="1" unique_id=1560626834]
+cast_shadow = 0
+
 [node name="awning_window6" parent="Props/Awnings" unique_id=1268982291 instance=ExtResource("3_pfigg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.8, -3.625)
+
+[node name="AwningGlass" parent="Props/Awnings/awning_window6" index="1" unique_id=1560626834]
+cast_shadow = 0
 
 [node name="Shelves" type="Node3D" parent="Props" unique_id=418120239]
 
@@ -210,6 +242,20 @@ transform = Transform3D(0.70090926, 0, 0.71325046, 0, 1, 0, -0.71325046, 0, 0.70
 
 [node name="CabinetPrefab" parent="Props/Cabinets" unique_id=2007022528 instance=ExtResource("5_33wd7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.6000867, 0, 0)
+
+[node name="NoteControls" parent="Props/Cabinets/CabinetPrefab" unique_id=534342866 instance=ExtResource("5_re6b1")]
+transform = Transform3D(0.87035567, 0, -0.49242356, 0, 1, 0, 0.49242356, 0, 0.87035567, -0.145, 0.78, 0.115)
+NoteTitle = "Controls"
+NoteContent = "W / A / S / D — Move
+Shift — Sprint
+Ctrl — Walk Slowly
+C — Crouch (Toggle)
+Right Click  — Focus Zoom (Hold)
+E — Interact
+F — Toggle Flashlight
+Tab — Inventory & Notes
+Esc — Pause / Close Panel"
+NoteAuthor = ""
 
 [node name="CabinetPrefab2" parent="Props/Cabinets" unique_id=2037126091 instance=ExtResource("5_33wd7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.6, 0, -0.64)
@@ -561,60 +607,12 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.75
 
 [node name="Lights" type="Node3D" parent="." unique_id=631403476]
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Lights" unique_id=422543900]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.857, -3.7)
-light_color = Color(0.2, 0.2, 0.2, 1)
-light_energy = 0.1
-light_specular = 0.0
-shadow_enabled = true
-omni_range = 6.5
-omni_attenuation = 0.2
-
-[node name="OmniLight3D2" type="OmniLight3D" parent="Lights" unique_id=1142647123]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.857, -3.7)
-light_color = Color(0.2, 0.2, 0.2, 1)
-light_energy = 0.1
-light_specular = 0.0
-shadow_enabled = true
-omni_range = 6.5
-omni_attenuation = 0.2
-
-[node name="OmniLight3D3" type="OmniLight3D" parent="Lights" unique_id=1456893298]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.857, -3.7)
-light_color = Color(0.2, 0.2, 0.2, 1)
-light_energy = 0.1
-light_specular = 0.0
-shadow_enabled = true
-omni_range = 6.5
-omni_attenuation = 0.2
-
-[node name="OmniLight3D4" type="OmniLight3D" parent="Lights" unique_id=1491845854]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 2.857, 2)
-light_color = Color(0.2, 0.2, 0.2, 1)
-light_energy = 0.1
-light_specular = 0.0
-shadow_enabled = true
-omni_range = 6.5
-omni_attenuation = 0.2
-
-[node name="OmniLight3D5" type="OmniLight3D" parent="Lights" unique_id=1993662789]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 2.857, 0)
-light_color = Color(0.2, 0.2, 0.2, 1)
-light_energy = 0.1
-light_specular = 0.0
-shadow_enabled = true
-omni_range = 6.5
-omni_attenuation = 0.2
-
-[node name="OmniLight3D6" type="OmniLight3D" parent="Lights" unique_id=945893211]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 2.857, -2)
-light_color = Color(0.2, 0.2, 0.2, 1)
-light_energy = 0.1
-light_specular = 0.0
-shadow_enabled = true
-omni_range = 6.5
-omni_attenuation = 0.2
-
 [editable path="Interactables/Door_ToMainHall"]
+[editable path="Props/Awnings/awning_window"]
+[editable path="Props/Awnings/awning_window2"]
+[editable path="Props/Awnings/awning_window3"]
+[editable path="Props/Awnings/awning_window4"]
+[editable path="Props/Awnings/awning_window5"]
+[editable path="Props/Awnings/awning_window6"]
 [editable path="Props/Cabinets/KeyCabinet"]
 [editable path="Props/Cabinets/DrawerKeyCabinet"]

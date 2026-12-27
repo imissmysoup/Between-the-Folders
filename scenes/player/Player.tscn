@@ -1,18 +1,22 @@
 [gd_scene format=3 uid="uid://cc44kbhkw5i6u"]
 
 [ext_resource type="Script" uid="uid://hrnxlkevg4m6" path="res://scripts/player/Player.cs" id="1_wr5hl"]
+[ext_resource type="PackedScene" uid="uid://crgiynai0qlwq" path="res://assets/models/senter.glb" id="2_gfjak"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_didx6"]
 radius = 0.35
 height = 1.6
 
-[node name="Player" type="CharacterBody3D" unique_id=1040990758 node_paths=PackedStringArray("Head", "Camera", "InteractRay", "CeilingCheck", "Flashlight", "BodyCollision", "FootstepAudio")]
+[node name="Player" type="CharacterBody3D" unique_id=1040990758 node_paths=PackedStringArray("Head", "Camera", "InteractRay", "CeilingCheck", "Flashlight", "BodyCollision", "FootstepAudio", "HandFlashlightModel")]
 script = ExtResource("1_wr5hl")
 WalkSpeed = 1.0
 JogSpeed = 2.0
 SprintSpeed = 3.5
 StandingEyeHeight = 1.5
 CrouchingEyeHeight = 0.75
+BlackoutHoldDuration = 0.6
+BlackoutFadeDuration = 5.0
+WakeUpDuration = 11.0
 Head = NodePath("Head")
 Camera = NodePath("Head/Camera3D")
 InteractRay = NodePath("Head/Camera3D/InteractRay")
@@ -20,6 +24,7 @@ CeilingCheck = NodePath("CeilingCheck")
 Flashlight = NodePath("Head/Camera3D/Flashlight")
 BodyCollision = NodePath("CollisionShape3D")
 FootstepAudio = NodePath("FootstepAudio")
+HandFlashlightModel = NodePath("Head/Camera3D/HandFlashlight")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=839121876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
@@ -42,6 +47,9 @@ visible = false
 shadow_enabled = true
 spot_range = 12.0
 spot_angle = 35.0
+
+[node name="HandFlashlight" parent="Head/Camera3D" unique_id=780272780 instance=ExtResource("2_gfjak")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.3, -0.24, -0.275)
 
 [node name="FootstepAudio" type="AudioStreamPlayer3D" parent="." unique_id=2109608716]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)

@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://bv17vykanbhtn"]
 
 [ext_resource type="Script" uid="uid://wq2akvxwlme4" path="res://scripts/ui/Hud.cs" id="1_emh6u"]
+[ext_resource type="FontFile" uid="uid://casd8mrfq3sm1" path="res://assets/ui/georgiab.ttf" id="2_7v63g"]
+[ext_resource type="FontFile" uid="uid://biyxyp6kwt6nb" path="res://assets/ui/georgia.ttf" id="2_jb0ce"]
+[ext_resource type="Texture2D" uid="uid://c5v12euhe07wr" path="res://assets/ui/flashlight_icon_off.png" id="3_f1iev"]
+[ext_resource type="Texture2D" uid="uid://bqcc1qxq18ncb" path="res://assets/ui/flashlight_icon_on.png" id="4_ipyef"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1gnn7"]
 bg_color = Color(1, 1, 1, 1)
@@ -19,14 +23,24 @@ script = ExtResource("1_emh6u")
 RoomLabel = NodePath("RoomLabel")
 PromptLabel = NodePath("PromptLabel")
 FlashlightIcon = NodePath("FlashlightIcon")
+FlashlightOnTexture = ExtResource("4_ipyef")
+FlashlightOffTexture = ExtResource("3_f1iev")
 NotePanel = NodePath("NotePanel")
 NoteTitle = NodePath("NotePanel/NoteTitle")
 NoteBody = NodePath("NotePanel/NoteBody")
 CloseNoteButton = NodePath("NotePanel/CloseNoteButton")
 
 [node name="RoomLabel" type="Label" parent="." unique_id=2118847110]
-offset_right = 40.0
+offset_right = 101.0
 offset_bottom = 23.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(72, 42)
+theme_override_colors/font_color = Color(0.8156863, 0.8156863, 0.8156863, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_jb0ce")
+theme_override_font_sizes/font_size = 28
+text = "Storage Room"
 
 [node name="Crosshair" type="Panel" parent="." unique_id=1101648938]
 anchors_preset = 8
@@ -49,11 +63,18 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -20.0
+offset_left = -51.5
 offset_top = -23.0
-offset_right = 20.0
+offset_right = 51.5
 grow_horizontal = 2
 grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -65)
+theme_override_colors/font_color = Color(0.9098039, 0.9098039, 0.9098039, 1)
+theme_override_fonts/font = ExtResource("2_7v63g")
+theme_override_font_sizes/font_size = 24
+text = "E to Interact"
+horizontal_alignment = 1
 
 [node name="FlashlightIcon" type="TextureRect" parent="." unique_id=120630352]
 anchors_preset = 3
@@ -63,10 +84,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -40.0
 offset_top = -40.0
+offset_right = 60.0
+offset_bottom = 60.0
 grow_horizontal = 0
 grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-56, -64)
+texture = ExtResource("4_ipyef")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="NotePanel" type="Panel" parent="." unique_id=1374404302]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

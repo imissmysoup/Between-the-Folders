@@ -49,6 +49,14 @@ def gabung_objek(daftar, nama_baru, titik_origin):
     bpy.ops.object.origin_set(type='ORIGIN_CURSOR')
     return hasil
 
+def ekspor_pada_origin(obj, nama_file):
+    pos_asli = obj.location.copy()
+    obj.location = (0.0, 0.0, 0.0)
+    bpy.ops.object.select_all(action='DESELECT')
+    obj.select_set(True)
+    bpy.ops.export_scene.gltf(filepath=os.path.join(EXPORT_DIR, nama_file), export_format='GLB', use_selection=True)
+    obj.location = pos_asli
+
 def buat_pintu_arsip():
     bersihkan_scene()
     os.makedirs(EXPORT_DIR, exist_ok=True)
@@ -59,7 +67,7 @@ def buat_pintu_arsip():
     mat_kuningan = buat_material("GagangKuningan", (0.74, 0.56, 0.20, 1.0), metallic=0.88, roughness=0.30)
     mat_besi = buat_material("EngselBesi", (0.22, 0.23, 0.25, 1.0), metallic=0.80, roughness=0.45)
 
-    # --- 1. KUSEN PINTU (lubang dalam: lebar 0.90 m x tinggi 2.10 m) ---
+    # --- 1. KUSEN PINTU ---
     k_parts = [
         balok("TiangKusenKiri", (0.07, 0.16, 2.17), (-0.485, 0.0, 1.085), mat_kusen),
         balok("TiangKusenKanan", (0.07, 0.16, 2.17), (0.485, 0.0, 1.085), mat_kusen),
@@ -67,45 +75,33 @@ def buat_pintu_arsip():
     ]
     kusen = gabung_objek(k_parts, "KusenPintu", (0.0, 0.0, 0.0))
 
-    # --- 2. DAUN PINTU (lebar 0.89 m, tinggi 2.09 m, engsel di tepi kanan x = +0.445) ---
-    p_parts = []
-    # Papan utama daun pintu
-    p_parts.append(balok("DaunUtama", (0.89, 0.045, 2.09), (0.0, 0.0, 1.045), mat_pintu))
-
-    # Lis panel timbul atas & bawah di kedua sisi (depan -Y & belakang +Y)
+    # --- 2. DAUN PINTU (tanpa tuas gagang agar gagang bisa berputar terpisah) ---
+    x_gagang = -0.35
+    p_parts = [
+        balok("DaunUtama", (0.89, 0.045, 2.09), (0.0, 0.0, 1.045), mat_pintu),
+        balok("PlatKunci", (0.045, 0.058, 0.18), (x_gagang, 0.0, 1.00), mat_kuningan),
+    ]
     for z_panel, h_panel in [(1.52, 0.72), (0.58, 0.78)]:
         p_parts.append(balok("PanelTimbul", (0.64, 0.057, h_panel), (0.0, 0.0, z_panel), mat_panel))
         p_parts.append(balok("IsiPanel", (0.54, 0.063, h_panel - 0.10), (0.0, 0.0, z_panel), mat_pintu))
-
-    # 3 silinder engsel di sisi kanan (x = +0.445)
     for hz in (0.32, 1.05, 1.78):
         p_parts.append(silinder("Engsel", 0.012, 0.08, (0.445, -0.025, hz), (0, 0, 0), mat_besi))
 
-    # Plat kunci & gagang tuas kuningan di kedua sisi pintu (x = -0.35)
-    x_gagang = -0.35
-    p_parts.append(balok("PlatKunci", (0.045, 0.058, 0.18), (x_gagang, 0.0, 1.00), mat_kuningan))
-    p_parts.append(silinder("PorosGagang", 0.012, 0.11, (x_gagang, 0.0, 1.03), (math.radians(90), 0, 0), mat_kuningan))
+    daun = gabung_objek(p_parts, "DaunPintu", (0.445, 0.0, 0.0))
+
+    # --- 3. GAGANG PINTU TERPISAH (origin tepat di poros putar x = -0.35, z = 1.03) ---
+    g_parts = [
+        silinder("PorosGagang", 0.012, 0.11, (x_gagang, 0.0, 1.03), (math.radians(90), 0, 0), mat_kuningan),
+    ]
     for arah_y in (-0.055, 0.055):
-        p_parts.append(balok("TuasGagang", (0.11, 0.018, 0.020), (x_gagang + 0.045, arah_y, 1.03), mat_kuningan))
+        g_parts.append(balok("TuasGagang", (0.11, 0.018, 0.020), (x_gagang + 0.045, arah_y, 1.03), mat_kuningan))
 
-    titik_engsel = (0.445, 0.0, 0.0)
-    daun = gabung_objek(p_parts, "DaunPintu", titik_engsel)
+    gagang = gabung_objek(g_parts, "GagangPintu", (x_gagang, 0.0, 1.03))
 
-    # Ekspor kusen_pintu.glb
-    bpy.ops.object.select_all(action='DESELECT')
-    kusen.select_set(True)
-    bpy.ops.export_scene.gltf(filepath=os.path.join(EXPORT_DIR, "kusen_pintu.glb"), export_format='GLB', use_selection=True)
-
-    # Ekspor daun_pintu.glb (geser sementara ke 0,0,0 agar origin lokal tepat di engsel dasar)
-    lokasi_asli = daun.location.copy()
-    daun.location = (0.0, 0.0, 0.0)
-    bpy.ops.object.select_all(action='DESELECT')
-    daun.select_set(True)
-    bpy.ops.export_scene.gltf(filepath=os.path.join(EXPORT_DIR, "daun_pintu.glb"), export_format='GLB', use_selection=True)
-
-    # Kembalikan posisi & buka sedikit 25 derajat untuk preview screenshot di Blender
-    daun.location = lokasi_asli
-    daun.rotation_euler[2] = math.radians(25)
-    print("Berhasil ekspor kusen_pintu.glb dan daun_pintu.glb!")
+    # Ekspor ketiga .glb
+    ekspor_pada_origin(kusen, "kusen_pintu.glb")
+    ekspor_pada_origin(daun, "daun_pintu.glb")
+    ekspor_pada_origin(gagang, "gagang_pintu.glb")
+    print("Berhasil ekspor kusen_pintu.glb, daun_pintu.glb, dan gagang_pintu.glb!")
 
 buat_pintu_arsip()

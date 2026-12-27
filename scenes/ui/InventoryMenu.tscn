@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ghlug2ige27a"]
+
+[ext_resource type="Script" uid="uid://b0r4acktuc0h0" path="res://scripts/ui/InventoryMenu.cs" id="1_3pcnt"]
+[ext_resource type="FontFile" uid="uid://biyxyp6kwt6nb" path="res://assets/ui/georgia.ttf" id="2_cq3to"]
+
+[node name="InventoryMenu" type="CanvasLayer" unique_id=909879841]
+script = ExtResource("1_3pcnt")
+UiFont = ExtResource("2_cq3to")

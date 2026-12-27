@@ -4,6 +4,8 @@ public partial class KeyPickup : Interactable
 {
 	[Export] public string KeyId { get; set; } = "key_1";
 	[Export] public string KeyName { get; set; } = "Storage Room Key";
+	[Export(PropertyHint.MultilineText)]
+	public string KeyDescription { get; set; } = "A worn key found inside the archive.";
 
 	public override string GetPrompt(Player player)
 	{
@@ -12,7 +14,7 @@ public partial class KeyPickup : Interactable
 
 	public override void Interact(Player player)
 	{
-		GameManager.Instance?.AddKey(KeyId);
+		GameManager.Instance?.AddKey(KeyId, KeyName, KeyDescription);
 		QueueFree();
 	}
 }

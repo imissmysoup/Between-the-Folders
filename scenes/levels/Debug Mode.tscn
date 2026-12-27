@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://hsm4mw22ljna" path="res://scripts/interactables/PhotoSequencePuzzle.cs" id="9_cu0by"]
 [ext_resource type="Script" uid="uid://c86wdwhp3m7sw" path="res://scripts/interactables/SequenceSwitch.cs" id="10_ihwdb"]
 [ext_resource type="PackedScene" uid="uid://cenifxnq62oaj" path="res://scenes/interactables/KeyPrefab.tscn" id="10_vf53a"]
+[ext_resource type="PackedScene" uid="uid://dtj756qcdqe1f" path="res://scenes/interactables/FlashlightPickupPrefab.tscn" id="13_touh2"]
 [ext_resource type="PackedScene" uid="uid://bdkm685qahox1" path="res://scenes/interactables/SafeBoxPrefab.tscn" id="14_440xv"]
 [ext_resource type="PackedScene" uid="uid://bew0i1sd7ve0a" path="res://scenes/interactables/DoorPrefab.tscn" id="14_i7ajr"]
 
@@ -125,5 +126,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.560887, 0, 0)
 
 [node name="DoorPrefab" parent="." unique_id=1630846688 instance=ExtResource("14_i7ajr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.4345848, 2.7467165)
+
+[node name="FlashlightPickupPrefab" parent="." unique_id=940124375 instance=ExtResource("13_touh2")]
 
 [editable path="CabinetPrefab"]

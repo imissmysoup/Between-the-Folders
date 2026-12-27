@@ -3,10 +3,10 @@ using Godot;
 public partial class Player : CharacterBody3D
 {
 	[ExportGroup("Movement Speeds (GDD Modul 2)")]
-	[Export] public float WalkSpeed { get; set; } = 2.0f;   // Ctrl + WASD
-	[Export] public float JogSpeed { get; set; } = 3.0f;    // WASD (Default)
-	[Export] public float SprintSpeed { get; set; } = 5.0f; // Shift + WASD
-	[Export] public float CrouchSpeed { get; set; } = 1.0f; // C (Toggle)
+	[Export] public float WalkSpeed { get; set; } = 2.0f;
+	[Export] public float JogSpeed { get; set; } = 3.0f;
+	[Export] public float SprintSpeed { get; set; } = 5.0f;
+	[Export] public float CrouchSpeed { get; set; } = 1.0f;
 
 	[ExportGroup("Camera & Crouch")]
 	[Export] public float MouseSensitivity { get; set; } = 0.0025f;
@@ -18,7 +18,14 @@ public partial class Player : CharacterBody3D
 	[Export] public float ZoomFov { get; set; } = 38.0f;
 	[Export] public float ZoomTransitionSpeed { get; set; } = 10.0f;
 	[Export] public float ZoomSensitivityMultiplier { get; set; } = 0.45f;
-	[Export] public float CinematicLookSmoothness { get; set; } = 6.5f; // Makin kecil (mis. 4.0) makin berat/melayang sinematik
+	[Export] public float CinematicLookSmoothness { get; set; } = 6.5f;
+
+	[ExportGroup("Wake Up Animation")]
+	[Export] public bool PlayWakeUpAnimation { get; set; } = true; // Bisa di-Off di Debug Mode
+	[Export] public float WakeUpStartEyeHeight { get; set; } = 0.55f;
+	[Export] public float BlackoutHoldDuration { get; set; } = 1.2f; // Lama layar hitam pekat sebelum mata terbuka
+	[Export] public float BlackoutFadeDuration { get; set; } = 2.0f; // Lama layar hitam memudar jadi terang
+	[Export] public float WakeUpDuration { get; set; } = 3.5f;       // Lama keseluruhan gerak bangun
 
 	[ExportGroup("Node References")]
 	[Export] public Node3D Head { get; set; }
@@ -29,13 +36,26 @@ public partial class Player : CharacterBody3D
 	[Export] public CollisionShape3D BodyCollision { get; set; }
 	[Export] public AudioStreamPlayer3D FootstepAudio { get; set; }
 
+	[ExportGroup("Flashlight Hand Animation")]
+	[Export] public Node3D HandFlashlightModel { get; set; }
+	[Export] public bool StartWithFlashlight { get; set; } = false;
+	[Export] public float FlashlightAnimDuration { get; set; } = 0.24f;
+
+	private Vector3 _flashlightUpPos;
+	private Vector3 _flashlightUpRot;
+	private Vector3 _flashlightDownPos;
+
+	private bool _hasFlashlight = false;
+	private bool _isFlashlightOn = false;
+	private bool _isWakingUp = false;
+	private Tween _flashlightTween;
+
 	private float _gravity;
 	private bool _isCrouching = false;
 	private CapsuleShape3D _capsule;
 	private string _lastPrompt = "";
 	private float _footstepTimer = 0f;
 
-	// Variabel interpolasi posisi & rotasi sinematik
 	private Vector3 _prevBodyPos;
 	private Vector3 _currBodyPos;
 	private float _currentEyeY;
@@ -56,6 +76,7 @@ public partial class Player : CharacterBody3D
 		Flashlight ??= GetNode<SpotLight3D>("Head/Camera3D/Flashlight");
 		BodyCollision ??= GetNode<CollisionShape3D>("CollisionShape3D");
 		FootstepAudio ??= GetNodeOrNull<AudioStreamPlayer3D>("FootstepAudio");
+		HandFlashlightModel ??= GetNodeOrNull<Node3D>("Head/Camera3D/HandFlashlight");
 
 		_capsule = BodyCollision.Shape as CapsuleShape3D;
 
@@ -68,12 +89,99 @@ public partial class Player : CharacterBody3D
 		Camera.Fov = NormalFov;
 
 		Input.MouseMode = Input.MouseModeEnum.Captured;
-		GameManager.Instance?.NotifyFlashlight(Flashlight.Visible);
+
+		_hasFlashlight = StartWithFlashlight;
+		_isFlashlightOn = false;
+		Flashlight.Visible = false;
+
+		if (HandFlashlightModel != null)
+		{
+			_flashlightUpPos = HandFlashlightModel.Position;
+			_flashlightUpRot = HandFlashlightModel.RotationDegrees;
+			_flashlightDownPos = _flashlightUpPos + new Vector3(0f, -0.38f, 0.10f);
+
+			HandFlashlightModel.Position = _flashlightDownPos;
+			HandFlashlightModel.RotationDegrees = _flashlightUpRot + new Vector3(-35f, 0f, 0f);
+			HandFlashlightModel.Visible = false;
+		}
+
+		GameManager.Instance?.SetHasFlashlight(_hasFlashlight);
+		GameManager.Instance?.NotifyFlashlight(false);
+
+		if (PlayWakeUpAnimation)
+			StartWakeUpAnimation();
+		else
+			CallDeferred(MethodName.FinishWakeUpImmediate);
+	}
+
+	private void FinishWakeUpImmediate()
+	{
+		GameManager.Instance?.NotifyWakeUpFinished();
+	}
+
+	private void StartWakeUpAnimation()
+	{
+		_isWakingUp = true;
+		_currentEyeY = WakeUpStartEyeHeight;
+
+		// Mulai duduk rendah menyender dengan kepala sedikit menunduk & miring
+		Head.Position = new Vector3(0f, WakeUpStartEyeHeight, 0f);
+		Camera.RotationDegrees = new Vector3(-16f, 0f, -13f);
+
+		// Efek layar hitam kelopak mata terbuka perlahan
+		CanvasLayer fadeLayer = new() { Layer = 8 };
+		AddChild(fadeLayer);
+		ColorRect blackRect = new()
+		{
+			Color = new Color(0f, 0f, 0f, 1f),
+			MouseFilter = Control.MouseFilterEnum.Ignore
+		};
+		blackRect.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+		fadeLayer.AddChild(blackRect);
+
+		float fase1 = WakeUpDuration * 0.42f;
+		float fase2 = WakeUpDuration * 0.58f;
+
+		// Tween terpisah khusus blackout (tahan hitam dulu, lalu memudar pelan)
+		Tween fadeTween = CreateTween();
+		if (BlackoutHoldDuration > 0f)
+			fadeTween.TweenInterval(BlackoutHoldDuration);
+		fadeTween.TweenProperty(blackRect, "color:a", 0.0f, BlackoutFadeDuration)
+			.SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);
+		fadeTween.Finished += () => fadeLayer.QueueFree();
+
+		// Tween gerak bangun (mulai setelah blackout hold selesai)
+		Tween t = CreateTween();
+		if (BlackoutHoldDuration > 0f)
+			t.TweenInterval(BlackoutHoldDuration);
+
+		// Fase 1: Membuka mata sambil sedikit mengangkat kepala
+		t.Chain().SetParallel(true);
+		t.TweenProperty(Camera, "rotation_degrees", new Vector3(-8f, 0f, -5f), fase1)
+			.SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+		t.TweenProperty(Head, "position:y", WakeUpStartEyeHeight + 0.16f, fase1)
+			.SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+
+		// Fase 2: Bangkit berdiri tegak ke tinggi mata normal
+		t.Chain().SetParallel(true);
+		t.TweenProperty(Head, "position:y", StandingEyeHeight, fase2)
+			.SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.InOut);
+		t.TweenProperty(Camera, "rotation_degrees", Vector3.Zero, fase2)
+			.SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+
+		t.Chain().TweenCallback(Callable.From(() =>
+		{
+			_currentEyeY = StandingEyeHeight;
+			_targetYaw = _currentYaw = Rotation.Y;
+			_targetPitch = _currentPitch = Camera.Rotation.X;
+			_isWakingUp = false;
+			GameManager.Instance?.NotifyWakeUpFinished();
+		}));
 	}
 
 	private bool IsZoomHeld()
 	{
-		if (Input.MouseMode != Input.MouseModeEnum.Captured)
+		if (_isWakingUp || Input.MouseMode != Input.MouseModeEnum.Captured)
 			return false;
 
 		if (InputMap.HasAction("zoom") && Input.IsActionPressed("zoom"))
@@ -84,7 +192,7 @@ public partial class Player : CharacterBody3D
 
 	public override void _UnhandledInput(InputEvent @event)
 	{
-		if (Input.MouseMode != Input.MouseModeEnum.Captured)
+		if (_isWakingUp || Input.MouseMode != Input.MouseModeEnum.Captured)
 			return;
 
 		if (@event is InputEventMouseMotion mouseMotion)
@@ -97,7 +205,6 @@ public partial class Player : CharacterBody3D
 			float limit = Mathf.DegToRad(80.0f);
 			_targetPitch = Mathf.Clamp(_targetPitch - mouseMotion.Relative.Y * sens, -limit, limit);
 
-			// Saat tidak sedang zoom, kamera langsung 1:1 tanpa delay
 			if (!zooming && !_isSettlingFromZoom)
 			{
 				_currentYaw = _targetYaw;
@@ -109,8 +216,8 @@ public partial class Player : CharacterBody3D
 
 		if (@event.IsActionPressed("toggle_flashlight"))
 		{
-			Flashlight.Visible = !Flashlight.Visible;
-			GameManager.Instance?.NotifyFlashlight(Flashlight.Visible);
+			if (_hasFlashlight)
+				SetFlashlightState(!_isFlashlightOn);
 		}
 
 		if (@event.IsActionPressed("crouch"))
@@ -126,14 +233,14 @@ public partial class Player : CharacterBody3D
 
 	public override void _Process(double delta)
 	{
+		if (_isWakingUp) return;
+
 		float dt = (float)delta;
 		bool zooming = IsZoomHeld();
 
-		// 1. Transisi halus FOV Zoom
 		float targetFov = zooming ? ZoomFov : NormalFov;
 		Camera.Fov = Mathf.Lerp(Camera.Fov, targetFov, 1f - Mathf.Exp(-ZoomTransitionSpeed * dt));
 
-		// 2. Efek rotasi kamera sinematik (inersia halus saat Klik Kanan ditahan)
 		if (zooming)
 		{
 			_isSettlingFromZoom = true;
@@ -159,7 +266,6 @@ public partial class Player : CharacterBody3D
 			Camera.Rotation = new Vector3(_currentPitch, 0f, 0f);
 		}
 
-		// 3. Interpolasi posisi mata & tinggi crouch
 		float targetEyeY = _isCrouching ? CrouchingEyeHeight : StandingEyeHeight;
 		_currentEyeY = Mathf.Lerp(_currentEyeY, targetEyeY, 12f * dt);
 
@@ -177,6 +283,16 @@ public partial class Player : CharacterBody3D
 
 		if (!IsOnFloor())
 			velocity.Y -= _gravity * dt;
+
+		if (_isWakingUp)
+		{
+			velocity.X = 0f;
+			velocity.Z = 0f;
+			Velocity = velocity;
+			MoveAndSlide();
+			_currBodyPos = GlobalPosition;
+			return;
+		}
 
 		float currentSpeed = GetCurrentSpeed();
 		Vector2 inputDir = Input.MouseMode == Input.MouseModeEnum.Captured
@@ -207,16 +323,9 @@ public partial class Player : CharacterBody3D
 
 	private float GetCurrentSpeed()
 	{
-		if (_isCrouching)
-			return CrouchSpeed;
-
-		// Saat sedang menahan zoom, otomatis berjalan pelan supaya stabil
-		if (IsZoomHeld() || Input.IsActionPressed("walk_slow"))
-			return WalkSpeed;
-
-		if (Input.IsActionPressed("sprint"))
-			return SprintSpeed;
-
+		if (_isCrouching) return CrouchSpeed;
+		if (IsZoomHeld() || Input.IsActionPressed("walk_slow")) return WalkSpeed;
+		if (Input.IsActionPressed("sprint")) return SprintSpeed;
 		return JogSpeed;
 	}
 
@@ -259,9 +368,7 @@ public partial class Player : CharacterBody3D
 		if (InteractRay != null && InteractRay.IsColliding())
 		{
 			if (InteractRay.GetCollider() is Interactable interactable)
-			{
 				prompt = interactable.GetPrompt(this);
-			}
 		}
 
 		if (prompt != _lastPrompt)
@@ -297,5 +404,69 @@ public partial class Player : CharacterBody3D
 			FootstepAudio.PitchScale = (float)GD.RandRange(0.92, 1.08);
 			FootstepAudio.Play();
 		}
+	}
+
+	public void AcquireFlashlight(string tutorialMessage)
+	{
+		_hasFlashlight = true;
+		GameManager.Instance?.SetHasFlashlight(true);
+		GameManager.Instance?.AddInventoryItem("flashlight", "Flashlight", "An old handheld flashlight found on the floor.");
+		SetFlashlightState(true);
+
+		if (!string.IsNullOrEmpty(tutorialMessage))
+			ShowFlashlightTutorial(tutorialMessage);
+	}
+
+	private void SetFlashlightState(bool turnOn)
+	{
+		_isFlashlightOn = turnOn;
+		Flashlight.Visible = turnOn;
+		GameManager.Instance?.NotifyFlashlight(turnOn);
+
+		if (HandFlashlightModel == null) return;
+
+		_flashlightTween?.Kill();
+		_flashlightTween = CreateTween().SetParallel(true);
+		_flashlightTween.SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+
+		if (turnOn)
+		{
+			HandFlashlightModel.Visible = true;
+			_flashlightTween.TweenProperty(HandFlashlightModel, "position", _flashlightUpPos, FlashlightAnimDuration);
+			_flashlightTween.TweenProperty(HandFlashlightModel, "rotation_degrees", _flashlightUpRot, FlashlightAnimDuration);
+		}
+		else
+		{
+			_flashlightTween.TweenProperty(HandFlashlightModel, "position", _flashlightDownPos, FlashlightAnimDuration * 0.9f);
+			_flashlightTween.TweenProperty(HandFlashlightModel, "rotation_degrees", _flashlightUpRot + new Vector3(-35f, 0f, 0f), FlashlightAnimDuration * 0.9f);
+			_flashlightTween.Finished += () =>
+			{
+				if (!_isFlashlightOn && HandFlashlightModel != null)
+					HandFlashlightModel.Visible = false;
+			};
+		}
+	}
+
+	private void ShowFlashlightTutorial(string text)
+	{
+		CanvasLayer layer = new() { Layer = 6 };
+		AddChild(layer);
+
+		CenterContainer center = new() { MouseFilter = Control.MouseFilterEnum.Ignore };
+		center.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+		center.OffsetTop = 180; // Ubah posisi vertikal (makin besar makin ke bawah)
+		layer.AddChild(center);
+
+		Label lbl = new() { Text = text, HorizontalAlignment = HorizontalAlignment.Center };
+		Font uiFont = GD.Load<Font>("res://assets/ui/georgia.ttf");
+		if (uiFont != null) lbl.AddThemeFontOverride("font", uiFont);
+		lbl.AddThemeFontSizeOverride("font_size", 24); // Ukuran font
+		lbl.AddThemeColorOverride("font_color", new Color("#e8e8e8")); // Warna teks
+		center.AddChild(lbl);
+
+		Tween t = CreateTween();
+		t.TweenInterval(3.2f); // Lama teks tampil (detik)
+		t.TweenProperty(lbl, "modulate:a", 0.0f, 1.0f);
+		t.Finished += () => layer.QueueFree();
 	}
 }
