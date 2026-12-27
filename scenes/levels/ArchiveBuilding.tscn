@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://ddmj042dpvyq8"]
+
+[ext_resource type="Script" uid="uid://c8wkkbs0q8swt" path="res://scripts/levels/LevelController.cs" id="1_sdg78"]
+[ext_resource type="PackedScene" uid="uid://cc44kbhkw5i6u" path="res://scenes/player/Player.tscn" id="2_3rsmj"]
+[ext_resource type="PackedScene" uid="uid://bv17vykanbhtn" path="res://scenes/ui/Hud.tscn" id="3_xem18"]
+[ext_resource type="PackedScene" uid="uid://ba3oumsx0i5pn" path="res://scenes/ui/PauseMenu.tscn" id="4_vmbt0"]
+[ext_resource type="PackedScene" uid="uid://b5hu16hv6em6c" path="res://scenes/levels/MainHall.tscn" id="6_vmbt0"]
+[ext_resource type="PackedScene" uid="uid://cqvkpu435h6os" path="res://scenes/levels/StorageRoom.tscn" id="6_xem18"]
+[ext_resource type="PackedScene" uid="uid://cgeyr0esmai2l" path="res://scenes/levels/PhotoGallery.tscn" id="7_arxik"]
+[ext_resource type="PackedScene" uid="uid://bh6p1g8c2187b" path="res://scenes/levels/HeadRoom.tscn" id="8_arxik"]
+
+[sub_resource type="Environment" id="Environment_didx6"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.17254902, 0.2, 0.2509804, 1)
+ambient_light_energy = 0.25
+ssao_enabled = true
+
+[node name="ArchiveBulding" type="Node3D" unique_id=1357836602]
+script = ExtResource("1_sdg78")
+OpeningMessage = "You wake up in a room you're not familiar with. Find a way out."
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=431593921]
+environment = SubResource("Environment_didx6")
+
+[node name="Player" parent="." unique_id=1040990758 instance=ExtResource("2_3rsmj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4326359, 0, 2.8286738)
+
+[node name="UI" type="Node" parent="." unique_id=1708304712]
+
+[node name="Hud" parent="UI" unique_id=105790112 instance=ExtResource("3_xem18")]
+
+[node name="PauseMenu" parent="UI" unique_id=1519201046 instance=ExtResource("4_vmbt0")]
+
+[node name="StorageRoom" parent="." unique_id=7905571 instance=ExtResource("6_xem18")]
+
+[node name="MainHall" parent="." unique_id=856665493 instance=ExtResource("6_vmbt0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.5)
+
+[node name="PhotoGallery" parent="." unique_id=1836778121 instance=ExtResource("7_arxik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, 24)
+
+[node name="HeadRoom" parent="." unique_id=1406675727 instance=ExtResource("8_arxik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 7.375, 7)

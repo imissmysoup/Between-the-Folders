@@ -8,10 +8,9 @@ public partial class GameManager : Node
 	[Signal] public delegate void PromptChangedEventHandler(string promptText);
 	[Signal] public delegate void FlashlightToggledEventHandler(bool isOn);
 	[Signal] public delegate void RoomChangedEventHandler(string roomName);
-	[Signal] public delegate void NoteOpenedEventHandler(string title, string content);
+	[Signal] public delegate void NoteOpenedEventHandler(string title, string content, string author);
 
-	// Sesuai GDD Hal. 7: Lari (Sprint) hanya diizinkan di Aula Utama
-	public bool AllowSprint { get; set; } = false;
+	public bool AllowSprint { get; set; } = true;
 
 	private readonly HashSet<string> _collectedKeys = new();
 	private readonly Dictionary<string, string> _collectedNotes = new();
@@ -20,8 +19,8 @@ public partial class GameManager : Node
 	{
 		Instance = this;
 	}
-	
-		public override void _ExitTree()
+
+	public override void _ExitTree()
 	{
 		if (Instance == this)
 			Instance = null;
@@ -38,12 +37,15 @@ public partial class GameManager : Node
 		return !string.IsNullOrEmpty(keyId) && _collectedKeys.Contains(keyId);
 	}
 
-	public void SaveAndOpenNote(string title, string content)
+	public void SaveAndOpenNote(string title, string content, string author = "")
 	{
 		if (!string.IsNullOrEmpty(title))
-			_collectedNotes[title] = content;
+		{
+			string savedText = string.IsNullOrEmpty(author) ? content : $"{content}\n\n{author}";
+			_collectedNotes[title] = savedText;
+		}
 
-		EmitSignal(SignalName.NoteOpened, title, content);
+		EmitSignal(SignalName.NoteOpened, title, content, author);
 	}
 
 	public IReadOnlyDictionary<string, string> GetSavedNotes() => _collectedNotes;
@@ -68,6 +70,6 @@ public partial class GameManager : Node
 	{
 		_collectedKeys.Clear();
 		_collectedNotes.Clear();
-		AllowSprint = false;
+		AllowSprint = true;
 	}
 }

@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://8wcipyxkgkeo"]
+
+[ext_resource type="Texture2D" uid="uid://bmef5kwfwr0q2" path="res://assets/textures/PopcornWallPutih/Wallpaper001A_1K-JPG_Color.jpg" id="1_dhrjj"]
+[ext_resource type="Texture2D" uid="uid://bfrplsb7wuaf3" path="res://assets/textures/PopcornWallPutih/Wallpaper001A_1K-JPG_NormalGL.jpg" id="2_8gg43"]
+[ext_resource type="Texture2D" uid="uid://l1bx154b2eiv" path="res://assets/textures/PopcornWallPutih/Wallpaper001A_1K-JPG_Roughness.jpg" id="3_p0qfc"]
+
+[resource]
+albedo_texture = ExtResource("1_dhrjj")
+roughness_texture = ExtResource("3_p0qfc")
+normal_enabled = true
+normal_texture = ExtResource("2_8gg43")
+uv1_triplanar = true
+uv1_world_triplanar = true

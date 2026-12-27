@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://w6c5g7hapl7o"]
+
+[ext_resource type="Script" uid="uid://bqcgxw2ahn0he" path="res://scripts/interactables/KeyPickup.cs" id="1_dr825"]
+[ext_resource type="PackedScene" uid="uid://cy802406i6o4e" path="res://assets/models/kunci_laci.glb" id="2_dr825"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_matad"]
+size = Vector3(0.039790038, 0.023, 0.04294922)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hovp0"]
+size = Vector3(0.018620607, 0.023, 0.0744148)
+
+[node name="DrawerKeyPrefab" type="StaticBody3D" unique_id=1801030100]
+script = ExtResource("1_dr825")
+KeyId = "drawer_key_1"
+KeyName = "Drawer Key"
+
+[node name="kunci_laci" parent="." unique_id=1555218905 instance=ExtResource("2_dr825")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1302185266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00037841685, 0.008076191, -0.03291008)
+shape = SubResource("BoxShape3D_matad")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=281525331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0021179188, 0.008076191, 0.02603259)
+shape = SubResource("BoxShape3D_hovp0")

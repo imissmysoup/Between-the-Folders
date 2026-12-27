@@ -27,7 +27,7 @@ public partial class LockedDoor : Interactable
 		if (!_isUnlocked && !(GameManager.Instance?.HasKey(RequiredKeyId) ?? false))
 			return LockedMessage;
 
-		return _isOpen ? "Press E to close door" : "Press E to open door";
+		return _isOpen ? "E to close door" : "E to open door";
 	}
 
 	public override void Interact(Player player)

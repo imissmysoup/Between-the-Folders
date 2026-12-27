@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b5hu16hv6em6c"]
+
+[ext_resource type="Script" uid="uid://dwfhh4u30pees" path="res://scripts/levels/RoomZone.cs" id="1_isih4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2jies"]
+size = Vector3(6, 7.25, 12)
+
+[node name="MainHall" type="Node3D" unique_id=856665493]
+
+[node name="RoomZone" type="Area3D" parent="." unique_id=1594989583]
+script = ExtResource("1_isih4")
+RoomDisplayName = "Main Hall"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoomZone" unique_id=274552872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.625, 0)
+shape = SubResource("BoxShape3D_2jies")
+
+[node name="Geometry" type="Node3D" parent="." unique_id=1753844784]
+
+[node name="MainHall 1" type="CSGBox3D" parent="Geometry" unique_id=235481999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+use_collision = true
+size = Vector3(6, 0.25, 12)
+
+[node name="MainHall 2" type="CSGBox3D" parent="Geometry" unique_id=851285706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.625, 0)
+use_collision = true
+size = Vector3(6, 0.25, 12)
+
+[node name="MainHall 3" type="CSGBox3D" parent="Geometry" unique_id=155657035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 3.625, 8.5)
+use_collision = true
+size = Vector3(2, 0.25, 5)
+
+[node name="Interactables" type="Node3D" parent="." unique_id=1836726878]
+
+[node name="Props" type="Node3D" parent="." unique_id=1868571695]
+
+[node name="Lights" type="Node3D" parent="." unique_id=908918650]

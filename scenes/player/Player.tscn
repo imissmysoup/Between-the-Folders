@@ -8,8 +8,11 @@ height = 1.6
 
 [node name="Player" type="CharacterBody3D" unique_id=1040990758 node_paths=PackedStringArray("Head", "Camera", "InteractRay", "CeilingCheck", "Flashlight", "BodyCollision", "FootstepAudio")]
 script = ExtResource("1_wr5hl")
-StandingEyeHeight = 1.4
-CrouchingEyeHeight = 0.7
+WalkSpeed = 1.0
+JogSpeed = 2.0
+SprintSpeed = 3.5
+StandingEyeHeight = 1.5
+CrouchingEyeHeight = 0.75
 Head = NodePath("Head")
 Camera = NodePath("Head/Camera3D")
 InteractRay = NodePath("Head/Camera3D/InteractRay")
@@ -36,7 +39,9 @@ target_position = Vector3(0, 0, -2.2)
 
 [node name="Flashlight" type="SpotLight3D" parent="Head/Camera3D" unique_id=168903335]
 visible = false
+shadow_enabled = true
 spot_range = 12.0
+spot_angle = 35.0
 
 [node name="FootstepAudio" type="AudioStreamPlayer3D" parent="." unique_id=2109608716]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)

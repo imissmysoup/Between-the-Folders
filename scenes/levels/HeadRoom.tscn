@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bh6p1g8c2187b"]
+
+[ext_resource type="Script" uid="uid://dwfhh4u30pees" path="res://scripts/levels/RoomZone.cs" id="1_1hcdc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tqw0h"]
+size = Vector3(4, 3.5, 5)
+
+[node name="HeadRoom" type="Node3D" unique_id=1406675727]
+
+[node name="RoomZone" type="Area3D" parent="." unique_id=1563785413]
+script = ExtResource("1_1hcdc")
+RoomDisplayName = "Head Archivist's Office"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoomZone" unique_id=2095219132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+shape = SubResource("BoxShape3D_tqw0h")
+
+[node name="Geometry" type="Node3D" parent="." unique_id=1713942435]
+
+[node name="HeadRoom" type="CSGBox3D" parent="Geometry" unique_id=228898931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+use_collision = true
+size = Vector3(4, 0.25, 5)
+
+[node name="Interactables" type="Node3D" parent="." unique_id=1462894134]
+
+[node name="Props" type="Node3D" parent="." unique_id=1079253166]
+
+[node name="Lights" type="Node3D" parent="." unique_id=1190164533]

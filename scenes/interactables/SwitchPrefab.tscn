@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ndxyd8q2lpik"]
+
+[ext_resource type="Script" uid="uid://lj3vq6l78why" path="res://scripts/interactables/LightSwitch.cs" id="1_i60ue"]
+[ext_resource type="PackedScene" uid="uid://55ur2ms6a2at" path="res://assets/models/saklar_plat.glb" id="2_ch4qt"]
+[ext_resource type="PackedScene" uid="uid://3ikj5v4tuqfm" path="res://assets/models/saklar_tuas.glb" id="3_u7ed2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_didx6"]
+size = Vector3(0.1, 0.14, 0.04)
+
+[node name="SwitchPrefab" type="StaticBody3D" unique_id=857797277 node_paths=PackedStringArray("TogglePivot")]
+script = ExtResource("1_i60ue")
+TogglePivot = NodePath("saklar_tuas")
+IsUp = true
+
+[node name="saklar_plat" parent="." unique_id=933780943 instance=ExtResource("2_ch4qt")]
+
+[node name="saklar_tuas" parent="." unique_id=26701125 instance=ExtResource("3_u7ed2")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1664665353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.015)
+shape = SubResource("BoxShape3D_didx6")

@@ -28,7 +28,7 @@ public partial class SafeBox : Interactable
 	public override string GetPrompt(Player player)
 	{
 		if (_isUnlocked || _isKeypadOpen) return "";
-		return "Press E to enter safe code";
+		return "E to enter safe code";
 	}
 
 	public override void Interact(Player player)
@@ -207,7 +207,7 @@ public partial class SafeBox : Interactable
 			grid.AddChild(btn);
 		}
 
-		Button closeBtn = new() { Text = "Tutup (Esc)", CustomMinimumSize = new Vector2(0, 36) };
+		Button closeBtn = new() { Text = "Close (Esc)", CustomMinimumSize = new Vector2(0, 36) };
 		closeBtn.Pressed += CloseKeypad;
 		vbox.AddChild(closeBtn);
 	}

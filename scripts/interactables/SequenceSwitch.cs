@@ -22,7 +22,7 @@ public partial class SequenceSwitch : Interactable
 		if (PuzzleManager == null || PuzzleManager.IsSolved || PuzzleManager.IsResetting)
 			return "";
 
-		return _isSelected ? $"{ItemLabel} (Selected)" : $"Press E to select {ItemLabel}";
+		return _isSelected ? $"{ItemLabel} (Selected)" : $"E to Interact";
 	}
 
 	public override void Interact(Player player)

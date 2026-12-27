@@ -32,8 +32,8 @@ grow_vertical = 2
 
 [node name="ResumeButton" type="Button" parent="Panel/VBoxContainer" unique_id=187141354]
 layout_mode = 2
-text = "Lanjutkan"
+text = "Resume"
 
 [node name="MainMenuButton" type="Button" parent="Panel/VBoxContainer" unique_id=341585102]
 layout_mode = 2
-text = "Menu Utama"
+text = "Main Menu"

@@ -6,7 +6,7 @@ public partial class MainMenu : Control
 	[Export] public Button QuitButton { get; set; }
 
 	[Export(PropertyHint.File, "*.tscn")]
-	public string FirstLevelScenePath { get; set; } = "res://scenes/levels/Level1Storage.tscn";
+	public string ArchiveBuildingScenePath { get; set; } = "res://scenes/levels/ArchiveBuilding.tscn";
 
 	public override void _Ready()
 	{
@@ -23,8 +23,8 @@ public partial class MainMenu : Control
 	private void OnStartPressed()
 	{
 		GameManager.Instance?.ResetProgress();
-		if (!string.IsNullOrEmpty(FirstLevelScenePath))
-			GetTree().ChangeSceneToFile(FirstLevelScenePath);
+		if (!string.IsNullOrEmpty(ArchiveBuildingScenePath))
+			GetTree().ChangeSceneToFile(ArchiveBuildingScenePath);
 	}
 
 	private void OnQuitPressed()

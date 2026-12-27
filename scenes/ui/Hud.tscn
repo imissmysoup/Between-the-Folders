@@ -27,7 +27,6 @@ CloseNoteButton = NodePath("NotePanel/CloseNoteButton")
 [node name="RoomLabel" type="Label" parent="." unique_id=2118847110]
 offset_right = 40.0
 offset_bottom = 23.0
-text = "Storage Room"
 
 [node name="Crosshair" type="Panel" parent="." unique_id=1101648938]
 anchors_preset = 8
@@ -68,7 +67,6 @@ grow_horizontal = 0
 grow_vertical = 0
 
 [node name="NotePanel" type="Panel" parent="." unique_id=1374404302]
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -94,7 +92,15 @@ layout_mode = 0
 offset_left = 20.0
 offset_top = 65.0
 offset_right = 300.0
-offset_bottom = 380.0
+offset_bottom = 349.0
+
+[node name="NoteAuthor" type="Label" parent="NotePanel" unique_id=34141939]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 358.0
+offset_right = 300.0
+offset_bottom = 388.0
+horizontal_alignment = 2
 
 [node name="CloseNoteButton" type="Button" parent="NotePanel" unique_id=504736254]
 layout_mode = 0
@@ -102,4 +108,4 @@ offset_left = 110.0
 offset_top = 395.0
 offset_right = 210.0
 offset_bottom = 431.0
-text = "Tutup"
+text = "Close"

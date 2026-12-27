@@ -6,7 +6,7 @@ public partial class EndScreen : Control
 	[Export] public Button MainMenuButton { get; set; }
 
 	[Export(PropertyHint.File, "*.tscn")]
-	public string FirstLevelScenePath { get; set; } = "res://scenes/levels/Level1Storage.tscn";
+	public string ArchiveBuildingScenePath { get; set; } = "res://scenes/levels/ArchiveBuilding.tscn";
 
 	[Export(PropertyHint.File, "*.tscn")]
 	public string MainMenuScenePath { get; set; } = "res://scenes/ui/MainMenu.tscn";
@@ -26,8 +26,8 @@ public partial class EndScreen : Control
 	private void OnPlayAgainPressed()
 	{
 		GameManager.Instance?.ResetProgress();
-		if (!string.IsNullOrEmpty(FirstLevelScenePath))
-			GetTree().ChangeSceneToFile(FirstLevelScenePath);
+		if (!string.IsNullOrEmpty(ArchiveBuildingScenePath))
+			GetTree().ChangeSceneToFile(ArchiveBuildingScenePath);
 	}
 
 	private void OnMainMenuPressed()

@@ -41,19 +41,19 @@ grow_vertical = 2
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=2090029264]
 layout_mode = 2
 theme_override_font_sizes/font_size = 38
-text = "Keluar dari Arsip"
+text = "You have Escaped!"
 horizontal_alignment = 1
 
 [node name="Label2" type="Label" parent="VBoxContainer" unique_id=1279688795]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-text = "Kamu berhasil membuka pintu utama dan lolos dari gedung arsip."
+text = "You unlocked the main door and escaped the archive."
 horizontal_alignment = 1
 
 [node name="PlayAgainButton" type="Button" parent="VBoxContainer" unique_id=870242337]
 layout_mode = 2
-text = "Main Lagi"
+text = "Play Again"
 
 [node name="MainMenuButton" type="Button" parent="VBoxContainer" unique_id=33998853]
 layout_mode = 2
-text = "Menu Utama"
+text = "Main Menu"

@@ -43,8 +43,8 @@ text = "Between the Folders"
 
 [node name="StartButton" type="Button" parent="VBoxContainer" unique_id=166298821]
 layout_mode = 2
-text = "Mulai"
+text = "Start"
 
 [node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=758245637]
 layout_mode = 2
-text = "Keluar"
+text = "Quit"

@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://byto34cfa5qxk"]
+
+[ext_resource type="Texture2D" uid="uid://do5spehru0q54" path="res://assets/textures/Paper/Paper003_1K-JPG_Color.jpg" id="1_xgglg"]
+[ext_resource type="Texture2D" uid="uid://km4s7602x8ek" path="res://assets/textures/Paper/Paper003_1K-JPG_NormalGL.jpg" id="2_s01cc"]
+[ext_resource type="Texture2D" uid="uid://cvhbewi8ji6w2" path="res://assets/textures/Paper/Paper003_1K-JPG_Roughness.jpg" id="3_m13ns"]
+
+[resource]
+albedo_color = Color(0.9019608, 0.8627451, 0.78431374, 1)
+albedo_texture = ExtResource("1_xgglg")
+roughness_texture = ExtResource("3_m13ns")
+normal_enabled = true
+normal_texture = ExtResource("2_s01cc")
+uv1_scale = Vector3(2.5, 2.5, 2.5)
+uv1_triplanar = true
+uv1_world_triplanar = true

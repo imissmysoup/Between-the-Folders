@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://c52mm4lfqowv2"]
 
 [ext_resource type="Script" uid="uid://co8srh0hhfk8y" path="res://scripts/interactables/NoteItem.cs" id="1_wem72"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1l6rk"]
-albedo_color = Color(0.9019608, 0.8627451, 0.78431374, 1)
+[ext_resource type="Material" uid="uid://byto34cfa5qxk" path="res://assets/textures/Paper.tres" id="2_i70b8"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_didx6"]
-material = SubResource("StandardMaterial3D_1l6rk")
+material = ExtResource("2_i70b8")
 size = Vector3(0.21, 0.004, 0.29)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_didx6"]
