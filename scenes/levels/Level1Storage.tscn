@@ -1,17 +1,9 @@
-[gd_scene format=3 uid="uid://c7oj3qbo58vdu"]
+[gd_scene format=3 uid="uid://ddmj042dpvyq8"]
 
-[ext_resource type="Script" uid="uid://c8wkkbs0q8swt" path="res://scripts/levels/LevelController.cs" id="1_07w05"]
-[ext_resource type="PackedScene" uid="uid://cc44kbhkw5i6u" path="res://scenes/player/Player.tscn" id="2_nf787"]
-[ext_resource type="PackedScene" uid="uid://bv17vykanbhtn" path="res://scenes/ui/Hud.tscn" id="3_dv6aw"]
-[ext_resource type="PackedScene" uid="uid://ba3oumsx0i5pn" path="res://scenes/ui/PauseMenu.tscn" id="4_71f0s"]
-[ext_resource type="PackedScene" uid="uid://brvcuuocclbpu" path="res://scenes/interactables/CabinetPrefab.tscn" id="5_b51en"]
-[ext_resource type="Script" uid="uid://bqcgxw2ahn0he" path="res://scripts/interactables/KeyPickup.cs" id="5_dv6aw"]
-[ext_resource type="PackedScene" uid="uid://c52mm4lfqowv2" path="res://scenes/interactables/NotePrefab.tscn" id="5_i7ajr"]
-[ext_resource type="Script" uid="uid://hsm4mw22ljna" path="res://scripts/interactables/PhotoSequencePuzzle.cs" id="9_cu0by"]
-[ext_resource type="Script" uid="uid://c86wdwhp3m7sw" path="res://scripts/interactables/SequenceSwitch.cs" id="10_ihwdb"]
-[ext_resource type="PackedScene" uid="uid://cenifxnq62oaj" path="res://scenes/interactables/KeyPrefab.tscn" id="10_vf53a"]
-[ext_resource type="PackedScene" uid="uid://bdkm685qahox1" path="res://scenes/interactables/SafeBoxPrefab.tscn" id="14_440xv"]
-[ext_resource type="PackedScene" uid="uid://bew0i1sd7ve0a" path="res://scenes/interactables/DoorPrefab.tscn" id="14_i7ajr"]
+[ext_resource type="Script" uid="uid://c8wkkbs0q8swt" path="res://scripts/levels/LevelController.cs" id="1_qqril"]
+[ext_resource type="PackedScene" uid="uid://cc44kbhkw5i6u" path="res://scenes/player/Player.tscn" id="2_ak4l5"]
+[ext_resource type="PackedScene" uid="uid://bv17vykanbhtn" path="res://scenes/ui/Hud.tscn" id="3_00w2t"]
+[ext_resource type="PackedScene" uid="uid://ba3oumsx0i5pn" path="res://scenes/ui/PauseMenu.tscn" id="4_72chi"]
 
 [sub_resource type="Environment" id="Environment_didx6"]
 background_mode = 1
@@ -20,110 +12,14 @@ ambient_light_color = Color(0.17254902, 0.2, 0.2509804, 1)
 ambient_light_energy = 0.25
 ssao_enabled = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_pfqoc"]
-size = Vector3(0.5, 0.4, 0.05)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_w2kim"]
-size = Vector3(0.5, 0.4, 0.05)
-
-[sub_resource type="BoxMesh" id="BoxMesh_w2kim"]
-size = Vector3(0.25, 0.25, 0.25)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_ugmbt"]
-size = Vector3(0.25, 0.25, 0.25)
-
 [node name="Level1Storage" type="Node3D" unique_id=1357836602]
-script = ExtResource("1_07w05")
+script = ExtResource("1_qqril")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=431593921]
 environment = SubResource("Environment_didx6")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=929231115]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
-use_collision = true
-size = Vector3(10, 1, 10)
+[node name="Player" parent="." unique_id=1040990758 instance=ExtResource("2_ak4l5")]
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=171178169]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 4.5, -4.5)
-use_collision = true
-size = Vector3(10, 1, 10)
+[node name="Hud" parent="." unique_id=105790112 instance=ExtResource("3_00w2t")]
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=607936242]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 4.5, 4.5)
-use_collision = true
-size = Vector3(10, 1, 10)
-
-[node name="Player" parent="." unique_id=1040990758 instance=ExtResource("2_nf787")]
-
-[node name="Hud" parent="." unique_id=105790112 instance=ExtResource("3_dv6aw")]
-
-[node name="PauseMenu" parent="." unique_id=1519201046 instance=ExtResource("4_71f0s")]
-
-[node name="CabinetPrefab" parent="." unique_id=2007022528 instance=ExtResource("5_b51en")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.713, -0.5, 3.621)
-
-[node name="KeyPrefab" parent="CabinetPrefab/DrawerBottom" parent_id_path=PackedInt32Array(2007022528, 607911996) index="2" unique_id=1801030100 instance=ExtResource("10_vf53a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57, 0)
-
-[node name="NotePrefab" parent="CabinetPrefab" unique_id=1518811306 instance=ExtResource("5_i7ajr")]
-transform = Transform3D(-0.8987942, 0, 0.43837088, 0, 1, 0, -0.43837088, 0, -0.8987942, -0.045075893, 0.785, 0.0051214695)
-
-[node name="PhotoPuzzle" type="Node3D" parent="." unique_id=1476773434 node_paths=PackedStringArray("RewardObject")]
-script = ExtResource("9_cu0by")
-RewardObject = NodePath("Key3")
-
-[node name="Photo1" type="StaticBody3D" parent="PhotoPuzzle" unique_id=1193267874 node_paths=PackedStringArray("PuzzleManager")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.532, 1.654, -3.9)
-script = ExtResource("10_ihwdb")
-PuzzleManager = NodePath("..")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="PhotoPuzzle/Photo1" unique_id=152341559]
-mesh = SubResource("BoxMesh_pfqoc")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PhotoPuzzle/Photo1" unique_id=1293199562]
-shape = SubResource("BoxShape3D_w2kim")
-
-[node name="Photo2" type="StaticBody3D" parent="PhotoPuzzle" unique_id=838449731 node_paths=PackedStringArray("PuzzleManager")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -3.9)
-script = ExtResource("10_ihwdb")
-PuzzleManager = NodePath("..")
-SwitchId = 2
-ItemLabel = "Photo #2"
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="PhotoPuzzle/Photo2" unique_id=823344636]
-mesh = SubResource("BoxMesh_pfqoc")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PhotoPuzzle/Photo2" unique_id=1927759946]
-shape = SubResource("BoxShape3D_w2kim")
-
-[node name="Photo3" type="StaticBody3D" parent="PhotoPuzzle" unique_id=858255112 node_paths=PackedStringArray("PuzzleManager")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.65, -3.9)
-script = ExtResource("10_ihwdb")
-PuzzleManager = NodePath("..")
-SwitchId = 3
-ItemLabel = "Photo #3"
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="PhotoPuzzle/Photo3" unique_id=726575049]
-mesh = SubResource("BoxMesh_pfqoc")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PhotoPuzzle/Photo3" unique_id=377201856]
-shape = SubResource("BoxShape3D_w2kim")
-
-[node name="Key3" type="StaticBody3D" parent="PhotoPuzzle" unique_id=1137888426]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.72682)
-script = ExtResource("5_dv6aw")
-KeyId = "key_3"
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="PhotoPuzzle/Key3" unique_id=1603925829]
-mesh = SubResource("BoxMesh_w2kim")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PhotoPuzzle/Key3" unique_id=836137711]
-shape = SubResource("BoxShape3D_ugmbt")
-
-[node name="SafeBoxPrefab" parent="." unique_id=125250462 instance=ExtResource("14_440xv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.560887, 0, 0)
-
-[node name="DoorPrefab" parent="." unique_id=1630846688 instance=ExtResource("14_i7ajr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.4345848, 2.7467165)
-
-[editable path="CabinetPrefab"]
+[node name="PauseMenu" parent="." unique_id=1519201046 instance=ExtResource("4_72chi")]

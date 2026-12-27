@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://oowf7y86kolh"
-path="res://.godot/imported/deretan_buku.glb-935b92530d789be23239856592ce329f.scn"
+path="res://.godot/imported/buku_deretan.glb-8af4442181c1a5823c61025137d7860b.scn"
 
 [deps]
 
-source_file="res://assets/models/deretan_buku.glb"
-dest_files=["res://.godot/imported/deretan_buku.glb-935b92530d789be23239856592ce329f.scn"]
+source_file="res://assets/models/buku_deretan.glb"
+dest_files=["res://.godot/imported/buku_deretan.glb-8af4442181c1a5823c61025137d7860b.scn"]
 
 [params]
 

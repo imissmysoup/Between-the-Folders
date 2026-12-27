@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://k83rvi4p6mqe"
-path="res://.godot/imported/tumpukan_buku.glb-34a420f6995bcc57bfe8dcbabe80a066.scn"
+uid="uid://dqph7c0x24fro"
+path="res://.godot/imported/folder_tumpukan.glb-e0942f0886662e62a9b2c845c55bfef4.scn"
 
 [deps]
 
-source_file="res://assets/models/tumpukan_buku.glb"
-dest_files=["res://.godot/imported/tumpukan_buku.glb-34a420f6995bcc57bfe8dcbabe80a066.scn"]
+source_file="res://assets/models/folder_tumpukan.glb"
+dest_files=["res://.godot/imported/folder_tumpukan.glb-e0942f0886662e62a9b2c845c55bfef4.scn"]
 
 [params]
 
