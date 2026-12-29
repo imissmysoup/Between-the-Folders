@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bqcgxw2ahn0he" path="res://scripts/interactables/KeyPickup.cs" id="1_dr825"]
 [ext_resource type="PackedScene" uid="uid://cy802406i6o4e" path="res://assets/models/kunci_laci.glb" id="2_dr825"]
+[ext_resource type="AudioStream" uid="uid://b21j60fvac8un" path="res://assets/audio/sfx/key_pickup.ogg" id="2_gukcw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_matad"]
 size = Vector3(0.039790038, 0.023, 0.04294922)
@@ -13,6 +14,7 @@ size = Vector3(0.018620607, 0.023, 0.0744148)
 script = ExtResource("1_dr825")
 KeyId = "drawer_key_1"
 KeyName = "Drawer Key"
+PickupSound = ExtResource("2_gukcw")
 
 [node name="kunci_laci" parent="." unique_id=1555218905 instance=ExtResource("2_dr825")]
 

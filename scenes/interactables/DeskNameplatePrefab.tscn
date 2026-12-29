@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://lohtcc1urtjk"]
+
+[ext_resource type="PackedScene" uid="uid://dl7eyn04eqasf" path="res://assets/models/desk_nameplate.glb" id="1_2fa8j"]
+[ext_resource type="Script" uid="uid://vc5twjdb13wc" path="res://scripts/interactables/DoorPlaque.cs" id="2_xesks"]
+[ext_resource type="FontFile" uid="uid://bkjvm4d0kv307" path="res://assets/ui/LHANDW.TTF" id="3_xesks"]
+
+[node name="DeskNameplatePrefab" unique_id=1121794792 node_paths=PackedStringArray("LabelNode") instance=ExtResource("1_2fa8j")]
+script = ExtResource("2_xesks")
+TextColor = Color(0.43515253, 0.30185768, 0.019594258, 1)
+LabelNode = NodePath("DeskNameplate/NameTitle")
+
+[node name="NameTitle" type="Label3D" parent="DeskNameplate" parent_id_path=PackedInt32Array(866309420) index="1" unique_id=1996152632]
+transform = Transform3D(1, 0, 0, 0, 0.92718387, 0.37460658, 0, -0.37460658, 0.92718387, 0, 0.032, 0.024)
+pixel_size = 0.0003
+shaded = true
+modulate = Color(0.43515253, 0.30185768, 0.019594258, 1)
+outline_modulate = Color(1, 1, 1, 1)
+text = "Storage Room"
+font = ExtResource("3_xesks")
+font_size = 96
+outline_size = 8

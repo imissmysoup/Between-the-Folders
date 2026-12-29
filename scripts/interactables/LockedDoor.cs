@@ -32,7 +32,6 @@ public partial class LockedDoor : Interactable
 	public override string GetPrompt(Player player)
 	{
 		if (_isMoving) return "";
-		// Tidak membocorkan status terkunci sebelum dicoba
 		return _isOpen ? "E to close door" : "E to open door";
 	}
 
@@ -49,6 +48,8 @@ public partial class LockedDoor : Interactable
 			}
 
 			_isUnlocked = true;
+			string keyName = GameManager.Instance?.GetItemName(RequiredKeyId) ?? RequiredKeyId;
+			GameManager.Instance?.ShowFeedback($"Used {keyName}.");
 		}
 
 		if (!string.IsNullOrEmpty(NextScenePath))
@@ -64,7 +65,6 @@ public partial class LockedDoor : Interactable
 		if (doorSfx != null && doorSfx.Stream != null)
 			doorSfx.Play();
 
-		// Animasi gagang ditekan turun lalu kembali saat pintu berayun
 		if (HandlePivot != null)
 		{
 			Tween handleTween = CreateTween();
@@ -90,7 +90,6 @@ public partial class LockedDoor : Interactable
 
 		if (HandlePivot != null)
 		{
-			// Gagang dicoba ditekan turun 2x tapi macet
 			Tween rattle = CreateTween();
 			rattle.TweenProperty(HandlePivot, "rotation_degrees:z", -18f, 0.07f);
 			rattle.TweenProperty(HandlePivot, "rotation_degrees:z", -4f, 0.06f);

@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cs22b58ju3xuv"]
+
+[ext_resource type="Texture2D" uid="uid://cpftalsuap0sc" path="res://assets/textures/MarblePillar/Marble012_1K-JPG_Color.jpg" id="1_y2f3k"]
+[ext_resource type="Texture2D" uid="uid://6n6ekmtfyoi8" path="res://assets/textures/MarblePillar/Marble012_1K-JPG_NormalGL.jpg" id="2_geiew"]
+[ext_resource type="Texture2D" uid="uid://808olr1u25ur" path="res://assets/textures/MarblePillar/Marble012_1K-JPG_Roughness.jpg" id="3_vt6ia"]
+
+[resource]
+albedo_texture = ExtResource("1_y2f3k")
+roughness_texture = ExtResource("3_vt6ia")
+normal_enabled = true
+normal_scale = 10.0
+normal_texture = ExtResource("2_geiew")
+uv1_scale = Vector3(1.25, 1.25, 1.25)
+uv1_triplanar = true
+uv1_world_triplanar = true

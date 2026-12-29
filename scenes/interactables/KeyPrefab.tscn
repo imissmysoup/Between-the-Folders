@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://d1e1rihki55a1" path="res://assets/models/kunci.glb" id="1_2a5l1"]
 [ext_resource type="Script" uid="uid://bqcgxw2ahn0he" path="res://scripts/interactables/KeyPickup.cs" id="1_matad"]
+[ext_resource type="AudioStream" uid="uid://b21j60fvac8un" path="res://assets/audio/sfx/key_pickup.ogg" id="2_hovp0"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_matad"]
 size = Vector3(0.08, 0.023, 0.08)
@@ -11,6 +12,7 @@ size = Vector3(0.035288088, 0.023, 0.10942676)
 
 [node name="KeyPrefab" type="StaticBody3D" unique_id=1801030100]
 script = ExtResource("1_matad")
+PickupSound = ExtResource("2_hovp0")
 
 [node name="kunci" parent="." unique_id=512657220 instance=ExtResource("1_2a5l1")]
 

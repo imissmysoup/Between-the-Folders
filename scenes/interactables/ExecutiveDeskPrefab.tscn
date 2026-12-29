@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://blgpevke3etqe"]
+
+[ext_resource type="PackedScene" uid="uid://c8f5nmxs61xw3" path="res://assets/models/meja_eksekutif.glb" id="1_ciflj"]
+[ext_resource type="PackedScene" uid="uid://buh26b0eni26v" path="res://scenes/interactables/ExecDrawerSideUnit.tscn" id="2_mvfya"]
+[ext_resource type="PackedScene" uid="uid://dck5i1ehcvgf5" path="res://scenes/interactables/ExecDrawerCenterUnit.tscn" id="3_b6aej"]
+
+[node name="ExecutiveDeskPrefab" type="Node3D" unique_id=1021545128]
+
+[node name="meja_eksekutif" parent="." unique_id=1375339314 instance=ExtResource("1_ciflj")]
+
+[node name="DrawerLeftTop" parent="." unique_id=407035667 instance=ExtResource("2_mvfya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.555, 0.502, 0)
+
+[node name="DrawerLeftMiddle" parent="." unique_id=232139964 instance=ExtResource("2_mvfya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.555, 0.297, 0)
+
+[node name="DrawerLeftBottom" parent="." unique_id=1085459193 instance=ExtResource("2_mvfya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.555, 0.092, 0)
+
+[node name="DrawerRightTop" parent="." unique_id=884643870 instance=ExtResource("2_mvfya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.555, 0.502, 0)
+
+[node name="DrawerRightMiddle" parent="." unique_id=1689373729 instance=ExtResource("2_mvfya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.555, 0.297, 0)
+
+[node name="DrawerRightBottom" parent="." unique_id=1447189159 instance=ExtResource("2_mvfya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.555, 0.092, 0)
+
+[node name="DrawerCenter" parent="." unique_id=849461134 instance=ExtResource("3_b6aej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.637, 0)

@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://25floigl27um"]
+
+[ext_resource type="PackedScene" uid="uid://dvvpofstnwu4y" path="res://assets/models/mug_kopi.glb" id="1_kqata"]
+
+[node name="CoffeeMugPrefab" unique_id=1409825055 instance=ExtResource("1_kqata")]

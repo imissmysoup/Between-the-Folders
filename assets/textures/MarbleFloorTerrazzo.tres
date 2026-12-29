@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cb65gt8lfs86s"]
+
+[ext_resource type="Texture2D" uid="uid://catj66ft36530" path="res://assets/textures/MarbleFloorTerrazzo/Terrazzo019M_1K-JPG_Color.jpg" id="1_1r0hw"]
+[ext_resource type="Texture2D" uid="uid://cliodjuj4j6wt" path="res://assets/textures/MarbleFloorTerrazzo/Terrazzo019M_1K-JPG_NormalGL.jpg" id="2_cxmqk"]
+[ext_resource type="Texture2D" uid="uid://bcl5u4rcx6knf" path="res://assets/textures/MarbleFloorTerrazzo/Terrazzo019M_1K-JPG_Roughness.jpg" id="3_yiwxb"]
+
+[resource]
+albedo_texture = ExtResource("1_1r0hw")
+roughness_texture = ExtResource("3_yiwxb")
+normal_enabled = true
+normal_scale = 10.0
+normal_texture = ExtResource("2_cxmqk")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true

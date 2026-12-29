@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://4t7xrhegk2k3"]
+
+[ext_resource type="PackedScene" uid="uid://rmdcugcvl76k" path="res://assets/models/meja_bundar.glb" id="1_thagb"]
+
+[node name="RoundTablePrefab" unique_id=1274660206 instance=ExtResource("1_thagb")]

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dv2mvniy8mt57"]
+
+[ext_resource type="PackedScene" uid="uid://dskeafyeub0hn" path="res://assets/models/kusen_pintu.glb" id="1_0n4qf"]
+[ext_resource type="Script" uid="uid://u5ixysmr753w" path="res://scripts/interactables/LockedDoor.cs" id="2_klnl4"]
+[ext_resource type="PackedScene" uid="uid://db7v1ugwilp5y" path="res://assets/models/daun_pintu_inverted.glb" id="4_l6ep6"]
+[ext_resource type="AudioStream" uid="uid://ck16ghihkgjje" path="res://assets/audio/sfx/door_locked.ogg" id="5_celxd"]
+[ext_resource type="AudioStream" uid="uid://cvnv7b2faoysn" path="res://assets/audio/sfx/door_open.ogg" id="6_vsfrb"]
+[ext_resource type="PackedScene" uid="uid://ciyex02aeupun" path="res://assets/models/gagang_pintu.glb" id="7_0n4qf"]
+[ext_resource type="AudioStream" uid="uid://opvbfp84byda" path="res://assets/audio/sfx/door_close.ogg" id="7_e5t65"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_didx6"]
+size = Vector3(0.89, 2.09, 0.05)
+
+[node name="DoorInvertedPrefab" type="Node3D" unique_id=1630846688]
+
+[node name="kusen_pintu" parent="." unique_id=1571383116 instance=ExtResource("1_0n4qf")]
+
+[node name="LockedDoor" type="StaticBody3D" parent="." unique_id=747219566 node_paths=PackedStringArray("LockedAudio", "OpenAudio", "CloseAudio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.445, 0, 0)
+script = ExtResource("2_klnl4")
+LockedAudio = NodePath("LockedAudio")
+OpenAudio = NodePath("OpenAudio")
+CloseAudio = NodePath("CloseAudio")
+
+[node name="gagang_pintu" parent="LockedDoor" unique_id=848549671 instance=ExtResource("7_0n4qf")]
+transform = Transform3D(1, -8.742278e-08, 0, 8.742278e-08, 1, 0, 0, 0, -1, -0.795, 0.965, 0)
+
+[node name="daun_pintu_inverted" parent="LockedDoor" unique_id=1801000320 instance=ExtResource("4_l6ep6")]
+
+[node name="DaunPintu" parent="LockedDoor/daun_pintu_inverted" index="0" unique_id=1329265771]
+transform = Transform3D(1, 8.742278e-08, 0, -8.742278e-08, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LockedDoor" unique_id=191692978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.445, 1.045, 0)
+shape = SubResource("BoxShape3D_didx6")
+
+[node name="LockedAudio" type="AudioStreamPlayer3D" parent="LockedDoor" unique_id=831981672]
+stream = ExtResource("5_celxd")
+
+[node name="OpenAudio" type="AudioStreamPlayer3D" parent="LockedDoor" unique_id=655292562]
+stream = ExtResource("6_vsfrb")
+
+[node name="CloseAudio" type="AudioStreamPlayer3D" parent="LockedDoor" unique_id=210918042]
+stream = ExtResource("7_e5t65")
+
+[editable path="LockedDoor/daun_pintu_inverted"]

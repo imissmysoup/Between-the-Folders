@@ -33,6 +33,8 @@ public partial class GameManager : Node
 	public bool IsLocationRevealed { get; private set; } = false;
 	public bool IsWakeUpDone { get; private set; } = false;
 	public bool IsNoteOpen { get; private set; } = false;
+	public bool IsPhotoPuzzleUnlocked { get; private set; } = false;
+	public void UnlockPhotoPuzzle() { IsPhotoPuzzleUnlocked = true; }
 	public string CurrentRoomName { get; private set; } = "Storage Room";
 
 	private bool _pendingLocationReveal = false;
@@ -110,6 +112,12 @@ public partial class GameManager : Node
 			_pendingLocationReveal = true;
 
 		EmitSignal(SignalName.NoteOpened, title, content, author);
+	}
+	
+	public string GetItemName(string itemId)
+	{
+		InventoryItemData item = _inventoryItems.Find(i => i.Id == itemId);
+		return item != null ? item.Name : itemId;
 	}
 
 	public void NotifyNoteClosed()

@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://gc2f48rtkuhl"]
+
+[ext_resource type="PackedScene" uid="uid://6cxfqn1s7rte" path="res://assets/models/bangku_galeri.glb" id="1_es3kt"]
+
+[node name="BenchPrefab" unique_id=2002294131 instance=ExtResource("1_es3kt")]

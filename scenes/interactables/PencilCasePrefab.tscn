@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bdevlv5kme3q2"]
+
+[ext_resource type="PackedScene" uid="uid://c0ht7v1eg4435" path="res://assets/models/tempat_pensil.glb" id="1_v1oeu"]
+
+[node name="PencilCasePrefab" unique_id=123539588 instance=ExtResource("1_v1oeu")]

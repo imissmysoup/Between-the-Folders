@@ -1,15 +1,47 @@
 [gd_scene format=3 uid="uid://bh6p1g8c2187b"]
 
 [ext_resource type="Script" uid="uid://dwfhh4u30pees" path="res://scripts/levels/RoomZone.cs" id="1_1hcdc"]
+[ext_resource type="Texture2D" uid="uid://b76e83dpptiva" path="res://assets/textures/Fabric026/Fabric026_1K-JPG_Color.jpg" id="2_f72lu"]
+[ext_resource type="Texture2D" uid="uid://b7uinp1ed7u3g" path="res://assets/textures/Fabric026/Fabric026_1K-JPG_NormalGL.jpg" id="3_xf8ve"]
+[ext_resource type="Texture2D" uid="uid://b1f3qp186oa85" path="res://assets/textures/Fabric026/Fabric026_1K-JPG_Roughness.jpg" id="4_p3535"]
+[ext_resource type="Material" uid="uid://hkk836730n7x" path="res://assets/textures/Brick060.tres" id="5_0rddu"]
+[ext_resource type="Material" uid="uid://d25djjrt2u5mm" path="res://assets/textures/WoodFloor008.tres" id="6_xr1s2"]
+[ext_resource type="PackedScene" uid="uid://dv2mvniy8mt57" path="res://scenes/interactables/DoorInvertedPrefab.tscn" id="7_xf8ve"]
+[ext_resource type="PackedScene" uid="uid://5kp3uy6pg2tp" path="res://scenes/interactables/ExecutiveCabinetPrefab.tscn" id="8_0rddu"]
+[ext_resource type="PackedScene" uid="uid://cwtnl0y45w2tv" path="res://scenes/interactables/FancyWindowPrefab.tscn" id="9_0rddu"]
+[ext_resource type="PackedScene" uid="uid://blgpevke3etqe" path="res://scenes/interactables/ExecutiveDeskPrefab.tscn" id="9_0xru7"]
+[ext_resource type="PackedScene" uid="uid://52p4ojgx1sjt" path="res://assets/models/folder_deretan.glb" id="9_1wxd1"]
+[ext_resource type="PackedScene" uid="uid://duaxk8n6uvk5f" path="res://assets/models/folder_individual.glb" id="10_llh0p"]
+[ext_resource type="PackedScene" uid="uid://cepu252agc7dj" path="res://assets/models/kursi_eksekutif.glb" id="10_q37kx"]
+[ext_resource type="PackedScene" uid="uid://ndxyd8q2lpik" path="res://scenes/interactables/SwitchPrefab.tscn" id="11_ivxfk"]
+[ext_resource type="PackedScene" uid="uid://k83rvi4p6mqe" path="res://assets/models/buku_tumpukan.glb" id="11_us3mu"]
+[ext_resource type="PackedScene" uid="uid://dcexcne3wobrd" path="res://assets/models/buku_individual.glb" id="12_n3yur"]
+[ext_resource type="PackedScene" uid="uid://bdkm685qahox1" path="res://scenes/interactables/SafeBoxPrefab.tscn" id="12_r0kai"]
+[ext_resource type="PackedScene" uid="uid://cenifxnq62oaj" path="res://scenes/interactables/KeyPrefab.tscn" id="13_r0kai"]
+[ext_resource type="PackedScene" uid="uid://lohtcc1urtjk" path="res://scenes/interactables/DeskNameplatePrefab.tscn" id="14_n3yur"]
+[ext_resource type="PackedScene" uid="uid://c7jl2olxc5h8k" path="res://assets/models/jam_dinding.glb" id="17_llh0p"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tqw0h"]
 size = Vector3(4, 3.5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_73ni1"]
+albedo_texture = ExtResource("2_f72lu")
+roughness_texture = ExtResource("4_p3535")
+normal_enabled = true
+normal_scale = 8.0
+normal_texture = ExtResource("3_xf8ve")
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [node name="HeadRoom" type="Node3D" unique_id=1406675727]
 
 [node name="RoomZone" type="Area3D" parent="." unique_id=1563785413]
 script = ExtResource("1_1hcdc")
 RoomDisplayName = "Head Archivist's Office"
+RainVolumeDb = -10.0
+RainCutoffHz = 3800.0
+RainReverbSize = 0.25
+RainReverbWet = 0.15
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RoomZone" unique_id=2095219132]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
@@ -18,12 +50,206 @@ shape = SubResource("BoxShape3D_tqw0h")
 [node name="Geometry" type="Node3D" parent="." unique_id=1713942435]
 
 [node name="HeadRoomFloor" type="CSGBox3D" parent="Geometry" unique_id=228898931 groups=["carpet"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06237793, 0)
 use_collision = true
-size = Vector3(4, 0.25, 5)
+size = Vector3(4.5, 0.12475586, 5.5)
+material = SubResource("StandardMaterial3D_73ni1")
+
+[node name="MixWall1" type="Node3D" parent="Geometry" unique_id=1258199930]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.125, 1.5, 0)
+
+[node name="Top" type="CSGBox3D" parent="Geometry/MixWall1" unique_id=50347671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+use_collision = true
+size = Vector3(5, 2, 0.25)
+material = ExtResource("5_0rddu")
+
+[node name="HoleDoorMainHall" type="CSGBox3D" parent="Geometry/MixWall1/Top" unique_id=1929062213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.405, 0)
+operation = 2
+size = Vector3(1.04, 2.1791015, 0.4)
+material = ExtResource("5_0rddu")
+
+[node name="Bottom" type="CSGBox3D" parent="Geometry/MixWall1" unique_id=1133275584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
+use_collision = true
+size = Vector3(5, 1.5, 0.25)
+material = ExtResource("6_xr1s2")
+
+[node name="HoleDoorMainHall2" type="CSGBox3D" parent="Geometry/MixWall1/Bottom" unique_id=1506684259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29675782, 0)
+operation = 2
+size = Vector3(1.04, 2.275586, 0.4)
+material = ExtResource("6_xr1s2")
+
+[node name="MixWall2" type="Node3D" parent="Geometry" unique_id=46789375]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.125, 1.5, 0)
+
+[node name="Top" type="CSGBox3D" parent="Geometry/MixWall2" unique_id=894159050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+use_collision = true
+size = Vector3(5, 2, 0.25)
+material = ExtResource("5_0rddu")
+
+[node name="HoleFancyWindowTop1" type="CSGPolygon3D" parent="Geometry/MixWall2/Top" unique_id=61691972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, -2, 0.2)
+operation = 2
+polygon = PackedVector2Array(-0.5, 0.05, 0.5, 0.05, 0.5, 1.62, 0.42, 1.99, 0.28, 2.21, 0.14, 2.33, 0, 2.42, -0.14, 2.33, -0.28, 2.21, -0.42, 1.99, -0.5, 1.62)
+depth = 0.4
+material = ExtResource("5_0rddu")
+
+[node name="HoleFancyWindowTop2" type="CSGPolygon3D" parent="Geometry/MixWall2/Top" unique_id=1632631989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0.20000005)
+operation = 2
+polygon = PackedVector2Array(-0.5, 0.05, 0.5, 0.05, 0.5, 1.62, 0.42, 1.99, 0.28, 2.21, 0.14, 2.33, 0, 2.42, -0.14, 2.33, -0.28, 2.21, -0.42, 1.99, -0.5, 1.62)
+depth = 0.4
+material = ExtResource("5_0rddu")
+
+[node name="HoleFancyWindowTop3" type="CSGPolygon3D" parent="Geometry/MixWall2/Top" unique_id=1926474078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, -2, 0.2)
+operation = 2
+polygon = PackedVector2Array(-0.5, 0.05, 0.5, 0.05, 0.5, 1.62, 0.42, 1.99, 0.28, 2.21, 0.14, 2.33, 0, 2.42, -0.14, 2.33, -0.28, 2.21, -0.42, 1.99, -0.5, 1.62)
+depth = 0.4
+material = ExtResource("5_0rddu")
+
+[node name="Bottom" type="CSGBox3D" parent="Geometry/MixWall2" unique_id=1638464969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
+use_collision = true
+size = Vector3(5, 1.5, 0.25)
+material = ExtResource("6_xr1s2")
+
+[node name="HoleFancyWindowBottom1" type="CSGPolygon3D" parent="Geometry/MixWall2/Bottom" unique_id=1989293402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, -0.25, 0.2)
+operation = 2
+polygon = PackedVector2Array(-0.5, 0.05, 0.5, 0.05, 0.5, 1.62, 0.42, 1.99, 0.28, 2.21, 0.14, 2.33, 0, 2.42, -0.14, 2.33, -0.28, 2.21, -0.42, 1.99, -0.5, 1.62)
+depth = 0.4
+material = ExtResource("6_xr1s2")
+
+[node name="HoleFancyWindowBottom2" type="CSGPolygon3D" parent="Geometry/MixWall2/Bottom" unique_id=1523066937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0.20000005)
+operation = 2
+polygon = PackedVector2Array(-0.5, 0.05, 0.5, 0.05, 0.5, 1.62, 0.42, 1.99, 0.28, 2.21, 0.14, 2.33, 0, 2.42, -0.14, 2.33, -0.28, 2.21, -0.42, 1.99, -0.5, 1.62)
+depth = 0.4
+material = ExtResource("6_xr1s2")
+
+[node name="HoleFancyWindowBottom3" type="CSGPolygon3D" parent="Geometry/MixWall2/Bottom" unique_id=1356187202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, -0.25, 0.2)
+operation = 2
+polygon = PackedVector2Array(-0.5, 0.05, 0.5, 0.05, 0.5, 1.62, 0.42, 1.99, 0.28, 2.21, 0.14, 2.33, 0, 2.42, -0.14, 2.33, -0.28, 2.21, -0.42, 1.99, -0.5, 1.62)
+depth = 0.4
+material = ExtResource("6_xr1s2")
+
+[node name="MixWall3" type="Node3D" parent="Geometry" unique_id=1157950649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -2.625)
+
+[node name="Top" type="CSGBox3D" parent="Geometry/MixWall3" unique_id=320122734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+use_collision = true
+size = Vector3(4.5, 2, 0.25)
+material = ExtResource("5_0rddu")
+
+[node name="Bottom" type="CSGBox3D" parent="Geometry/MixWall3" unique_id=1463032458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
+use_collision = true
+size = Vector3(4.5, 1.5, 0.25)
+material = ExtResource("6_xr1s2")
+
+[node name="MixWall4" type="Node3D" parent="Geometry" unique_id=1781623171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 2.625)
+
+[node name="Top" type="CSGBox3D" parent="Geometry/MixWall4" unique_id=702580062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+use_collision = true
+size = Vector3(4.5, 2, 0.25)
+material = ExtResource("5_0rddu")
+
+[node name="Bottom" type="CSGBox3D" parent="Geometry/MixWall4" unique_id=1301132604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
+use_collision = true
+size = Vector3(4.5, 1.5, 0.25)
+material = ExtResource("6_xr1s2")
 
 [node name="Interactables" type="Node3D" parent="." unique_id=1462894134]
 
+[node name="DoorInvertedPrefab" parent="Interactables" unique_id=1630846688 instance=ExtResource("7_xf8ve")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.125, 0, 0)
+
+[node name="LockedDoor" parent="Interactables/DoorInvertedPrefab" index="1" unique_id=747219566]
+transform = Transform3D(1, -8.742278e-08, 0, 8.742278e-08, 1, 0, 0, 0, -1, 0.445, 0, 0)
+RequiredKeyId = "key_3"
+
+[node name="ExecutiveCabinetPrefab" parent="Interactables" unique_id=2123509743 instance=ExtResource("8_0rddu")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 2.3)
+
+[node name="Folders" type="Node3D" parent="Interactables/ExecutiveCabinetPrefab" unique_id=1743736842]
+
+[node name="folder_deretan1" parent="Interactables/ExecutiveCabinetPrefab/Folders" unique_id=504150096 instance=ExtResource("9_1wxd1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.864, 0)
+
+[node name="folder_deretan2" parent="Interactables/ExecutiveCabinetPrefab/Folders" unique_id=338095420 instance=ExtResource("9_1wxd1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3753105, 0.864, 0)
+
+[node name="folder_deretan3" parent="Interactables/ExecutiveCabinetPrefab/Folders" unique_id=1142509313 instance=ExtResource("9_1wxd1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.375, 0.864, 0)
+
+[node name="folder_individual" parent="Interactables/ExecutiveCabinetPrefab/Folders" unique_id=441955630 instance=ExtResource("10_llh0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.864, 0)
+
+[node name="folder_individual2" parent="Interactables/ExecutiveCabinetPrefab/Folders" unique_id=1155130805 instance=ExtResource("10_llh0p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.864, 0)
+
+[node name="Books" type="Node3D" parent="Interactables/ExecutiveCabinetPrefab" unique_id=61495246]
+
+[node name="buku_tumpukan1" parent="Interactables/ExecutiveCabinetPrefab/Books" unique_id=1626817607 instance=ExtResource("11_us3mu")]
+transform = Transform3D(0.6051845, 0, -0.79608524, 0, 1, 0, 0.79608524, 0, 0.6051845, -0.4652164, 1.7949997, -0.018960238)
+
+[node name="buku_individual1" parent="Interactables/ExecutiveCabinetPrefab/Books" unique_id=919979183 instance=ExtResource("12_n3yur")]
+transform = Transform3D(0.99604136, 0.088891275, -3.4607694e-10, -0.088891275, 0.99604136, -7.771122e-09, -3.4607694e-10, 7.771122e-09, 1, -0.2848059, 1.7949997, 0.02266121)
+
+[node name="ExecutiveDeskPrefab" parent="Interactables" unique_id=1021545128 instance=ExtResource("9_0xru7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+
+[node name="DeskNameplatePrefab" parent="Interactables/ExecutiveDeskPrefab" unique_id=1121794792 instance=ExtResource("14_n3yur")]
+transform = Transform3D(0.7584509, 0, -0.6517301, 0, 1, 0, 0.6517301, 0, 0.7584509, -0.44632676, 0.7800001, 0.2868746)
+PlaqueText = "Head Archivist"
+FontSize = 85
+
+[node name="kursi_eksekutif" parent="Interactables" unique_id=859694493 instance=ExtResource("10_q37kx")]
+transform = Transform3D(0.59487414, 0, -0.8038189, 0, 1, 0, 0.8038189, 0, 0.59487414, 1.4093121, -1.1920929e-07, -1.8928694)
+
+[node name="SwitchPrefab" parent="Interactables" unique_id=857797277 instance=ExtResource("11_ivxfk")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 1.3, -0.75)
+
+[node name="SafeExitKey" parent="Interactables" unique_id=125250462 instance=ExtResource("12_r0kai")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.36, -1.1)
+
+[node name="PintuSafe" parent="Interactables/SafeExitKey" index="1" unique_id=1588218402]
+CorrectCode = "105"
+
+[node name="KeyPrefab" parent="Interactables/SafeExitKey/PintuSafe" index="2" unique_id=1801030100 instance=ExtResource("13_r0kai")]
+transform = Transform3D(0.5573306, 0, 0.8302907, 0, 1, 0, -0.8302907, 0, 0.5573306, -0.1445972, 0, -0.33600605)
+KeyId = "key_3"
+KeyName = "Main Door Key"
+KeyDescription = "This key was inside the safe... somehow.. like someone actually wanted me to find this.."
+
 [node name="Props" type="Node3D" parent="." unique_id=1079253166]
 
+[node name="FancyWindows" type="Node3D" parent="Props" unique_id=354863309]
+
+[node name="FancyWindowPrefab1" parent="Props/FancyWindows" unique_id=258877257 instance=ExtResource("9_0rddu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.09, 0.495, 0)
+
+[node name="FancyWindowPrefab2" parent="Props/FancyWindows" unique_id=1959810730 instance=ExtResource("9_0rddu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.09, 0.495, -1.45)
+
+[node name="FancyWindowPrefab3" parent="Props/FancyWindows" unique_id=1099285022 instance=ExtResource("9_0rddu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.09, 0.495, 1.45)
+
 [node name="Lights" type="Node3D" parent="." unique_id=1190164533]
+
+[node name="jam_dinding" parent="." unique_id=1105104869 instance=ExtResource("17_llh0p")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 2.5, 0)
+
+[editable path="Interactables/DoorInvertedPrefab"]
+[editable path="Interactables/DoorInvertedPrefab/LockedDoor/daun_pintu_inverted"]
+[editable path="Interactables/SafeExitKey"]

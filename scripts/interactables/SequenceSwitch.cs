@@ -19,14 +19,20 @@ public partial class SequenceSwitch : Interactable
 
 	public override string GetPrompt(Player player)
 	{
+		if (!(GameManager.Instance?.IsPhotoPuzzleUnlocked ?? false))
+			return "";
+
 		if (PuzzleManager == null || PuzzleManager.IsSolved || PuzzleManager.IsResetting)
 			return "";
 
-		return _isSelected ? $"{ItemLabel} (Selected)" : $"E to Interact";
+		return _isSelected ? $"{ItemLabel} (Pressed)" : $"E to press {ItemLabel}";
 	}
 
 	public override void Interact(Player player)
 	{
+		if (!(GameManager.Instance?.IsPhotoPuzzleUnlocked ?? false))
+			return;
+
 		if (_isSelected || PuzzleManager == null || PuzzleManager.IsSolved || PuzzleManager.IsResetting)
 			return;
 

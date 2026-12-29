@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dtk66r3u2r8an"]
+
+[ext_resource type="PackedScene" uid="uid://c7jl2olxc5h8k" path="res://assets/models/jam_dinding.glb" id="1_7m1pu"]
+
+[node name="ClockPrefab" unique_id=1105104869 instance=ExtResource("1_7m1pu")]

@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dhmdswsw6cng7"]
+
+[ext_resource type="PackedScene" uid="uid://q684u2hm4pot" path="res://assets/models/lampu_meja.glb" id="1_7ln2x"]
+
+[node name="LampTablePrefab" unique_id=1640347744 instance=ExtResource("1_7ln2x")]

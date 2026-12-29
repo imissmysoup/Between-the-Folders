@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c52mm4lfqowv2"]
 
 [ext_resource type="Script" uid="uid://co8srh0hhfk8y" path="res://scripts/interactables/NoteItem.cs" id="1_wem72"]
+[ext_resource type="AudioStream" uid="uid://313fbyemh7cg" path="res://assets/audio/sfx/paper_rustle.ogg" id="2_dp3jh"]
 [ext_resource type="Material" uid="uid://byto34cfa5qxk" path="res://assets/textures/Paper.tres" id="2_i70b8"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_didx6"]
@@ -12,6 +13,7 @@ size = Vector3(0.23, 0.04, 0.31)
 
 [node name="NotePrefab" type="StaticBody3D" unique_id=1518811306]
 script = ExtResource("1_wem72")
+PaperSound = ExtResource("2_dp3jh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=890133020]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, 0)

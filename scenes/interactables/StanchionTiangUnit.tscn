@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bbfmrw0nmydhb"]
+
+[ext_resource type="PackedScene" uid="uid://bw6x6ubu6oyva" path="res://assets/models/stanchion_tiang.glb" id="1_d0jl6"]
+
+[node name="StanchionTiangUnit" unique_id=342923358 instance=ExtResource("1_d0jl6")]

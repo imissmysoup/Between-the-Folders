@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bt1xkl16j6et5"]
+
+[ext_resource type="Script" uid="uid://u5ixysmr753w" path="res://scripts/interactables/LockedDoor.cs" id="1_msdb5"]
+[ext_resource type="PackedScene" uid="uid://d2xlac03e0sml" path="res://assets/models/pintu_lemari_bawah_kiri.glb" id="2_vui8w"]
+[ext_resource type="AudioStream" uid="uid://cvnv7b2faoysn" path="res://assets/audio/sfx/door_open.ogg" id="3_yyq3s"]
+[ext_resource type="AudioStream" uid="uid://opvbfp84byda" path="res://assets/audio/sfx/door_close.ogg" id="4_1gqx0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1gnn7"]
+size = Vector3(0.42, 0.68, 0.04)
+
+[node name="PintuBawahKiriUnit" type="StaticBody3D" unique_id=1813255710 node_paths=PackedStringArray("OpenAudio", "CloseAudio")]
+script = ExtResource("1_msdb5")
+RequiredKeyId = ""
+SwingDuration = 0.35
+OpenAudio = NodePath("OpenAudio")
+CloseAudio = NodePath("CloseAudio")
+
+[node name="pintu_lemari_bawah_kiri" parent="." unique_id=389884793 instance=ExtResource("2_vui8w")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=911961057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21, 0.34, 0)
+shape = SubResource("BoxShape3D_1gnn7")
+
+[node name="OpenAudio" type="AudioStreamPlayer3D" parent="." unique_id=718312407]
+stream = ExtResource("3_yyq3s")
+pitch_scale = 1.35
+
+[node name="CloseAudio" type="AudioStreamPlayer3D" parent="." unique_id=1667305354]
+stream = ExtResource("4_1gqx0")
+pitch_scale = 1.35

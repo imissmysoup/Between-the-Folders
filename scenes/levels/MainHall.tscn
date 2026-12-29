@@ -1,14 +1,121 @@
 [gd_scene format=3 uid="uid://b5hu16hv6em6c"]
 
 [ext_resource type="Script" uid="uid://dwfhh4u30pees" path="res://scripts/levels/RoomZone.cs" id="1_isih4"]
+[ext_resource type="Material" uid="uid://cb65gt8lfs86s" path="res://assets/textures/MarbleFloorTerrazzo.tres" id="2_qrfhh"]
+[ext_resource type="Texture2D" uid="uid://1aemmnflx4is" path="res://assets/textures/WoodFloor008/WoodFloor008_1K-JPG_Color.jpg" id="2_tewpj"]
+[ext_resource type="Texture2D" uid="uid://j6d6ad5c4dpr" path="res://assets/textures/WoodFloor008/WoodFloor008_1K-JPG_NormalGL.jpg" id="3_4igf5"]
+[ext_resource type="Texture2D" uid="uid://cwvrakrouhygc" path="res://assets/textures/WoodFloor007/WoodFloor007_1K-JPG_Color.jpg" id="3_gdr2v"]
+[ext_resource type="Texture2D" uid="uid://b2nknbe7laeko" path="res://assets/textures/WoodFloor008/WoodFloor008_1K-JPG_Roughness.jpg" id="4_cf72q"]
+[ext_resource type="Texture2D" uid="uid://c5i448pl0en6f" path="res://assets/textures/WoodFloor007/WoodFloor007_1K-JPG_NormalGL.jpg" id="4_eb0s2"]
+[ext_resource type="Texture2D" uid="uid://c41dv5au8vjwt" path="res://assets/textures/WoodFloor007/WoodFloor007_1K-JPG_Roughness.jpg" id="5_0llku"]
+[ext_resource type="Material" uid="uid://b3ulby02wf00x" path="res://assets/textures/WallBrick.tres" id="6_50bye"]
+[ext_resource type="PackedScene" uid="uid://cyraicwn54l4y" path="res://scenes/interactables/ChandelierPrefab.tscn" id="7_4igf5"]
+[ext_resource type="PackedScene" uid="uid://duam2gad3mysv" path="res://scenes/interactables/FencePrefab.tscn" id="8_cf72q"]
+[ext_resource type="Texture2D" uid="uid://b5n0q2n341fwb" path="res://assets/textures/BrickWall/Bricks076A_1K-JPG_Color.jpg" id="9_x1oa8"]
+[ext_resource type="Texture2D" uid="uid://csvobu8pp71wj" path="res://assets/textures/BrickWall/Bricks076A_1K-JPG_NormalGL.jpg" id="10_ge3w6"]
+[ext_resource type="Texture2D" uid="uid://cm74xgpclgbor" path="res://assets/textures/BrickWall/Bricks076A_1K-JPG_Roughness.jpg" id="11_wtk8y"]
+[ext_resource type="Material" uid="uid://cs22b58ju3xuv" path="res://assets/textures/MarblePillar.tres" id="13_rpquy"]
+[ext_resource type="PackedScene" uid="uid://cagsrvl5nmcrm" path="res://scenes/interactables/LampWallPrefab.tscn" id="14_xqxw0"]
+[ext_resource type="PackedScene" uid="uid://dhmdswsw6cng7" path="res://scenes/interactables/LampTablePrefab.tscn" id="15_xc6uv"]
+[ext_resource type="PackedScene" uid="uid://dt12jk1k38rhh" path="res://assets/models/pagar_balkon_03m.glb" id="16_d80ao"]
+[ext_resource type="PackedScene" uid="uid://bavniuurq1lxq" path="res://scenes/interactables/TanggaMainHallPrefab.tscn" id="16_f4s70"]
+[ext_resource type="PackedScene" uid="uid://c52mm4lfqowv2" path="res://scenes/interactables/NotePrefab.tscn" id="16_rpquy"]
+[ext_resource type="PackedScene" uid="uid://52p4ojgx1sjt" path="res://assets/models/folder_deretan.glb" id="16_vdm0p"]
+[ext_resource type="PackedScene" uid="uid://bew0i1sd7ve0a" path="res://scenes/interactables/DoorPrefab.tscn" id="17_a8xcw"]
+[ext_resource type="PackedScene" uid="uid://lohtcc1urtjk" path="res://scenes/interactables/DeskNameplatePrefab.tscn" id="18_4vrj3"]
+[ext_resource type="PackedScene" uid="uid://sftt5rf2a1sn" path="res://scenes/interactables/ReceptionDeskPrefab.tscn" id="18_i3j3t"]
+[ext_resource type="PackedScene" uid="uid://8qg1yuo2bemr" path="res://scenes/interactables/DoorPlaquePrefab.tscn" id="18_k7kq1"]
+[ext_resource type="PackedScene" uid="uid://k83rvi4p6mqe" path="res://assets/models/buku_tumpukan.glb" id="18_xosxc"]
+[ext_resource type="PackedScene" uid="uid://duaxk8n6uvk5f" path="res://assets/models/folder_individual.glb" id="19_rwd5x"]
+[ext_resource type="PackedScene" uid="uid://cenifxnq62oaj" path="res://scenes/interactables/KeyPrefab.tscn" id="19_vok2p"]
+[ext_resource type="Material" uid="uid://bh1xhyncf0stj" path="res://assets/textures/Wood027.tres" id="20_0llku"]
+[ext_resource type="Material" uid="uid://cd7gg8gpnkmx5" path="res://assets/textures/WoodSiding.tres" id="20_eb0s2"]
+[ext_resource type="PackedScene" uid="uid://bdevlv5kme3q2" path="res://scenes/interactables/PencilCasePrefab.tscn" id="22_myhg2"]
+[ext_resource type="PackedScene" uid="uid://4t7xrhegk2k3" path="res://scenes/interactables/RoundTablePrefab.tscn" id="24_1gs4j"]
+[ext_resource type="PackedScene" uid="uid://25floigl27um" path="res://scenes/interactables/CoffeeMugPrefab.tscn" id="25_xqxw0"]
+[ext_resource type="PackedScene" uid="uid://6uh16e1ck3n3" path="res://scenes/interactables/BoxPilePrefab.tscn" id="26_4j6ho"]
+[ext_resource type="PackedScene" uid="uid://ndxyd8q2lpik" path="res://scenes/interactables/SwitchPrefab.tscn" id="26_myhg2"]
+[ext_resource type="PackedScene" uid="uid://brvcuuocclbpu" path="res://scenes/interactables/CabinetPrefab.tscn" id="27_6yyku"]
+[ext_resource type="PackedScene" uid="uid://dgexvl0tdmhjn" path="res://scenes/interactables/OfficeChairPrefab.tscn" id="32_7wy6u"]
+[ext_resource type="PackedScene" uid="uid://d2sqpluid42xn" path="res://assets/models/tumpukan_kardus.glb" id="33_agi2h"]
+[ext_resource type="PackedScene" uid="uid://btqgulevxgdux" path="res://scenes/interactables/BoxPrefab.tscn" id="34_j7jm7"]
+[ext_resource type="PackedScene" uid="uid://bvdrq2ow4i26x" path="res://assets/models/tempat_sampah.glb" id="34_xosxc"]
+[ext_resource type="PackedScene" uid="uid://bhptwu011k072" path="res://scenes/interactables/ArchiveShelfPrefab.tscn" id="35_rwd5x"]
+[ext_resource type="PackedScene" uid="uid://oowf7y86kolh" path="res://assets/models/buku_deretan.glb" id="37_7wy6u"]
+[ext_resource type="PackedScene" uid="uid://gc2f48rtkuhl" path="res://scenes/interactables/BenchPrefab.tscn" id="38_agi2h"]
+[ext_resource type="PackedScene" uid="uid://c7jl2olxc5h8k" path="res://assets/models/jam_dinding.glb" id="41_j7jm7"]
+[ext_resource type="PackedScene" uid="uid://dvvpofstnwu4y" path="res://assets/models/mug_kopi.glb" id="43_vyjwp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2jies"]
-size = Vector3(6, 7.25, 12)
+size = Vector3(10, 7.25, 15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vgl7i"]
+albedo_texture = ExtResource("3_gdr2v")
+roughness_texture = ExtResource("5_0llku")
+normal_enabled = true
+normal_scale = 3.0
+normal_texture = ExtResource("4_eb0s2")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cn35b"]
+albedo_texture = ExtResource("2_tewpj")
+roughness_texture = ExtResource("4_cf72q")
+normal_enabled = true
+normal_scale = 3.0
+normal_texture = ExtResource("3_4igf5")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_16g1s"]
+albedo_texture = ExtResource("2_tewpj")
+roughness_texture = ExtResource("4_cf72q")
+normal_enabled = true
+normal_scale = 3.0
+normal_texture = ExtResource("3_4igf5")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ch7dm"]
+albedo_texture = ExtResource("9_x1oa8")
+roughness_texture = ExtResource("11_wtk8y")
+normal_enabled = true
+normal_scale = 5.0
+normal_texture = ExtResource("10_ge3w6")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_didx6"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4vrj3"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j7jm7"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vyjwp"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1gnn7"]
+size = Vector3(2.0754395, 2.329834, 2.0421104)
 
 [node name="MainHall" type="Node3D" unique_id=856665493]
 
 [node name="RoomZone" type="Area3D" parent="." unique_id=1594989583]
 script = ExtResource("1_isih4")
+RainVolumeDb = -21.0
+RainCutoffHz = 650.0
+RainReverbSize = 0.85
+RainReverbWet = 0.55
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RoomZone" unique_id=274552872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.625, 0)
@@ -17,22 +124,782 @@ shape = SubResource("BoxShape3D_2jies")
 [node name="Geometry" type="Node3D" parent="." unique_id=1753844784]
 
 [node name="MainHall 1" type="CSGBox3D" parent="Geometry" unique_id=235481999 groups=["stone"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12219238, -0.125, 0)
 use_collision = true
-size = Vector3(6, 0.25, 12)
+size = Vector3(10.25, 0.25, 15)
+material = ExtResource("2_qrfhh")
 
-[node name="MainHall 2" type="CSGBox3D" parent="Geometry" unique_id=851285706 groups=["wood"]]
+[node name="Balcony" type="CSGBox3D" parent="Geometry" unique_id=851285706 groups=["wood"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03930664, 3.625, -0.11254883)
+use_collision = true
+size = Vector3(10.714355, 0.25, 15.225098)
+material = SubResource("StandardMaterial3D_vgl7i")
+
+[node name="Hole" type="CSGBox3D" parent="Geometry/Balcony" unique_id=644520251 groups=["wood"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03930664, 0, -0.8874512)
+operation = 2
+use_collision = true
+size = Vector3(5.8, 0.25, 9.8)
+material = SubResource("StandardMaterial3D_cn35b")
+
+[node name="Hole2" type="CSGBox3D" parent="Geometry/Balcony" unique_id=24068755 groups=["wood"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.039451, 0.0068359375, 3.8826869)
+operation = 2
+use_collision = true
+size = Vector3(1.5811176, 0.26367188, 0.4581562)
+material = SubResource("StandardMaterial3D_16g1s")
+
+[node name="Wall4" type="CSGBox3D" parent="Geometry/Balcony" unique_id=882148688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.036297143, 0, -7.575957)
+operation = 2
+size = Vector3(9.242073, 7.25, 0.14893164)
+material = SubResource("StandardMaterial3D_ch7dm")
+
+[node name="Wall" type="CSGBox3D" parent="Geometry" unique_id=1432175326]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.625, 0)
 use_collision = true
-size = Vector3(6, 0.25, 12)
+size = Vector3(10.5, 7.25, 15.5)
+material = ExtResource("6_50bye")
+
+[node name="Subtractor" type="CSGBox3D" parent="Geometry/Wall" unique_id=1592715904]
+operation = 2
+size = Vector3(10.02, 7.25, 15.02)
+material = ExtResource("6_50bye")
+
+[node name="Subtractor2" type="CSGBox3D" parent="Geometry/Wall" unique_id=1550455878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2757756, 0, -7.705)
+operation = 2
+size = Vector3(9.242073, 7.25, 0.23120117)
+material = ExtResource("6_50bye")
+
+[node name="HoleDoorStorage" type="CSGBox3D" parent="Geometry/Wall" unique_id=2019789263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.525, -7.5870767)
+operation = 2
+size = Vector3(1.04, 2.2, 0.4)
+material = ExtResource("6_50bye")
+
+[node name="HoleDoorGallery" type="CSGBox3D" parent="Geometry/Wall" unique_id=974208952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1999998, 7.6576476)
+operation = 2
+size = Vector3(1.04, 2.2, 0.4)
+material = ExtResource("6_50bye")
+
+[node name="HoleDoorWin" type="CSGBox3D" parent="Geometry/Wall" unique_id=213755116]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.1457605, -2.525, -2.25)
+operation = 2
+size = Vector3(1.04, 2.2, 0.4)
+material = ExtResource("6_50bye")
+
+[node name="HoleRandomDoor1" type="CSGBox3D" parent="Geometry/Wall" unique_id=249631880]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.2, 1.185, -2.25)
+operation = 2
+size = Vector3(1.04, 2.2, 0.4)
+material = ExtResource("6_50bye")
+
+[node name="HoleRandomDoor2" type="CSGBox3D" parent="Geometry/Wall" unique_id=608156924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.185, -7.569)
+operation = 2
+size = Vector3(1.04, 2.2, 0.4)
+material = ExtResource("6_50bye")
+
+[node name="HoleRandomDoor3" type="CSGBox3D" parent="Geometry/Wall" unique_id=7375199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.185, -7.569)
+operation = 2
+size = Vector3(1.04, 2.2, 0.4)
+material = ExtResource("6_50bye")
+
+[node name="HoleRandomDoor4" type="CSGBox3D" parent="Geometry/Wall" unique_id=1025207662]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.2, 1.185, -2.25)
+operation = 2
+size = Vector3(1.04, 2.2, 0.4)
+material = ExtResource("6_50bye")
+
+[node name="HoleRandomDoor5" type="CSGBox3D" parent="Geometry/Wall" unique_id=1344980802]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.2, 1.185, 3.998024)
+operation = 2
+size = Vector3(1.04, 2.2, 0.4)
+material = ExtResource("6_50bye")
+
+[node name="HoleRandomDoor6" type="CSGBox3D" parent="Geometry/Wall" unique_id=1263177322]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.2, 1.185, 3.998)
+operation = 2
+size = Vector3(1.04, 2.2, 0.4)
+material = ExtResource("6_50bye")
+
+[node name="Ceilings" type="Node3D" parent="Geometry" unique_id=1415186609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Geometry/Ceilings" unique_id=481952505]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+use_collision = true
+radius = 6.0
+height = 16.015
+material = ExtResource("13_rpquy")
+
+[node name="Subtractor" type="CSGBox3D" parent="Geometry/Ceilings/CSGCylinder3D" unique_id=1899504348]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -2.842171e-14, 2.4)
+operation = 2
+size = Vector3(13.155, 7.3, 18.19)
+
+[node name="CylinderSubtractor" type="CSGCylinder3D" parent="Geometry/Ceilings/CSGCylinder3D" unique_id=1184501870]
+operation = 2
+radius = 5.02
+height = 15.0
+material = ExtResource("13_rpquy")
+
+[node name="CylinderSubtractor2" type="CSGCylinder3D" parent="Geometry/Ceilings/CSGCylinder3D" unique_id=380005796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, 0)
+operation = 2
+radius = 5.5
+height = 6.5
+material = ExtResource("13_rpquy")
+
+[node name="CylinderSubtractor3" type="CSGCylinder3D" parent="Geometry/Ceilings/CSGCylinder3D" unique_id=136681908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.75, 0)
+operation = 2
+radius = 5.5
+height = 6.5
+material = ExtResource("13_rpquy")
+
+[node name="Pillars" type="Node3D" parent="Geometry" unique_id=1058924483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.625, 0)
+
+[node name="PillarPersegi1" type="CSGBox3D" parent="Geometry/Pillars" unique_id=1485027910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+use_collision = true
+size = Vector3(1, 7.25, 1)
+material = ExtResource("13_rpquy")
+
+[node name="WallLampPrefab" parent="Geometry/Pillars/PillarPersegi1" unique_id=1805056680 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.5, -1.5, 0)
+
+[node name="WallLampPrefab2" parent="Geometry/Pillars/PillarPersegi1" unique_id=1541693814 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.5, 2.5, 0)
+
+[node name="PillarPersegi2" type="CSGBox3D" parent="Geometry/Pillars" unique_id=1367024168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 7.5)
+use_collision = true
+size = Vector3(1, 7.25, 1)
+material = ExtResource("13_rpquy")
+
+[node name="WallLampPrefab" parent="Geometry/Pillars/PillarPersegi2" unique_id=1654346969 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -0.5, -1.5, -0.25)
+
+[node name="WallLampPrefab2" parent="Geometry/Pillars/PillarPersegi2" unique_id=463001155 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -0.5, 2.5, -0.25)
+
+[node name="WallLampPrefab3" parent="Geometry/Pillars/PillarPersegi2" unique_id=1410401530 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.25, -1.5, -0.5)
+
+[node name="WallLampPrefab4" parent="Geometry/Pillars/PillarPersegi2" unique_id=1642111316 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.25, 2.5, -0.5)
+
+[node name="PillarPersegi3" type="CSGBox3D" parent="Geometry/Pillars" unique_id=714239781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -7.5)
+use_collision = true
+size = Vector3(1, 7.25, 1)
+material = ExtResource("13_rpquy")
+
+[node name="WallLampPrefab" parent="Geometry/Pillars/PillarPersegi3" unique_id=319204146 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -0.5, -1.5, 0.25)
+
+[node name="WallLampPrefab2" parent="Geometry/Pillars/PillarPersegi3" unique_id=506605189 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -0.5, 2.5, 0.25)
+
+[node name="WallLampPrefab3" parent="Geometry/Pillars/PillarPersegi3" unique_id=122971978 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -1.5, 0.5)
+
+[node name="WallLampPrefab4" parent="Geometry/Pillars/PillarPersegi3" unique_id=1674001695 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 2.5, 0.5)
+
+[node name="PillarPersegi4" type="CSGBox3D" parent="Geometry/Pillars" unique_id=842394716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -7.5)
+use_collision = true
+size = Vector3(1, 7.25, 1)
+material = ExtResource("13_rpquy")
+
+[node name="WallLampPrefab" parent="Geometry/Pillars/PillarPersegi4" unique_id=488385388 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.5, -1.5, 0.25)
+
+[node name="WallLampPrefab2" parent="Geometry/Pillars/PillarPersegi4" unique_id=1524459280 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.5, 2.5, 0.25)
+
+[node name="WallLampPrefab3" parent="Geometry/Pillars/PillarPersegi4" unique_id=1793648752 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -1.5, 0.5)
+
+[node name="WallLampPrefab4" parent="Geometry/Pillars/PillarPersegi4" unique_id=1288388950 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 2.5, 0.5)
+
+[node name="PillarPersegi5" type="CSGBox3D" parent="Geometry/Pillars" unique_id=2086309538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 7.5)
+use_collision = true
+size = Vector3(1, 7.25, 1)
+material = ExtResource("13_rpquy")
+
+[node name="WallLampPrefab" parent="Geometry/Pillars/PillarPersegi5" unique_id=988192533 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.5, -1.5, -0.25)
+
+[node name="WallLampPrefab2" parent="Geometry/Pillars/PillarPersegi5" unique_id=526412009 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.5, 2.5, -0.25)
+
+[node name="WallLampPrefab3" parent="Geometry/Pillars/PillarPersegi5" unique_id=1045704048 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.25, -1.5, -0.5)
+
+[node name="WallLampPrefab4" parent="Geometry/Pillars/PillarPersegi5" unique_id=94697907 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.25, 2.5, -0.5)
+
+[node name="PillarPersegi6" type="CSGBox3D" parent="Geometry/Pillars" unique_id=798765789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+use_collision = true
+size = Vector3(1, 7.25, 1)
+material = ExtResource("13_rpquy")
+
+[node name="WallLampPrefab" parent="Geometry/Pillars/PillarPersegi6" unique_id=478484668 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.5, -1.5, 0)
+
+[node name="WallLampPrefab2" parent="Geometry/Pillars/PillarPersegi6" unique_id=1647663210 instance=ExtResource("14_xqxw0")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.5, 2.5, 0)
+
+[node name="Outside" type="CSGBox3D" parent="Geometry" unique_id=1061452856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3476324, 2.868219, -2.3319154)
+use_collision = true
+size = Vector3(2.1972656, 6.736438, 1.5679195)
+material = SubResource("StandardMaterial3D_didx6")
+
+[node name="HoleDoorWin2" type="CSGBox3D" parent="Geometry/Outside" unique_id=1893357662]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.40863276, -1.75, 0.08191538)
+operation = 2
+size = Vector3(1.04, 2.2776368, 1.9864746)
+material = SubResource("StandardMaterial3D_4vrj3")
+
+[node name="HoleDoorWin3" type="CSGBox3D" parent="Geometry/Outside" unique_id=179071038]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.40863466, 2.018354, 0.08191538)
+operation = 2
+size = Vector3(1.04, 2.2776368, 1.9864746)
+material = SubResource("StandardMaterial3D_4vrj3")
+
+[node name="Outside2" type="CSGBox3D" parent="Geometry" unique_id=1865462251]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.174781, 4.8601875, -2.2295632)
+use_collision = true
+size = Vector3(1.8515625, 2.4902565, 1.3233848)
+material = SubResource("StandardMaterial3D_didx6")
+
+[node name="Random2" type="CSGBox3D" parent="Geometry/Outside2" unique_id=623191774]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 1, 0, -1, 0, -4.371138e-08, 0.2357812, 0.0029406548, 0.020436525)
+operation = 2
+size = Vector3(1.04, 2.2776368, 1.9864746)
+material = SubResource("StandardMaterial3D_4vrj3")
+
+[node name="Outside3" type="CSGBox3D" parent="Geometry" unique_id=1417086535]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.147681, 4.8727336, 3.9539945)
+use_collision = true
+size = Vector3(1.7973633, 2.3878381, 1.2276103)
+material = SubResource("StandardMaterial3D_didx6")
+
+[node name="Random3" type="CSGBox3D" parent="Geometry/Outside3" unique_id=1856824306]
+transform = Transform3D(-4.371138e-08, 0, 1, 0, 1, 0, -1, 0, -4.371138e-08, 0.20868158, -0.009733677, -0.046005487)
+operation = 2
+size = Vector3(1.04, 2.2776368, 1.9864746)
+material = SubResource("StandardMaterial3D_4vrj3")
+
+[node name="Outside4" type="CSGBox3D" parent="Geometry" unique_id=1806384270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.130622, 4.87482, 3.9559073)
+use_collision = true
+size = Vector3(1.7632446, 2.3652759, 1.3082988)
+material = SubResource("StandardMaterial3D_didx6")
+
+[node name="Random4" type="CSGBox3D" parent="Geometry/Outside4" unique_id=604200213]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.19162226, -0.011820316, 0.044092655)
+operation = 2
+size = Vector3(1.04, 2.2776368, 1.9864746)
+material = SubResource("StandardMaterial3D_4vrj3")
+
+[node name="Random Door" type="CSGBox3D" parent="Geometry" unique_id=103571905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013496995, 4.823865, -8.565839)
+use_collision = true
+size = Vector3(5.2249756, 2.3731017, 1.967729)
+material = SubResource("StandardMaterial3D_j7jm7")
+
+[node name="HoleDoorWin2" type="CSGBox3D" parent="Geometry/Random Door" unique_id=1856123838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.977237, -0.02137661, 0.08443451)
+operation = 2
+size = Vector3(1.04, 2.2776368, 1.9864746)
+material = SubResource("StandardMaterial3D_vyjwp")
+
+[node name="HoleDoorWin3" type="CSGBox3D" parent="Geometry/Random Door" unique_id=1746050767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0038433, -0.02137661, 0.08443451)
+operation = 2
+size = Vector3(1.04, 2.2776368, 1.9864746)
+material = SubResource("StandardMaterial3D_vyjwp")
+
+[node name="WallHall" type="CSGBox3D" parent="Geometry" unique_id=709013878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.25, 10.000003)
+use_collision = true
+size = Vector3(2.5, 3, 4.7320037)
+material = ExtResource("20_eb0s2")
+
+[node name="Subtractor" type="CSGBox3D" parent="Geometry/WallHall" unique_id=1551757809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2536459)
+operation = 2
+size = Vector3(2, 3, 4.5628357)
+material = ExtResource("20_eb0s2")
+
+[node name="HoleDoorGallery" type="CSGBox3D" parent="Geometry/WallHall" unique_id=515246377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4250002, 2.2156963)
+operation = 2
+size = Vector3(1.04, 2.2, 0.4)
+material = ExtResource("20_eb0s2")
 
 [node name="MainHall 3" type="CSGBox3D" parent="Geometry" unique_id=155657035 groups=["wood"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 3.625, 8.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.625, 9.946228)
 use_collision = true
-size = Vector3(2, 0.25, 5)
+size = Vector3(2.5, 0.25, 4.892456)
+material = ExtResource("20_0llku")
+
+[node name="MainHall 4" type="CSGBox3D" parent="Geometry" unique_id=722703313 groups=["wood"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.875, 10.06608)
+use_collision = true
+size = Vector3(2.5, 0.25, 4.63216)
+material = ExtResource("20_0llku")
 
 [node name="Interactables" type="Node3D" parent="." unique_id=1836726878]
 
+[node name="ReceptionDeskPrefab" parent="Interactables" unique_id=1163947002 instance=ExtResource("18_i3j3t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.25, 0, -5)
+
+[node name="folder_deretan" parent="Interactables/ReceptionDeskPrefab" unique_id=504150096 instance=ExtResource("16_vdm0p")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.6086087, 0.7926535, 0.16297722)
+
+[node name="TableLampPrefab" parent="Interactables/ReceptionDeskPrefab" unique_id=1813670674 instance=ExtResource("15_xc6uv")]
+transform = Transform3D(0.80385685, 0, -0.5948228, 0, 1, 0, 0.5948228, 0, 0.80385685, 0.25747776, 0.775, -0.22775555)
+
+[node name="DeskNameplate" parent="Interactables/ReceptionDeskPrefab" unique_id=1121794792 instance=ExtResource("18_4vrj3")]
+transform = Transform3D(-0.96814764, 0, -0.25037992, 0, 1, 0, 0.25037992, 0, -0.96814764, -0.5195329, 0.78, -0.2644558)
+PlaqueText = "May Hopkins"
+FontSize = 85
+
+[node name="SafeCodeDesk" parent="Interactables" unique_id=1489032027 instance=ExtResource("18_i3j3t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.75, 0, -5)
+
+[node name="NotePrefab" parent="Interactables/SafeCodeDesk/DrawerTop" parent_id_path=PackedInt32Array(1489032027, 805616572) index="5" unique_id=1518811306 instance=ExtResource("16_rpquy")]
+transform = Transform3D(-0.8829476, 0, -0.4694715, 0, 1, 0, 0.4694715, 0, -0.8829476, -0.01701188, 0.567951, 0.08638382)
+NoteTitle = "uggghhh"
+NoteContent = "What am I even doing working here? I'd make a fortune working part-time as a Fast Food Waiter than working full-time here. Even the power is always out..."
+NoteAuthor = ""
+
+[node name="folder_individual" parent="Interactables/SafeCodeDesk/DrawerMiddle" parent_id_path=PackedInt32Array(1489032027, 1505999748) index="5" unique_id=441955630 instance=ExtResource("19_rwd5x")]
+transform = Transform3D(-4.132993e-08, -0.94551855, 0.32556814, 1, -4.371139e-08, 0, 1.4231035e-08, 0.32556814, 0.94551855, 0.16354918, 0.61, -0.028347015)
+
+[node name="NotePrefab" parent="Interactables/SafeCodeDesk" unique_id=76101737 instance=ExtResource("16_rpquy")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.14811611, 0.78, -0.036767006)
+NoteTitle = "Closing Reminder"
+NoteContent = "Dear Max and May.
+Leave the Main Hall chandelier burning before you lock up. 
+
+The Gallery key belongs inside the reception desk, never on your belt. And stop asking why the visitors from last week are still listed in the archive."
+NoteAuthor = "- Head Archivist"
+
+[node name="buku_tumpukan" parent="Interactables/SafeCodeDesk" unique_id=1626817607 instance=ExtResource("18_xosxc")]
+transform = Transform3D(-0.73135376, 0, -0.68199825, 0, 1, 0, 0.68199825, 0, -0.73135376, -0.5662079, 0.7800001, -0.18009233)
+
+[node name="CoffeeMugPrefab" parent="Interactables/SafeCodeDesk" unique_id=1409825055 instance=ExtResource("25_xqxw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59015846, 0.78, 0)
+
+[node name="PencilCasePrefab" parent="Interactables/SafeCodeDesk" unique_id=123539588 instance=ExtResource("22_myhg2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63870597, 0.78, -0.22994041)
+
+[node name="DoorToGallery" parent="Interactables" unique_id=1630846688 instance=ExtResource("17_a8xcw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, 7.625)
+
+[node name="LockedDoor" parent="Interactables/DoorToGallery" index="1" unique_id=747219566]
+RequiredKeyId = "key_2"
+OpenAngle = 100.0
+SwingDuration = 0.6
+
+[node name="DoorPlaquePrefab" parent="Interactables/DoorToGallery/LockedDoor" index="0" unique_id=1518204063 instance=ExtResource("18_k7kq1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.445, 1.549, -0.031)
+PlaqueText = "Photo Gallery"
+
+[node name="RoomTitle" parent="Interactables/DoorToGallery/LockedDoor/DoorPlaquePrefab/PlakatPintu" parent_id_path=PackedInt32Array(1518204063, 994655138) index="1" unique_id=1561025270]
+text = "Photo Gallery"
+
+[node name="GalleryKey" parent="Interactables" unique_id=1801030100 instance=ExtResource("19_vok2p")]
+transform = Transform3D(-0.84804803, 0, -0.5299193, 0, 1, 0, 0.5299193, 0, -0.84804803, 4.3892727, 0, -0.21907052)
+KeyId = "key_2"
+KeyName = "Photo Gallery Key"
+KeyDescription = "I think someone dropped this key beside the stairs.."
+
+[node name="SwitchPrefab" parent="Interactables" unique_id=857797277 instance=ExtResource("26_myhg2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.972, 1.3, -3.1)
+
+[node name="CabinetPrefab" parent="Interactables" unique_id=2007022528 instance=ExtResource("27_6yyku")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.6, 0, 0.84)
+
+[node name="CabinetPrefab2" parent="Interactables" unique_id=1871246183 instance=ExtResource("27_6yyku")]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 4.6, 0, 1.4943893)
+
+[node name="CabinetPrefab3" parent="Interactables" unique_id=1323832735 instance=ExtResource("27_6yyku")]
+transform = Transform3D(0.5443092, 0, 0.8388846, 0, 1, 0, -0.8388846, 0, 0.5443092, 2.4652066, 0, 1.955229)
+
+[node name="CabinetPrefab4" parent="Interactables" unique_id=575006361 instance=ExtResource("27_6yyku")]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 4.6, 0, 2.1422563)
+
+[node name="DoorToOutside" parent="Interactables" unique_id=1069729889 instance=ExtResource("17_a8xcw")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.125, 0, -2.25)
+
+[node name="LockedDoor" parent="Interactables/DoorToOutside" index="1" unique_id=747219566]
+RequiredKeyId = "key_4"
+NextScenePath = "uid://baqhsrhkoxad7"
+
+[node name="DoorRandom" parent="Interactables" unique_id=719852369 instance=ExtResource("17_a8xcw")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.125, 3.7, -2.25)
+
+[node name="LockedDoor" parent="Interactables/DoorRandom" index="1" unique_id=747219566]
+RequiredKeyId = "key_asd"
+NextScenePath = "uid://baqhsrhkoxad7"
+
+[node name="DoorPlaquePrefab" parent="Interactables/DoorRandom/LockedDoor" index="0" unique_id=1104248470 instance=ExtResource("18_k7kq1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.44499993, 1.549, -0.031000137)
+PlaqueText = "Digitalization"
+
+[node name="RoomTitle" parent="Interactables/DoorRandom/LockedDoor/DoorPlaquePrefab/PlakatPintu" parent_id_path=PackedInt32Array(1104248470, 994655138) index="1" unique_id=1561025270]
+text = "Digitalization"
+
+[node name="DoorRandom2" parent="Interactables" unique_id=1227563512 instance=ExtResource("17_a8xcw")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.125, 3.7, -2.25)
+
+[node name="LockedDoor" parent="Interactables/DoorRandom2" index="1" unique_id=747219566]
+RequiredKeyId = "key_asd"
+NextScenePath = "uid://baqhsrhkoxad7"
+
+[node name="DoorPlaquePrefab" parent="Interactables/DoorRandom2/LockedDoor" index="0" unique_id=1697645271 instance=ExtResource("18_k7kq1")]
+transform = Transform3D(-1, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -1, -0.44499993, 1.549, -0.031000137)
+PlaqueText = "Researcher Area"
+
+[node name="RoomTitle" parent="Interactables/DoorRandom2/LockedDoor/DoorPlaquePrefab/PlakatPintu" parent_id_path=PackedInt32Array(1697645271, 994655138) index="1" unique_id=1561025270]
+text = "Researcher Area"
+
+[node name="DoorRandom3" parent="Interactables" unique_id=331646449 instance=ExtResource("17_a8xcw")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.125, 3.7, 4)
+
+[node name="LockedDoor" parent="Interactables/DoorRandom3" index="1" unique_id=747219566]
+RequiredKeyId = "key_asd"
+NextScenePath = "uid://baqhsrhkoxad7"
+
+[node name="DoorPlaquePrefab" parent="Interactables/DoorRandom3/LockedDoor" index="0" unique_id=1417570625 instance=ExtResource("18_k7kq1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.44499993, 1.549, -0.031000137)
+PlaqueText = "AV Studio"
+
+[node name="RoomTitle" parent="Interactables/DoorRandom3/LockedDoor/DoorPlaquePrefab/PlakatPintu" parent_id_path=PackedInt32Array(1417570625, 994655138) index="1" unique_id=1561025270]
+text = "AV Studio"
+
+[node name="DoorRandom4" parent="Interactables" unique_id=1782801649 instance=ExtResource("17_a8xcw")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.125, 3.7, 4)
+
+[node name="LockedDoor" parent="Interactables/DoorRandom4" index="1" unique_id=747219566]
+RequiredKeyId = "key_asd"
+NextScenePath = "uid://baqhsrhkoxad7"
+
+[node name="DoorPlaquePrefab" parent="Interactables/DoorRandom4/LockedDoor" index="0" unique_id=165105164 instance=ExtResource("18_k7kq1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.44499993, 1.549, -0.031000137)
+PlaqueText = "Reading Room"
+
+[node name="RoomTitle" parent="Interactables/DoorRandom4/LockedDoor/DoorPlaquePrefab/PlakatPintu" parent_id_path=PackedInt32Array(165105164, 994655138) index="1" unique_id=1561025270]
+text = "Reading Room"
+
+[node name="DoorRandom5" parent="Interactables" unique_id=1616747144 instance=ExtResource("17_a8xcw")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 3.75, -7.625)
+
+[node name="LockedDoor" parent="Interactables/DoorRandom5" index="1" unique_id=747219566]
+RequiredKeyId = "key_asd"
+OpenAngle = 100.0
+SwingDuration = 0.6
+
+[node name="DoorPlaquePrefab" parent="Interactables/DoorRandom5/LockedDoor" index="0" unique_id=2058879052 instance=ExtResource("18_k7kq1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.445, 1.549, -0.031)
+PlaqueText = "Mechanical Support"
+FontSize = 80
+
+[node name="RoomTitle" parent="Interactables/DoorRandom5/LockedDoor/DoorPlaquePrefab/PlakatPintu" parent_id_path=PackedInt32Array(2058879052, 994655138) index="1" unique_id=1561025270]
+text = "Mechanical Support"
+font_size = 80
+
+[node name="DoorRandom6" parent="Interactables" unique_id=1783691548 instance=ExtResource("17_a8xcw")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 3.75, -7.625)
+
+[node name="LockedDoor" parent="Interactables/DoorRandom6" index="1" unique_id=747219566]
+RequiredKeyId = "key_asd"
+OpenAngle = 100.0
+SwingDuration = 0.6
+
+[node name="DoorPlaquePrefab" parent="Interactables/DoorRandom6/LockedDoor" index="0" unique_id=148216032 instance=ExtResource("18_k7kq1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.445, 1.549, -0.031)
+PlaqueText = "Electrical Support"
+FontSize = 80
+
+[node name="RoomTitle" parent="Interactables/DoorRandom6/LockedDoor/DoorPlaquePrefab/PlakatPintu" parent_id_path=PackedInt32Array(148216032, 994655138) index="1" unique_id=1561025270]
+text = "Electrical Support"
+font_size = 80
+
 [node name="Props" type="Node3D" parent="." unique_id=1868571695]
 
+[node name="ChandelierProp" parent="Props" unique_id=1740278904 instance=ExtResource("7_4igf5")]
+
+[node name="ChandelierMainHall" parent="Props/ChandelierProp" index="0" unique_id=531962984]
+transform = Transform3D(0.9135454, 0.40673664, 0, -0.385718, 0.86633676, 0.31730464, 0.12905942, -0.2898722, 0.94832367, 4.9667287, 2.126875, -6.945252)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Props/ChandelierProp/ChandelierMainHall" index="0" unique_id=1998059504]
+transform = Transform3D(0.9135432, -0.3857179, 0.12905875, 0.40673748, 0.8663366, -0.2898709, -1.0104865e-06, 0.3173045, 0.94831914, -0.011702776, -1.2957363, 0.0007286072)
+shape = SubResource("BoxShape3D_1gnn7")
+
+[node name="OmniLight3D" parent="Props/ChandelierProp" index="1" unique_id=1275962537]
+visible = false
+
+[node name="OmniLight3D2" parent="Props/ChandelierProp" index="2" unique_id=1766443760]
+visible = false
+
+[node name="OmniLight3D3" parent="Props/ChandelierProp" index="3" unique_id=1873189812]
+visible = false
+
+[node name="OmniLight3D4" parent="Props/ChandelierProp" index="4" unique_id=1905255240]
+visible = false
+
+[node name="OmniLight3D5" parent="Props/ChandelierProp" index="5" unique_id=1334255133]
+visible = false
+
+[node name="OmniLight3D6" parent="Props/ChandelierProp" index="6" unique_id=1513067082]
+visible = false
+
+[node name="OmniLight3D7" parent="Props/ChandelierProp" index="7" unique_id=2067275738]
+visible = false
+
+[node name="Fences" type="Node3D" parent="Props" unique_id=1171469476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, 0)
+
+[node name="FencePrefab" parent="Props/Fences" unique_id=831494752 instance=ExtResource("8_cf72q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 0, 3)
+
+[node name="pagar_balkon_03m" parent="Props/Fences" unique_id=2042610278 instance=ExtResource("16_d80ao")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.14, 0, 4)
+
+[node name="pagar_balkon_03m2" parent="Props/Fences" unique_id=1764133440 instance=ExtResource("16_d80ao")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.833247, 0, 4)
+
+[node name="FencePrefab3" parent="Props/Fences" unique_id=419135368 instance=ExtResource("8_cf72q")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 4)
+
+[node name="FencePrefab5" parent="Props/Fences" unique_id=1074205590 instance=ExtResource("8_cf72q")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 0, 4)
+
+[node name="FencePrefab6" parent="Props/Fences" unique_id=1761016483 instance=ExtResource("8_cf72q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 0, 1)
+
+[node name="FencePrefab7" parent="Props/Fences" unique_id=1572300198 instance=ExtResource("8_cf72q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 0, -1)
+
+[node name="FencePrefab8" parent="Props/Fences" unique_id=1118089047 instance=ExtResource("8_cf72q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 0, -3)
+
+[node name="FencePrefab9" parent="Props/Fences" unique_id=821698856 instance=ExtResource("8_cf72q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 0, -5)
+
+[node name="FencePrefab10" parent="Props/Fences" unique_id=804009767 instance=ExtResource("8_cf72q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -6)
+
+[node name="FencePrefab11" parent="Props/Fences" unique_id=1535461429 instance=ExtResource("8_cf72q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+
+[node name="FencePrefab12" parent="Props/Fences" unique_id=797212430 instance=ExtResource("8_cf72q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -6)
+
+[node name="FencePrefab13" parent="Props/Fences" unique_id=1721490853 instance=ExtResource("8_cf72q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, -5)
+
+[node name="FencePrefab14" parent="Props/Fences" unique_id=619451678 instance=ExtResource("8_cf72q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, -3)
+
+[node name="FencePrefab15" parent="Props/Fences" unique_id=1750438294 instance=ExtResource("8_cf72q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, -1)
+
+[node name="FencePrefab16" parent="Props/Fences" unique_id=1119331891 instance=ExtResource("8_cf72q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, 1)
+
+[node name="FencePrefab17" parent="Props/Fences" unique_id=1549908271 instance=ExtResource("8_cf72q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, 3)
+
+[node name="TanggaMainHallPrefab" parent="Props" unique_id=1718866118 instance=ExtResource("16_f4s70")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -1.6)
+
+[node name="RoundTablePrefab" parent="Props" unique_id=1274660206 instance=ExtResource("24_1gs4j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.497498, 0, -1.3885494)
+
+[node name="CoffeeMugPrefab" parent="Props/RoundTablePrefab" unique_id=207390721 instance=ExtResource("25_xqxw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+
+[node name="BoxPiles" type="Node3D" parent="Props" unique_id=246025158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.06746, 0, -0.6906283)
+
+[node name="BoxPilePrefab" parent="Props/BoxPiles" unique_id=927677377 instance=ExtResource("26_4j6ho")]
+transform = Transform3D(0.6293204, 0, -0.777146, 0, 1, 0, 0.777146, 0, 0.6293204, 0.01872015, 0, -0.71612954)
+
+[node name="BoxPilePrefab2" parent="Props/BoxPiles" unique_id=198380305 instance=ExtResource("26_4j6ho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46289396, 0, -0.050236702)
+
+[node name="BoxPilePrefab3" parent="Props/BoxPiles" unique_id=313758099 instance=ExtResource("26_4j6ho")]
+transform = Transform3D(-0.44619775, 0, -0.8949344, 0, 1, 0, 0.8949344, 0, -0.44619775, -0.92631865, 0, -0.83851683)
+
+[node name="BoxPilePrefab4" parent="Props/BoxPiles" unique_id=840605864 instance=ExtResource("26_4j6ho")]
+transform = Transform3D(-0.2978551, 0, -0.95461106, 0, 1, 0, 0.95461106, 0, -0.2978551, -2.5394952, 2.3841858e-07, 0.6402583)
+
+[node name="BoxPilePrefab5" parent="Props/BoxPiles" unique_id=1503435930 instance=ExtResource("26_4j6ho")]
+transform = Transform3D(0.45862895, 0, 0.8886279, 0, 1, 0, -0.8886279, 0, 0.45862895, -1.8637087, 0, 0.6706701)
+
+[node name="BoxPilePrefab6" parent="Props/BoxPiles" unique_id=1777399913 instance=ExtResource("26_4j6ho")]
+transform = Transform3D(-0.07498499, 0, -0.99718463, 0, 1, 0, 0.99718463, 0, -0.07498499, -2.306333, 2.3841858e-07, 1.6055008)
+
+[node name="BoxPilePrefab7" parent="Props/BoxPiles" unique_id=783448758 instance=ExtResource("26_4j6ho")]
+transform = Transform3D(0.37365755, 0, 0.9275667, 0, 1, 0, -0.9275667, 0, 0.37365755, -1.9947829, 0, 1.6603389)
+
+[node name="BoxPilePrefab8" parent="Props/BoxPiles" unique_id=359341748 instance=ExtResource("26_4j6ho")]
+transform = Transform3D(-0.09718425, 0, -0.9952664, 0, 1, 0, 0.9952664, 0, -0.09718425, 0.6802716, 0.78, 1.7186997)
+
+[node name="BoxPilePrefab9" parent="Props/BoxPiles" unique_id=1987864538 instance=ExtResource("26_4j6ho")]
+transform = Transform3D(-0.74666566, 0, 0.6651996, 0, 1, 0, -0.6651996, 0, -0.74666566, 0.6783533, 0.78, 2.6869411)
+
+[node name="BoxPilePrefab10" parent="Props/BoxPiles" unique_id=919222736 instance=ExtResource("26_4j6ho")]
+transform = Transform3D(0.4356436, 0, 0.90011925, 0, 1, 0, -0.90011925, 0, 0.4356436, -1.589, 0.78, 2.586066)
+
+[node name="BoxPilePrefab11" parent="Props/BoxPiles" unique_id=507407920 instance=ExtResource("26_4j6ho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1877995, 0.5599997, 1.6026988)
+
+[node name="BoxPilePrefab12" parent="Props/BoxPiles" unique_id=641662087 instance=ExtResource("26_4j6ho")]
+transform = Transform3D(0.8347957, 0, -0.55055976, 0, 1, 0, 0.55055976, 0, 0.8347957, -2.0245454, 0, 3.074498)
+
+[node name="BoxPilePrefab13" parent="Props/BoxPiles" unique_id=1349210528 instance=ExtResource("26_4j6ho")]
+transform = Transform3D(-0.26319543, 0, -0.96474254, 0, 1, 0, 0.96474254, 0, -0.26319543, 0.57966614, -2.3841858e-07, 3.828249)
+
+[node name="BoxPilePrefab14" parent="Props/BoxPiles" unique_id=2123933757 instance=ExtResource("26_4j6ho")]
+transform = Transform3D(-0.5595854, 0, 0.82877266, 0, 1, 0, -0.82877266, 0, -0.5595854, 0.61431885, 0, 4.740246)
+
+[node name="BoxPilePrefab15" parent="Props/BoxPiles" unique_id=1944925379 instance=ExtResource("26_4j6ho")]
+transform = Transform3D(0.3348612, 0, -0.9422675, 0, 1, 0, 0.9422675, 0, 0.3348612, 0.54723215, 0, 5.4289093)
+
+[node name="BoxPilePrefab16" parent="Props/BoxPiles" unique_id=1834967558 instance=ExtResource("26_4j6ho")]
+transform = Transform3D(-0.42089906, 0, 0.9071075, 0, 1, 0, -0.9071075, 0, -0.42089906, 0.25217485, 0.55999994, -0.34303677)
+
+[node name="BoxPrefab" parent="Props/BoxPiles" unique_id=912653755 instance=ExtResource("34_j7jm7")]
+transform = Transform3D(-0.54131573, 0, 0.8408194, 0, 1, 0, -0.8408194, 0, -0.54131573, 0.72275066, 0, -0.53952)
+
+[node name="BoxPrefab2" parent="Props/BoxPiles" unique_id=1669844495 instance=ExtResource("34_j7jm7")]
+transform = Transform3D(-0.25881925, 0, 0.96592575, 0, 1, 0, -0.96592575, 0, -0.25881925, 0.48303175, 0.27999997, -0.4735638)
+
+[node name="BoxPrefab3" parent="Props/BoxPiles" unique_id=369506477 instance=ExtResource("34_j7jm7")]
+transform = Transform3D(-0.12539276, 0, -0.9921072, 0, 1, 0, 0.9921072, 0, -0.12539276, 0.28450155, 0.78, 2.0292478)
+
+[node name="OfficeChairPrefab" parent="Props" unique_id=1532523902 instance=ExtResource("32_7wy6u")]
+transform = Transform3D(0.8616291, 0, 0.5075384, 0, 1, 0, -0.5075384, 0, 0.8616291, -3.622066, 0, -6.706685)
+
+[node name="tumpukan_kardus" parent="Props" unique_id=1854405349 instance=ExtResource("33_agi2h")]
+transform = Transform3D(0.15643449, 0, 0.98768836, 0, 1, 0, -0.98768836, 0, 0.15643449, -4.735945, 0, -6.4617133)
+
+[node name="tempat_sampah" parent="Props" unique_id=1123089242 instance=ExtResource("34_xosxc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2688613, 0, -7.2769694)
+
+[node name="ArchiveShelfPrefab" parent="Props" unique_id=2090214841 instance=ExtResource("35_rwd5x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9030063, 0, -7.3)
+
+[node name="BoxPilePrefab" parent="Props/ArchiveShelfPrefab" unique_id=972640939 instance=ExtResource("26_4j6ho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.037545443, 2.0349996, 0.024559975)
+
+[node name="buku_deretan" parent="Props/ArchiveShelfPrefab" unique_id=2000892197 instance=ExtResource("37_7wy6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22129941, 1.5549995, -0.06854153)
+
+[node name="Benches" type="Node3D" parent="Props" unique_id=943801939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 3)
+
+[node name="BenchPrefab" parent="Props/Benches" unique_id=2002294131 instance=ExtResource("38_agi2h")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, -1.6)
+
+[node name="BenchPrefab2" parent="Props/Benches" unique_id=944139043 instance=ExtResource("38_agi2h")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, 0)
+
+[node name="BenchPrefab3" parent="Props/Benches" unique_id=1033589605 instance=ExtResource("38_agi2h")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, 1.6)
+
+[node name="SafeCodeNote" parent="Props/Benches/BenchPrefab3" unique_id=1330704553 instance=ExtResource("16_rpquy")]
+transform = Transform3D(0.9453262, 0, -0.32612652, 0, 1, 0, 0.32612652, 0, 0.9453262, 0, 0.47, 0)
+NoteTitle = "Archive Log II"
+NoteContent = "The guest register shows only 1 signature past closing hour, written in a shaking hand. No departure time was ever written beside it.
+
+The hall stays quiet until the second bell."
+NoteAuthor = ""
+
+[node name="BenchPrefab4" parent="Props/Benches" unique_id=738554889 instance=ExtResource("38_agi2h")]
+transform = Transform3D(0.10213614, 0, 0.9947704, 0, 1, 0, -0.9947704, 0, 0.10213614, 1, 0, 1.5999999)
+
+[node name="BenchPrefab5" parent="Props/Benches" unique_id=621324952 instance=ExtResource("38_agi2h")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1, 0, 0)
+
+[node name="BenchPrefab6" parent="Props/Benches" unique_id=1795319637 instance=ExtResource("38_agi2h")]
+transform = Transform3D(0.27482155, 0.958501, 0.07582168, 0.0033642426, 0.07789894, -0.9969555, -0.9614895, 0.27424014, 0.01818369, 1.6502194, 0.23946697, -1.7028087)
+
+[node name="PencilCasePrefab" parent="Props" unique_id=454753222 instance=ExtResource("22_myhg2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.298536, 0.78, 0.6355304)
+
+[node name="jam_dinding" parent="Props" unique_id=1105104869 instance=ExtResource("41_j7jm7")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 2.225, -5.662906)
+
+[node name="RoundTables" type="Node3D" parent="Props" unique_id=115196951]
+
+[node name="RoundTablePrefab2" parent="Props/RoundTables" unique_id=1485919296 instance=ExtResource("24_1gs4j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0023271, 3.75, 4.5399)
+
+[node name="KeyClue" parent="Props/RoundTables/RoundTablePrefab2" unique_id=1565351878 instance=ExtResource("16_rpquy")]
+transform = Transform3D(0.61524874, 0.11796393, 0.77945715, -0.073087454, 0.99301785, -0.09259432, -0.7849378, 7.280217e-09, 0.6195747, 0.31449503, 0.022171736, 0.016784191)
+NoteTitle = "Where are my spare keys?"
+NoteContent = "Hey there May, have you seen any gold key laying on the ground? I think it fell while I was walking on the second floor and I think it should be easy finding it on the second floor... I'm not going to bother searching the first floor, the key would be disguised as hell.
+
+I'm scared the Head will fire me for this stupid reason."
+NoteAuthor = "- Maxwell"
+RevealsLocationOnClose = true
+
+[node name="LampTablePrefab" parent="Props/RoundTables/RoundTablePrefab2" unique_id=1640347744 instance=ExtResource("15_xc6uv")]
+transform = Transform3D(0.09861073, 0.90918154, -0.4045548, -0.99416935, 0.10782859, 0, 0.043622576, 0.402196, 0.91451377, 0.2998876, 0.103110075, -0.22471666)
+
+[node name="RoundTablePrefab3" parent="Props/RoundTables" unique_id=1992561401 instance=ExtResource("24_1gs4j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5836024, 3.75, 0.89699733)
+
+[node name="mug_kopi" parent="Props/RoundTables/RoundTablePrefab3" unique_id=540047956 instance=ExtResource("43_vyjwp")]
+transform = Transform3D(0.57291543, 0, -0.8196145, 0, 1, 0, 0.8196145, 0, 0.57291543, 0, 0.75, 0)
+
+[node name="RoundTablePrefab5" parent="Props/RoundTables" unique_id=85523939 instance=ExtResource("24_1gs4j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.593087, 3.7500002, -0.9678086)
+
 [node name="Lights" type="Node3D" parent="." unique_id=908918650]
+
+[node name="ChandelierHanging" parent="Lights" unique_id=200566236 instance=ExtResource("7_4igf5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, 0)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Lights/ChandelierHanging" unique_id=1591100819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+radius = 0.01
+height = 3.0
+material = ExtResource("13_rpquy")
+
+[editable path="Interactables/SafeCodeDesk"]
+[editable path="Interactables/DoorToGallery"]
+[editable path="Interactables/DoorToGallery/LockedDoor/DoorPlaquePrefab"]
+[editable path="Interactables/DoorToOutside"]
+[editable path="Interactables/DoorRandom"]
+[editable path="Interactables/DoorRandom/LockedDoor/DoorPlaquePrefab"]
+[editable path="Interactables/DoorRandom2"]
+[editable path="Interactables/DoorRandom2/LockedDoor/DoorPlaquePrefab"]
+[editable path="Interactables/DoorRandom3"]
+[editable path="Interactables/DoorRandom3/LockedDoor/DoorPlaquePrefab"]
+[editable path="Interactables/DoorRandom4"]
+[editable path="Interactables/DoorRandom4/LockedDoor/DoorPlaquePrefab"]
+[editable path="Interactables/DoorRandom5"]
+[editable path="Interactables/DoorRandom5/LockedDoor/DoorPlaquePrefab"]
+[editable path="Interactables/DoorRandom6"]
+[editable path="Interactables/DoorRandom6/LockedDoor/DoorPlaquePrefab"]
+[editable path="Props/ChandelierProp"]

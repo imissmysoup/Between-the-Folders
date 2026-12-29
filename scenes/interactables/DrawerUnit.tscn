@@ -2,16 +2,35 @@
 
 [ext_resource type="Script" uid="uid://613kht6o8e3k" path="res://scripts/interactables/Drawer.cs" id="1_2lb16"]
 [ext_resource type="PackedScene" uid="uid://ddspsgtjwwfgh" path="res://assets/models/laci.glb" id="2_j3qtm"]
+[ext_resource type="AudioStream" uid="uid://ck16ghihkgjje" path="res://assets/audio/sfx/door_locked.ogg" id="3_50vtk"]
+[ext_resource type="AudioStream" uid="uid://coxgn8usbkw2d" path="res://assets/audio/sfx/drawer_slideopen.ogg" id="4_w4q8p"]
+[ext_resource type="AudioStream" uid="uid://b2rhyn8lhqn5l" path="res://assets/audio/sfx/drawer_slideclose.ogg" id="5_hcyfm"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_r7iy7"]
-size = Vector3(0.515957, 0.20111084, 0.033775806)
+size = Vector3(0.515957, 0.20111084, 0.058309674)
 
-[node name="DrawerUnit" type="StaticBody3D" unique_id=805616572]
+[node name="DrawerUnit" type="StaticBody3D" unique_id=805616572 node_paths=PackedStringArray("LockedAudio", "SlideOpenAudio", "SlideCloseAudio")]
 script = ExtResource("1_2lb16")
+LockedAudio = NodePath("LockedAudio")
+SlideOpenAudio = NodePath("SlideOpenAudio")
+SlideCloseAudio = NodePath("SlideCloseAudio")
 
 [node name="FrontCollider" type="CollisionShape3D" parent="." unique_id=496448832]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0001449585, 0.63786674, 0.33701777)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0001449585, 0.63786674, 0.3492847)
 shape = SubResource("BoxShape3D_r7iy7")
 
 [node name="laci" parent="." unique_id=555309051 instance=ExtResource("2_j3qtm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54555106, 0.050056458)
+
+[node name="LockedAudio" type="AudioStreamPlayer3D" parent="." unique_id=998852895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6045345, 0.31774783)
+stream = ExtResource("3_50vtk")
+pitch_scale = 1.15
+
+[node name="SlideOpenAudio" type="AudioStreamPlayer3D" parent="." unique_id=707184385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6045345, 0.31774783)
+stream = ExtResource("4_w4q8p")
+
+[node name="SlideCloseAudio" type="AudioStreamPlayer3D" parent="." unique_id=609084117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6045345, 0.31774783)
+stream = ExtResource("5_hcyfm")

@@ -3,14 +3,16 @@
 [ext_resource type="Script" uid="uid://lj3vq6l78why" path="res://scripts/interactables/LightSwitch.cs" id="1_i60ue"]
 [ext_resource type="PackedScene" uid="uid://55ur2ms6a2at" path="res://assets/models/saklar_plat.glb" id="2_ch4qt"]
 [ext_resource type="PackedScene" uid="uid://3ikj5v4tuqfm" path="res://assets/models/saklar_tuas.glb" id="3_u7ed2"]
+[ext_resource type="AudioStream" uid="uid://c20xdv61v8tpc" path="res://assets/audio/sfx/switch_click.ogg" id="4_u7ed2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_didx6"]
 size = Vector3(0.1, 0.14, 0.04)
 
-[node name="SwitchPrefab" type="StaticBody3D" unique_id=857797277 node_paths=PackedStringArray("TogglePivot")]
+[node name="SwitchPrefab" type="StaticBody3D" unique_id=857797277 node_paths=PackedStringArray("TogglePivot", "ClickAudio")]
 script = ExtResource("1_i60ue")
 TogglePivot = NodePath("saklar_tuas")
 IsUp = true
+ClickAudio = NodePath("ClickAudio")
 
 [node name="saklar_plat" parent="." unique_id=933780943 instance=ExtResource("2_ch4qt")]
 
@@ -19,3 +21,6 @@ IsUp = true
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1664665353]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.015)
 shape = SubResource("BoxShape3D_didx6")
+
+[node name="ClickAudio" type="AudioStreamPlayer3D" parent="." unique_id=1696109962]
+stream = ExtResource("4_u7ed2")

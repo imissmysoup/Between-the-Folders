@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cyraicwn54l4y"]
+
+[ext_resource type="PackedScene" uid="uid://v67cuchh73m1" path="res://assets/models/chandelier.glb" id="1_q8qso"]
+
+[node name="chandelier" unique_id=200566236 instance=ExtResource("1_q8qso")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="1" unique_id=1275962537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.95, 0)
+light_color = Color(1, 0.85882354, 0.627451, 1)
+light_energy = 2.0
+shadow_enabled = true
+omni_range = 15.0
+omni_attenuation = 1.15
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." index="2" unique_id=1766443760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+light_color = Color(1, 0.89411765, 0.70980394, 1)
+light_energy = 0.7
+omni_range = 6.0
+omni_attenuation = 1.15
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." index="3" unique_id=1873189812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.353055, 0)
+light_color = Color(1, 0.85882354, 0.627451, 1)
+light_energy = 0.5
+shadow_enabled = true
+shadow_blur = 2.0
+omni_range = 13.0
+omni_attenuation = 1.15
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." index="4" unique_id=1905255240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -1.95, 0)
+light_color = Color(1, 0.85882354, 0.627451, 1)
+light_energy = 0.5
+shadow_enabled = true
+shadow_blur = 2.0
+omni_range = 13.0
+omni_attenuation = 1.15
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="." index="5" unique_id=1334255133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.95, 0.5)
+light_color = Color(1, 0.85882354, 0.627451, 1)
+light_energy = 0.5
+shadow_enabled = true
+shadow_blur = 2.0
+omni_range = 13.0
+omni_attenuation = 1.15
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="." index="6" unique_id=1513067082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.95, -0.5)
+light_color = Color(1, 0.85882354, 0.627451, 1)
+light_energy = 0.5
+shadow_enabled = true
+shadow_blur = 2.0
+omni_range = 13.0
+omni_attenuation = 1.15
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="." index="7" unique_id=2067275738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -1.95, 0)
+light_color = Color(1, 0.85882354, 0.627451, 1)
+light_energy = 0.5
+shadow_enabled = true
+shadow_blur = 2.0
+omni_range = 13.0
+omni_attenuation = 1.15

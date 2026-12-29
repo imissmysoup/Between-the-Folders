@@ -7,6 +7,7 @@
 [ext_resource type="Material" uid="uid://8wcipyxkgkeo" path="res://assets/textures/PopcornWallPutih.tres" id="3_tikl7"]
 [ext_resource type="PackedScene" uid="uid://bhptwu011k072" path="res://scenes/interactables/ArchiveShelfPrefab.tscn" id="4_nc4x7"]
 [ext_resource type="PackedScene" uid="uid://brvcuuocclbpu" path="res://scenes/interactables/CabinetPrefab.tscn" id="5_33wd7"]
+[ext_resource type="PackedScene" uid="uid://8qg1yuo2bemr" path="res://scenes/interactables/DoorPlaquePrefab.tscn" id="5_iksit"]
 [ext_resource type="PackedScene" uid="uid://c52mm4lfqowv2" path="res://scenes/interactables/NotePrefab.tscn" id="5_re6b1"]
 [ext_resource type="PackedScene" uid="uid://dtj756qcdqe1f" path="res://scenes/interactables/FlashlightPickupPrefab.tscn" id="6_n4c06"]
 [ext_resource type="PackedScene" uid="uid://oowf7y86kolh" path="res://assets/models/buku_deretan.glb" id="6_o362w"]
@@ -15,7 +16,19 @@
 [ext_resource type="PackedScene" uid="uid://52p4ojgx1sjt" path="res://assets/models/folder_deretan.glb" id="9_tikl7"]
 [ext_resource type="PackedScene" uid="uid://crj1iqeqwsqka" path="res://assets/models/bohlam.glb" id="10_cseir"]
 [ext_resource type="PackedScene" uid="uid://ndxyd8q2lpik" path="res://scenes/interactables/SwitchPrefab.tscn" id="11_cseir"]
+[ext_resource type="PackedScene" uid="uid://k83rvi4p6mqe" path="res://assets/models/buku_tumpukan.glb" id="11_inows"]
 [ext_resource type="PackedScene" uid="uid://duaxk8n6uvk5f" path="res://assets/models/folder_individual.glb" id="11_rle7i"]
+[ext_resource type="PackedScene" uid="uid://dcexcne3wobrd" path="res://assets/models/buku_individual.glb" id="12_iksit"]
+[ext_resource type="PackedScene" uid="uid://6uh16e1ck3n3" path="res://scenes/interactables/BoxPilePrefab.tscn" id="20_qqgm8"]
+[ext_resource type="PackedScene" uid="uid://btqgulevxgdux" path="res://scenes/interactables/BoxPrefab.tscn" id="21_o6now"]
+[ext_resource type="PackedScene" uid="uid://lohtcc1urtjk" path="res://scenes/interactables/DeskNameplatePrefab.tscn" id="22_xjyqo"]
+[ext_resource type="PackedScene" uid="uid://4t7xrhegk2k3" path="res://scenes/interactables/RoundTablePrefab.tscn" id="23_1e1lt"]
+[ext_resource type="PackedScene" uid="uid://dqph7c0x24fro" path="res://assets/models/folder_tumpukan.glb" id="24_i2j7d"]
+[ext_resource type="PackedScene" uid="uid://c7jl2olxc5h8k" path="res://assets/models/jam_dinding.glb" id="25_ydxlg"]
+[ext_resource type="PackedScene" uid="uid://cka46oe6kd102" path="res://assets/models/office_chair.glb" id="26_yur3r"]
+[ext_resource type="PackedScene" uid="uid://q684u2hm4pot" path="res://assets/models/lampu_meja.glb" id="27_fura0"]
+[ext_resource type="PackedScene" uid="uid://sftt5rf2a1sn" path="res://scenes/interactables/ReceptionDeskPrefab.tscn" id="28_evnnl"]
+[ext_resource type="PackedScene" uid="uid://bvdrq2ow4i26x" path="res://assets/models/tempat_sampah.glb" id="29_o6now"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nc4x7"]
 size = Vector3(8, 3.5, 7)
@@ -25,6 +38,10 @@ size = Vector3(8, 3.5, 7)
 [node name="RoomZone" type="Area3D" parent="." unique_id=540598122]
 script = ExtResource("1_ug0yy")
 RoomDisplayName = "Storage Room"
+RainVolumeDb = -11.0
+RainCutoffHz = 4200.0
+RainReverbSize = 0.35
+RainReverbWet = 0.2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RoomZone" unique_id=1005821507]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
@@ -32,22 +49,23 @@ shape = SubResource("BoxShape3D_nc4x7")
 
 [node name="Geometry" type="Node3D" parent="." unique_id=321963079]
 
-[node name="Floor_Storage" type="CSGBox3D" parent="Geometry" unique_id=40077606]
+[node name="Floor_Storage" type="CSGBox3D" parent="Geometry" unique_id=40077606 groups=["stone"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004547477, -0.122306585, 0.00039088726)
 use_collision = true
 size = Vector3(8, 0.25, 7)
 material = ExtResource("2_yrlxp")
 
 [node name="Wall_Front" type="CSGBox3D" parent="Geometry" unique_id=130596149]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.75, 3.5)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.75, 3.396698)
 use_collision = true
-size = Vector3(8, 0.25, 3.5)
+size = Vector3(8, 0.043395996, 3.5)
 material = ExtResource("3_tikl7")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Geometry/Wall_Front" unique_id=437645837]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0.6662353)
 operation = 2
 size = Vector3(1.04, 2.2, 0.4)
+material = ExtResource("3_tikl7")
 
 [node name="Wall_Back" type="CSGBox3D" parent="Geometry" unique_id=1185374418]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.75, -3.625)
@@ -59,16 +77,19 @@ material = ExtResource("3_tikl7")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.05)
 operation = 2
 size = Vector3(1, 0.4, 0.72)
+material = ExtResource("3_tikl7")
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="Geometry/Wall_Back" unique_id=2009649310]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -1.05)
 operation = 2
 size = Vector3(1, 0.4, 0.72)
+material = ExtResource("3_tikl7")
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="Geometry/Wall_Back" unique_id=638084873]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -1.05)
 operation = 2
 size = Vector3(1, 0.4, 0.72)
+material = ExtResource("3_tikl7")
 
 [node name="Wall_Right" type="CSGBox3D" parent="Geometry" unique_id=944752086]
 transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106855e-15, 4.125, 1.75, 0)
@@ -80,21 +101,36 @@ material = ExtResource("3_tikl7")
 transform = Transform3D(1, 0, 0, 0, 1, -8.351872e-23, 0, -8.351872e-23, 1, 0, 0, -1.05)
 operation = 2
 size = Vector3(1, 0.4, 0.72)
+material = ExtResource("3_tikl7")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="Geometry/Wall_Right" unique_id=1409233569]
 transform = Transform3D(1, 0, 0, 0, 1, -8.351872e-23, 0, -8.351872e-23, 1, -2, 0, -1.05)
 operation = 2
 size = Vector3(1, 0.4, 0.72)
+material = ExtResource("3_tikl7")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="Geometry/Wall_Right" unique_id=1766803092]
 transform = Transform3D(1, 0, 0, 0, 1, -8.351872e-23, 0, -8.351872e-23, 1, 2, 0, -1.05)
 operation = 2
 size = Vector3(1, 0.4, 0.72)
+material = ExtResource("3_tikl7")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Geometry/Wall_Right" unique_id=941533000]
+transform = Transform3D(1, 0, 0, 0, 1, -8.351872e-23, 0, -8.351872e-23, 1, 3.548839, 0, 0.029746175)
+operation = 2
+size = Vector3(0.25683594, 0.4, 3.7766798)
+material = ExtResource("3_tikl7")
 
 [node name="Wall_Left" type="CSGBox3D" parent="Geometry" unique_id=972947012]
 transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106855e-15, -4.125, 1.75, 0)
 use_collision = true
 size = Vector3(7.25, 0.25, 3.5)
+material = ExtResource("3_tikl7")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Geometry/Wall_Left" unique_id=629192831]
+transform = Transform3D(1, 0, 0, 0, 1, -8.351872e-23, 0, -8.351872e-23, 1, 3.548839, -0.033293724, 0.029746294)
+operation = 2
+size = Vector3(0.25683594, 0.4, 3.7766798)
 material = ExtResource("3_tikl7")
 
 [node name="Pillar" type="CSGBox3D" parent="Geometry" unique_id=922390904]
@@ -110,22 +146,29 @@ size = Vector3(0.9, 0.9, 3.5)
 material = ExtResource("3_tikl7")
 
 [node name="Ceiling_Storage" type="CSGBox3D" parent="Geometry" unique_id=294638112]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.625, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.625, -0.061462402)
 use_collision = true
-size = Vector3(8, 0.25, 7)
+size = Vector3(8, 0.25, 6.877075)
 material = ExtResource("3_tikl7")
 
 [node name="Interactables" type="Node3D" parent="." unique_id=1713344331]
 
 [node name="Door_ToMainHall" parent="Interactables" unique_id=1630846688 instance=ExtResource("2_pfigg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.45)
+
+[node name="LockedDoor" parent="Interactables/Door_ToMainHall" index="1" unique_id=747219566]
+OpenAngle = 145.0
+SwingDuration = 0.6
+
+[node name="DoorPlaquePrefab" parent="Interactables/Door_ToMainHall/LockedDoor" index="0" unique_id=1518204063 instance=ExtResource("5_iksit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.445, 1.5492927, 0.031058788)
 
 [node name="RoomLabelNotes" parent="Interactables" unique_id=1518811306 instance=ExtResource("5_re6b1")]
-transform = Transform3D(0.9426415, 0, -0.33380687, 0, 1, 0, 0.33380687, 0, 0.9426415, -2.371, 0.595, -3.288)
+transform = Transform3D(0.9426415, 0, -0.33380687, 0, 1, 0, 0.33380687, 0, 0.9426415, -1.260878, 1.0752409, -1.2552347)
 NoteTitle = "If you wake up here"
 NoteContent = "If you are reading this, he locked you inside the Storage Room too.
 
-The power is dead and every door was sealed from the outside. We were not left here by accident—someone in this building wants us trapped between these folders.
+The power is dead and every door was sealed from the outside. Someone in this building wants us trapped between these folders.
 
 The only way out is through the Main Door in the Main Hall, just beyond this room. Search the shelves and drawers carefully; there is always a spare key hidden where nobody bothers to look.
 
@@ -134,7 +177,7 @@ NoteAuthor = ""
 RevealsLocationOnClose = true
 
 [node name="FlashlightPickupPrefab" parent="Interactables" unique_id=940124375 instance=ExtResource("6_n4c06")]
-transform = Transform3D(0.078459084, 0, -0.9969173, 0, 1, 0, 0.9969173, 0, 0.078459084, 0, 0, -0.562)
+transform = Transform3D(-0.122336105, 0.08566839, -0.9887845, -0.0068594054, 0.996171, 0.08715702, 0.99246496, 0.017444925, -0.12128005, 1.2243139, 0.76818573, -0.562)
 
 [node name="Props" type="Node3D" parent="." unique_id=1577944119]
 
@@ -208,6 +251,30 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.7
 [node name="ArchiveShelfPrefab10" parent="Props/Shelves" unique_id=2012358888 instance=ExtResource("4_nc4x7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.275, 0, -0.8)
 
+[node name="folder_deretan" parent="Props/Shelves/ArchiveShelfPrefab10" unique_id=504150096 instance=ExtResource("9_tikl7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3715772, 1.0752685, -0.05417943)
+
+[node name="folder_deretan2" parent="Props/Shelves/ArchiveShelfPrefab10" unique_id=1643151344 instance=ExtResource("9_tikl7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37037697, 0.11529159, -0.05417943)
+
+[node name="buku_deretan" parent="Props/Shelves/ArchiveShelfPrefab10" unique_id=2000892197 instance=ExtResource("6_o362w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27031487, 0.5951653, -0.0879662)
+
+[node name="buku_deretan2" parent="Props/Shelves/ArchiveShelfPrefab10" unique_id=1373190080 instance=ExtResource("6_o362w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20826435, 0.1150835, -0.088879585)
+
+[node name="buku_tumpukan" parent="Props/Shelves/ArchiveShelfPrefab10" unique_id=1626817607 instance=ExtResource("11_inows")]
+transform = Transform3D(0.37460664, 0, -0.92718387, 0, 1, 0, 0.92718387, 0, 0.37460664, -0.36917853, 0.5951216, 0)
+
+[node name="buku_individual" parent="Props/Shelves/ArchiveShelfPrefab10" unique_id=919979183 instance=ExtResource("12_iksit")]
+transform = Transform3D(0.9238795, 0.38268346, 0, -0.38268346, 0.9238795, 0, 0, 0, 1, -0.08818561, 0.5947782, -0.110587955)
+
+[node name="buku_individual2" parent="Props/Shelves/ArchiveShelfPrefab10" unique_id=586639918 instance=ExtResource("12_iksit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17223978, 1.1046982, -0.110587955)
+
+[node name="folder_individual" parent="Props/Shelves/ArchiveShelfPrefab10" unique_id=441955630 instance=ExtResource("11_rle7i")]
+transform = Transform3D(-4.0384055e-08, -0.9238795, 0.38268346, 1, -4.371139e-08, 0, 1.6727626e-08, 0.38268346, 0.9238795, 0, 1.111502, 0)
+
 [node name="ArchiveShelfPrefab11" parent="Props/Shelves" unique_id=1070706150 instance=ExtResource("4_nc4x7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.275, 0, 0.4)
 
@@ -257,14 +324,25 @@ Tab — Inventory & Notes
 Esc — Pause / Close Panel"
 NoteAuthor = ""
 
-[node name="CabinetPrefab2" parent="Props/Cabinets" unique_id=2037126091 instance=ExtResource("5_33wd7")]
+[node name="SafeCodeCabinet" parent="Props/Cabinets" unique_id=2037126091 instance=ExtResource("5_33wd7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.6, 0, -0.64)
+
+[node name="SafeCodeNote" parent="Props/Cabinets/SafeCodeCabinet/DrawerBottom" parent_id_path=PackedInt32Array(2037126091, 607911996) index="5" unique_id=1090840405 instance=ExtResource("5_re6b1")]
+transform = Transform3D(0.25037995, 0, 0.96814764, 0, 1, 0, -0.96814764, 0, 0.25037995, 0.045, 0.57, 0.165)
+NoteTitle = "Archive Log — I"
+NoteContent = "Lower shelves sealed before midnight.
+
+Checked the sign-out sheet twice after the lights failed.
+0 departures recorded since closing hour, yet the back aisle was clearly disturbed.
+
+Do not move the remaining boxes. He always checks the lower records first."
+NoteAuthor = ""
 
 [node name="Books" type="Node3D" parent="Props" unique_id=525789481]
 
 [node name="Books1" type="Node3D" parent="Props/Books" unique_id=1319901840]
 
-[node name="buku_deretan" parent="Props/Books/Books1" unique_id=2000892197 instance=ExtResource("6_o362w")]
+[node name="buku_deretan" parent="Props/Books/Books1" unique_id=750090184 instance=ExtResource("6_o362w")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.8503036, 0.115134835, 1.8703424)
 
 [node name="buku_deretan2" parent="Props/Books/Books1" unique_id=1793656364 instance=ExtResource("6_o362w")]
@@ -288,11 +366,37 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.8
 [node name="buku_deretan8" parent="Props/Books/Books1" unique_id=676236026 instance=ExtResource("6_o362w")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.8503036, 1.5555855, 1.3647622)
 
+[node name="Books2" type="Node3D" parent="Props/Books" unique_id=1259684068]
+
+[node name="buku_deretan" parent="Props/Books/Books2" unique_id=1383973282 instance=ExtResource("6_o362w")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.89402664, 0.115134835, 0.64681756)
+
+[node name="buku_deretan2" parent="Props/Books/Books2" unique_id=1143524924 instance=ExtResource("6_o362w")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.89402664, 0.115134835, 0.14123738)
+
+[node name="buku_deretan3" parent="Props/Books/Books2" unique_id=32679001 instance=ExtResource("6_o362w")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.89402664, 0.5953167, 0.64681756)
+
+[node name="buku_deretan4" parent="Props/Books/Books2" unique_id=500016307 instance=ExtResource("6_o362w")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.89402664, 0.5953167, 0.14123738)
+
+[node name="buku_deretan5" parent="Props/Books/Books2" unique_id=1975416162 instance=ExtResource("6_o362w")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.89402664, 1.0751337, 0.64681756)
+
+[node name="buku_deretan6" parent="Props/Books/Books2" unique_id=1633527687 instance=ExtResource("6_o362w")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.89402664, 1.0751337, 0.14123738)
+
+[node name="buku_deretan7" parent="Props/Books/Books2" unique_id=1013924382 instance=ExtResource("6_o362w")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.89402664, 1.5555855, 0.64681756)
+
+[node name="buku_deretan8" parent="Props/Books/Books2" unique_id=417800590 instance=ExtResource("6_o362w")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.89402664, 1.5555855, 0.14123738)
+
 [node name="Folders" type="Node3D" parent="Props" unique_id=806787553]
 
 [node name="Folders1" type="Node3D" parent="Props/Folders" unique_id=1621334228]
 
-[node name="folder_deretan" parent="Props/Folders/Folders1" unique_id=504150096 instance=ExtResource("9_tikl7")]
+[node name="folder_deretan" parent="Props/Folders/Folders1" unique_id=1960114284 instance=ExtResource("9_tikl7")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.85274386, 0.11549467, 1.2205906)
 
 [node name="folder_deretan2" parent="Props/Folders/Folders1" unique_id=785965637 instance=ExtResource("9_tikl7")]
@@ -331,40 +435,40 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.8
 [node name="Folders2" type="Node3D" parent="Props/Folders" unique_id=1499907288]
 
 [node name="folder_deretan" parent="Props/Folders/Folders2" unique_id=1487408094 instance=ExtResource("9_tikl7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.85274386, 0.11549467, 0.0042124987)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.2496996, 0.11549467, 0.0042124987)
 
 [node name="folder_deretan2" parent="Props/Folders/Folders2" unique_id=588320134 instance=ExtResource("9_tikl7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.85274386, 0.11549467, 0.37639248)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.2496996, 0.11549467, 0.37639248)
 
 [node name="folder_deretan3" parent="Props/Folders/Folders2" unique_id=1230661778 instance=ExtResource("9_tikl7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.85274386, 0.11549467, 0.745378)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.2496996, 0.11549467, 0.745378)
 
 [node name="folder_deretan4" parent="Props/Folders/Folders2" unique_id=75794538 instance=ExtResource("9_tikl7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.85274386, 0.59521884, 0.745378)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.2496996, 0.59521884, 0.745378)
 
 [node name="folder_deretan5" parent="Props/Folders/Folders2" unique_id=422669436 instance=ExtResource("9_tikl7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.85274386, 0.59592074, 0.37639248)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.2496996, 0.59592074, 0.37639248)
 
 [node name="folder_deretan6" parent="Props/Folders/Folders2" unique_id=1356698979 instance=ExtResource("9_tikl7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.85274386, 0.59592074, 0.0042124987)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.2496996, 0.59592074, 0.0042124987)
 
 [node name="folder_deretan7" parent="Props/Folders/Folders2" unique_id=343605275 instance=ExtResource("9_tikl7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.85274386, 1.074235, 0.745378)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.2496996, 1.074235, 0.745378)
 
 [node name="folder_deretan8" parent="Props/Folders/Folders2" unique_id=1438873713 instance=ExtResource("9_tikl7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.85274386, 1.0749369, 0.37639248)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.2496996, 1.0749369, 0.37639248)
 
 [node name="folder_deretan9" parent="Props/Folders/Folders2" unique_id=1023140229 instance=ExtResource("9_tikl7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.85274386, 1.0749369, 0.0042124987)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.2496996, 1.0749369, 0.0042124987)
 
 [node name="folder_deretan10" parent="Props/Folders/Folders2" unique_id=770265931 instance=ExtResource("9_tikl7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.85274386, 1.5555545, 0.745378)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.2496996, 1.5555545, 0.745378)
 
 [node name="folder_deretan11" parent="Props/Folders/Folders2" unique_id=107545052 instance=ExtResource("9_tikl7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.85274386, 1.5562564, 0.37639248)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.2496996, 1.5562564, 0.37639248)
 
 [node name="folder_deretan12" parent="Props/Folders/Folders2" unique_id=682969109 instance=ExtResource("9_tikl7")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.85274386, 1.5562564, 0.0042124987)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.2496996, 1.5562564, 0.0042124987)
 
 [node name="Folders3" type="Node3D" parent="Props/Folders" unique_id=619762083]
 
@@ -563,7 +667,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.8
 [node name="Folders8" type="Node3D" parent="Props/Folders" unique_id=574705685]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.0393293, 0, -2.44599)
 
-[node name="folder_individual" parent="Props/Folders/Folders8" unique_id=441955630 instance=ExtResource("11_rle7i")]
+[node name="folder_individual" parent="Props/Folders/Folders8" unique_id=1186411337 instance=ExtResource("11_rle7i")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.8629999, 0.595, 0.5214999)
 
 [node name="folder_deretan" parent="Props/Folders/Folders8" unique_id=2141739889 instance=ExtResource("9_tikl7")]
@@ -605,9 +709,108 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
 [node name="SwitchPrefab" parent="Props" unique_id=857797277 instance=ExtResource("11_cseir")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.75, 1.3, 3.375)
 
+[node name="Boxes" type="Node3D" parent="Props" unique_id=1566160842]
+
+[node name="BoxPilePrefab9" parent="Props/Boxes" unique_id=927677377 instance=ExtResource("20_qqgm8")]
+transform = Transform3D(0.046460304, 0, -0.99892014, 0, 1, 0, 0.99892014, 0, 0.046460304, -1.2137642, 2.0351934, -0.77947557)
+
+[node name="BoxPilePrefab2" parent="Props/Boxes" unique_id=1100899752 instance=ExtResource("20_qqgm8")]
+transform = Transform3D(-0.32919535, 0, -0.94426185, 0, 1, 0, 0.94426185, 0, -0.32919535, 3.6507635, 0, -1.8534501)
+
+[node name="BoxPrefab" parent="Props/Boxes" unique_id=912653755 instance=ExtResource("21_o6now")]
+transform = Transform3D(0.8396929, 0.54306155, 0, -0.54306155, 0.8396929, 0, 0, 0, 1, -3.5551524, 0.11500001, -1.0353117)
+
+[node name="BoxPrefab2" parent="Props/Boxes" unique_id=1173666957 instance=ExtResource("21_o6now")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7443151, 1.0750002, 0.6808043)
+
+[node name="BoxPrefab3" parent="Props/Boxes" unique_id=389338312 instance=ExtResource("21_o6now")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4888544, 0.7800001, 2.8340924)
+
+[node name="BoxPilePrefab3" parent="Props/Boxes" unique_id=79539473 instance=ExtResource("20_qqgm8")]
+transform = Transform3D(-0.038430408, 0, -0.9992614, 0, 1, 0, 0.9992614, 0, -0.038430408, -1.7129687, 0, 1.531)
+
+[node name="BoxPilePrefab4" parent="Props/Boxes" unique_id=1119185492 instance=ExtResource("20_qqgm8")]
+transform = Transform3D(0.0016464742, 0, 0.9999986, 0, 1, 0, -0.9999986, 0, 0.0016464742, -3.7492068, 2.0354922, -0.72916746)
+
+[node name="BoxPilePrefab5" parent="Props/Boxes" unique_id=1077876807 instance=ExtResource("20_qqgm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92187023, 2.0349996, 1.4799644)
+
+[node name="BoxPilePrefab6" parent="Props/Boxes" unique_id=1137507357 instance=ExtResource("20_qqgm8")]
+transform = Transform3D(0.9509051, 0, 0.3094826, 0, 1, 0, -0.3094826, 0, 0.9509051, -2.1109009, 2.0349996, -3.304996)
+
+[node name="BoxPilePrefab7" parent="Props/Boxes" unique_id=1749468338 instance=ExtResource("20_qqgm8")]
+transform = Transform3D(0.9905688, 0, 0.13701633, 0, 1, 0, -0.13701633, 0, 0.9905688, -0.578133, 2.0349996, -3.254392)
+
+[node name="BoxPilePrefab8" parent="Props/Boxes" unique_id=1128332704 instance=ExtResource("20_qqgm8")]
+transform = Transform3D(0.9308995, 0, -0.36527535, 0, 1, 0, 0.36527535, 0, 0.9308995, 1.3093336, 2.0349996, -3.3195443)
+
+[node name="BoxPrefab4" parent="Props/Boxes" unique_id=509810484 instance=ExtResource("21_o6now")]
+transform = Transform3D(0.9197743, 0, 0.39244777, 0, 1, 0, -0.39244777, 0, 0.9197743, 0.46190453, 2.0349996, -3.3097801)
+
+[node name="BoxPrefab5" parent="Props/Boxes" unique_id=185380428 instance=ExtResource("21_o6now")]
+transform = Transform3D(-0.052191302, 0, -0.9986371, 0, 1, 0, 0.9986371, 0, -0.052191302, 2.4892836, 2.0349996, -3.2770035)
+
+[node name="DeskNameplatePrefab" parent="Props" unique_id=1121794792 instance=ExtResource("22_xjyqo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6887736, 1.0750004, 0.10887492)
+PlaqueText = ""
+
+[node name="DeskNameplatePrefab2" parent="Props" unique_id=112226139 instance=ExtResource("22_xjyqo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6887736, 1.0750004, 0.20120382)
+PlaqueText = ""
+
+[node name="DeskNameplatePrefab3" parent="Props" unique_id=2103794418 instance=ExtResource("22_xjyqo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6887736, 1.0750004, 0.2971478)
+PlaqueText = ""
+
+[node name="RoundTablePrefab" parent="Props" unique_id=1274660206 instance=ExtResource("23_1e1lt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5252395, 0.0026931763, 2.901254)
+
+[node name="folder_tumpukan" parent="Props" unique_id=1176952630 instance=ExtResource("24_i2j7d")]
+transform = Transform3D(0.16684067, 0, 0.98598385, 0, 1, 0, -0.98598385, 0, 0.16684067, -3.8336685, 0.78115, 2.613504)
+
+[node name="folder_tumpukan2" parent="Props" unique_id=342588070 instance=ExtResource("24_i2j7d")]
+transform = Transform3D(0.47108027, 0, 0.88209033, 0, 1, 0, -0.88209033, 0, 0.47108027, -3.7618368, 1.0761502, -1.8162284)
+
+[node name="jam_dinding" parent="Props" unique_id=1105104869 instance=ExtResource("25_ydxlg")]
+transform = Transform3D(-0.37467054, -0.4643541, 0.80249447, -2.1892236e-08, 0.86554223, 0.50083596, -0.92715806, 0.18764846, -0.32429317, -3.811968, 1.2551385, -0.70929694)
+
+[node name="office_chair" parent="Props" unique_id=1089470267 instance=ExtResource("26_yur3r")]
+transform = Transform3D(0.30763936, 0, -0.95150304, 0, 1, 0, 0.95150304, 0, 0.30763936, 3.606966, 0.0026934147, 2.1398048)
+
+[node name="lampu_meja" parent="Props" unique_id=1640347744 instance=ExtResource("27_fura0")]
+transform = Transform3D(-0.53242356, 0, -0.84647804, 0, 1, 0, 0.84647804, 0, -0.53242356, 3.6967087, 0.7526932, 3.0559416)
+
+[node name="ReceptionDeskPrefab" parent="Props" unique_id=1163947002 instance=ExtResource("28_evnnl")]
+transform = Transform3D(0.24272756, 0, -0.9700945, 0, 1, 0, 0.9700945, 0, 0.24272756, 1.0530397, 0, 0.06851077)
+
+[node name="buku_deretan" parent="Props" unique_id=339975411 instance=ExtResource("6_o362w")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.775626, 0.59500027, -0.48109502)
+
+[node name="buku_deretan2" parent="Props" unique_id=1825366248 instance=ExtResource("6_o362w")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.775626, 0.59500027, -1.009862)
+
+[node name="buku_individual" parent="Props" unique_id=2119525586 instance=ExtResource("12_iksit")]
+transform = Transform3D(-9.626996e-10, -0.022023998, 0.99975747, 1, -4.371139e-08, 0, 4.3700787e-08, 0.99975747, 0.022023998, -3.7179673, 0.6164924, 0.21096691)
+
+[node name="tempat_sampah" parent="Props" unique_id=1123089242 instance=ExtResource("29_o6now")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.620995, 0.002693534, 1.1396767)
+
+[node name="tempat_sampah2" parent="Props" unique_id=352424136 instance=ExtResource("29_o6now")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.621, 0.053, 1.14)
+
+[node name="tempat_sampah3" parent="Props" unique_id=1571165760 instance=ExtResource("29_o6now")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.621, 0.103, 1.14)
+
+[node name="buku_tumpukan" parent="Props" unique_id=1332683128 instance=ExtResource("11_inows")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3105268, 0.7526931, 3.0047774)
+
+[node name="buku_individual2" parent="Props" unique_id=1583647630 instance=ExtResource("12_iksit")]
+transform = Transform3D(-0.5564231, -0.19376706, -0.80798966, -0.3288666, 0.94437635, 0, 0.7630463, 0.26572087, -0.5891964, 3.4269354, 0.75269306, 2.823469)
+
 [node name="Lights" type="Node3D" parent="." unique_id=631403476]
 
 [editable path="Interactables/Door_ToMainHall"]
+[editable path="Interactables/Door_ToMainHall/LockedDoor/DoorPlaquePrefab"]
 [editable path="Props/Awnings/awning_window"]
 [editable path="Props/Awnings/awning_window2"]
 [editable path="Props/Awnings/awning_window3"]
@@ -616,3 +819,4 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.75
 [editable path="Props/Awnings/awning_window6"]
 [editable path="Props/Cabinets/KeyCabinet"]
 [editable path="Props/Cabinets/DrawerKeyCabinet"]
+[editable path="Props/Cabinets/SafeCodeCabinet"]

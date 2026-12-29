@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://osmi6sxlinth"]
+
+[ext_resource type="PackedScene" uid="uid://bksvjbhifrloi" path="res://assets/models/tangga_headroom.glb" id="1_dupt4"]
+
+[node name="TanggaHeadRoomPrefab" unique_id=1514274824 instance=ExtResource("1_dupt4")]
+
+[node name="Railing" type="CSGBox3D" parent="." index="1" unique_id=2124443929]
+transform = Transform3D(1, 0, 0, 0, 0.8433914, 0.53729963, 0, -0.53729963, 0.8433914, 0.65, 2.5351632, 2.8348947)
+transparency = 1.0
+cast_shadow = 0
+use_collision = true
+size = Vector3(0.15, 1, 6.600273)
+
+[node name="Subtractor" type="CSGBox3D" parent="Railing" index="0" unique_id=1645489136]
+transform = Transform3D(1, 0, 0, 0, 0.8433914, -0.53729963, 0, 0.53729963, 0.8433914, 0, -0.30420017, 3.2917018)
+cast_shadow = 0
+operation = 2
+size = Vector3(0.2, 1.25, 0.6)
+
+[node name="Subtractor2" type="CSGBox3D" parent="Railing" index="1" unique_id=780205678]
+transform = Transform3D(1, 0, 0, 0, 0.8433914, -0.53729963, 0, 0.53729963, 0.8433914, 0, 0.12877679, -3.7535307)
+cast_shadow = 0
+operation = 2
+size = Vector3(0.2, 1.25, 0.6)
+
+[node name="Railing2" type="CSGBox3D" parent="." index="2" unique_id=1183814072]
+transform = Transform3D(1, 0, 0, 0, 0.8433914, 0.53729963, 0, -0.53729963, 0.8433914, -0.65, 2.5356379, 2.835304)
+transparency = 1.0
+cast_shadow = 0
+use_collision = true
+size = Vector3(0.15, 1, 6.5995293)
+
+[node name="Subtractor" type="CSGBox3D" parent="Railing2" index="0" unique_id=1960138089]
+transform = Transform3D(1, 0, 0, 0, 0.8433914, -0.53729963, 0, 0.53729963, 0.8433914, 0, -0.304, 3.292)
+cast_shadow = 0
+operation = 2
+size = Vector3(0.2, 1.25, 0.6)
+
+[node name="Subtractor2" type="CSGBox3D" parent="Railing2" index="1" unique_id=188160177]
+transform = Transform3D(1, 0, 0, 0, 0.8433914, -0.53729963, 0, 0.53729963, 0.8433914, 0, 0.12877679, -3.7535307)
+cast_shadow = 0
+operation = 2
+size = Vector3(0.2, 1.25, 0.6)
+
+[node name="InvisibleRamp" type="CSGBox3D" parent="." index="3" unique_id=1825445872 groups=["wood"]]
+transform = Transform3D(1, 0, 0, 0, 0.551937, -0.83388585, 0, 0.83388585, 0.551937, 0, 1.68054, 2.6921575)
+transparency = 1.0
+cast_shadow = 0
+use_collision = true
+size = Vector3(1, 6.660698, 0.27697754)
+
+[node name="InvisibleRampTop" type="CSGBox3D" parent="." index="4" unique_id=1327981472 groups=["wood"]]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 3.475, 5.909)
+transparency = 1.0
+cast_shadow = 0
+use_collision = true
+size = Vector3(1, 1, 0.277)

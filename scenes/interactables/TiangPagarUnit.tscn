@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dwx7iv2bkyv77"]
+
+[ext_resource type="PackedScene" uid="uid://ba7rrxh6hxd68" path="res://assets/models/tiang_pagar.glb" id="1_4yipn"]
+
+[node name="TiangPagarUnit" unique_id=1715780968 instance=ExtResource("1_4yipn")]

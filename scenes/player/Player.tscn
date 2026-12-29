@@ -17,6 +17,7 @@
 [ext_resource type="AudioStream" uid="uid://b8d1ued5e7c2o" path="res://assets/audio/footsteps/carpet/footstep_carpet_002.ogg" id="14_1hh02"]
 [ext_resource type="AudioStream" uid="uid://r8og3ct6252f" path="res://assets/audio/footsteps/carpet/footstep_carpet_003.ogg" id="15_5ttev"]
 [ext_resource type="AudioStream" uid="uid://bgmkl6gg7tyxf" path="res://assets/audio/footsteps/carpet/footstep_carpet_004.ogg" id="16_geaob"]
+[ext_resource type="AudioStream" uid="uid://b67877be5oy01" path="res://assets/audio/sfx/flashlight_click.ogg" id="18_2xrq6"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_didx6"]
 random_pitch = 1.0594631
@@ -52,14 +53,13 @@ stream_4/stream = ExtResource("16_geaob")
 radius = 0.35
 height = 1.6
 
-[node name="Player" type="CharacterBody3D" unique_id=1040990758 node_paths=PackedStringArray("Head", "Camera", "InteractRay", "CeilingCheck", "Flashlight", "BodyCollision", "FootstepAudio", "HandFlashlightModel", "FloorCheck")]
+[node name="Player" type="CharacterBody3D" unique_id=1040990758 node_paths=PackedStringArray("Head", "Camera", "InteractRay", "CeilingCheck", "Flashlight", "BodyCollision", "FootstepAudio", "HandFlashlightModel", "FloorCheck", "FlashlightClickAudio")]
 script = ExtResource("1_wr5hl")
 WalkSpeed = 1.0
 JogSpeed = 2.0
 SprintSpeed = 3.5
 StandingEyeHeight = 1.5
 CrouchingEyeHeight = 0.75
-PlayWakeUpAnimation = false
 BlackoutHoldDuration = 0.6
 BlackoutFadeDuration = 5.0
 WakeUpDuration = 11.0
@@ -72,6 +72,7 @@ BodyCollision = NodePath("CollisionShape3D")
 FootstepAudio = NodePath("FootstepAudio")
 HandFlashlightModel = NodePath("Head/Camera3D/HandFlashlight")
 FloorCheck = NodePath("FloorCheck")
+FlashlightClickAudio = NodePath("FlashlightClickAudio")
 StoneFootstep = SubResource("AudioStreamRandomizer_didx6")
 WoodFootstep = SubResource("AudioStreamRandomizer_1gnn7")
 CarpetFootstep = SubResource("AudioStreamRandomizer_1l6rk")
@@ -94,12 +95,17 @@ target_position = Vector3(0, 0, -2.2)
 
 [node name="Flashlight" type="SpotLight3D" parent="Head/Camera3D" unique_id=168903335]
 visible = false
+light_color = Color(1, 0.95686275, 0.8784314, 1)
 shadow_enabled = true
 spot_range = 12.0
-spot_angle = 35.0
+spot_attenuation = 2.2
+spot_angle = 38.0
 
 [node name="HandFlashlight" parent="Head/Camera3D" unique_id=780272780 instance=ExtResource("2_gfjak")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.3, -0.24, -0.275)
+
+[node name="SenterArsip" parent="Head/Camera3D/HandFlashlight" index="0" unique_id=1129347372]
+cast_shadow = 0
 
 [node name="FootstepAudio" type="AudioStreamPlayer3D" parent="." unique_id=2109608716]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
@@ -108,4 +114,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 target_position = Vector3(0, -0.5, 0)
 
-[node name="FlashlightClickAudio" type="AudioStreamPlayer3D" parent="." unique_id=1152303061]
+[node name="FlashlightClickAudio" type="AudioStreamPlayer" parent="." unique_id=289158194]
+stream = ExtResource("18_2xrq6")
+
+[editable path="Head/Camera3D/HandFlashlight"]

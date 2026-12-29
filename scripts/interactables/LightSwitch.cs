@@ -21,7 +21,7 @@ public partial class LightSwitch : Interactable
 
 	public override string GetPrompt(Player player)
 	{
-		return IsUp ? "E to switch down" : "E to switch up";
+		return IsUp ? "E to interact" : "E to interact";
 	}
 
 	public override void Interact(Player player)

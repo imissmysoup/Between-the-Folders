@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://die1ytaaeihss"]
+
+[ext_resource type="PackedScene" uid="uid://ck6vbxkwsxgy1" path="res://assets/models/stanchion_tali_15m.glb" id="1_qkhe3"]
+
+[node name="Stanchion15mUnit" unique_id=1751633532 instance=ExtResource("1_qkhe3")]

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cgoey1vyrtngo"]
+
+[ext_resource type="PackedScene" uid="uid://bw6x6ubu6oyva" path="res://assets/models/stanchion_tiang.glb" id="1_sxtv5"]
+[ext_resource type="PackedScene" uid="uid://die1ytaaeihss" path="res://scenes/interactables/Stanchion15mUnit.tscn" id="2_8nky6"]
+
+[node name="Stanchion15mPrefab" unique_id=342923358 instance=ExtResource("1_sxtv5")]
+
+[node name="StanchionTiang" parent="." index="0" unique_id=1964490832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0)
+
+[node name="Stanchion15mUnit" parent="." index="1" unique_id=1751633532 instance=ExtResource("2_8nky6")]

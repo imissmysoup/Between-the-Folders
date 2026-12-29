@@ -10,6 +10,7 @@ public partial class NoteItem : Interactable
 	[Export] public string NoteAuthor { get; set; } = "- ???";
 	[Export] public bool RevealsLocationOnClose { get; set; } = false;
 	[Export] public bool RemoveFromWorldOnRead { get; set; } = true;
+	[Export] public bool UnlocksPhotoPuzzle { get; set; } = false;
 	[Export] public AudioStream PaperSound { get; set; }
 
 	public override string GetPrompt(Player player)
@@ -24,5 +25,9 @@ public partial class NoteItem : Interactable
 
 		if (RemoveFromWorldOnRead)
 			QueueFree();
+		
+		if (UnlocksPhotoPuzzle)
+			GameManager.Instance?.UnlockPhotoPuzzle();
+		
 	}
 }

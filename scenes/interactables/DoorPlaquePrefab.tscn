@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://8qg1yuo2bemr"]
+
+[ext_resource type="PackedScene" uid="uid://cn1a5ohptas5v" path="res://assets/models/plakat_pintu.glb" id="1_gdgfl"]
+[ext_resource type="FontFile" uid="uid://bkjvm4d0kv307" path="res://assets/ui/LHANDW.TTF" id="2_1me55"]
+[ext_resource type="Script" uid="uid://vc5twjdb13wc" path="res://scripts/interactables/DoorPlaque.cs" id="2_txhqr"]
+
+[node name="DoorPlaquePrefab" unique_id=1518204063 node_paths=PackedStringArray("LabelNode") instance=ExtResource("1_gdgfl")]
+script = ExtResource("2_txhqr")
+TextColor = Color(0.70980394, 0.49803922, 0.047058824, 1)
+LabelNode = NodePath("PlakatPintu/RoomTitle")
+
+[node name="RoomTitle" type="Label3D" parent="PlakatPintu" parent_id_path=PackedInt32Array(994655138) index="1" unique_id=1561025270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.017)
+pixel_size = 0.0003
+shaded = true
+modulate = Color(0.70980394, 0.49803922, 0.047058824, 1)
+outline_modulate = Color(1, 1, 1, 1)
+text = "Storage Room"
+font = ExtResource("2_1me55")
+font_size = 96
+outline_size = 8

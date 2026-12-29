@@ -7,7 +7,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_jy7tr"]
 size = Vector3(0.50079346, 0.53744507, 0.09655762)
 
-[node name="SafeBoxPrefab" type="StaticBody3D" unique_id=125250462]
+[node name="SafeBoxPrefab" type="Node3D" unique_id=960808698]
 
 [node name="brankas_bodi" parent="." unique_id=813950735 instance=ExtResource("1_d62qe")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -0.42431945, 0)

@@ -49,10 +49,10 @@ public partial class Player : CharacterBody3D
 	[Export] public AudioStream CarpetFootstep { get; set; }
 	
 	[ExportGroup("Footstep Intervals (Detik per Langkah)")]
-	[Export] public float CrouchStepInterval { get; set; } = 0.68f; // 1.0 m/s
-	[Export] public float WalkStepInterval { get; set; } = 0.52f;   // 2.0 m/s
-	[Export] public float JogStepInterval { get; set; } = 0.40f;    // 3.0 m/s
-	[Export] public float SprintStepInterval { get; set; } = 0.28f; // 5.0 m/s
+	[Export] public float CrouchStepInterval { get; set; } = 0.78f; // sebelumnya 0.68f
+	[Export] public float WalkStepInterval { get; set; } = 0.62f;   // sebelumnya 0.52f
+	[Export] public float JogStepInterval { get; set; } = 0.55f;    // sebelumnya 0.40f
+	[Export] public float SprintStepInterval { get; set; } = 0.38f; // sebelumnya 0.28f
 
 	private Vector3 _flashlightUpPos;
 	private Vector3 _flashlightUpRot;
@@ -417,22 +417,22 @@ public partial class Player : CharacterBody3D
 		if (_isCrouching)
 		{
 			interval = CrouchStepInterval;
-			volumeDb = -12f;
+			volumeDb = -16f;
 		}
 		else if (speed <= WalkSpeed + 0.05f)
 		{
 			interval = WalkStepInterval;
-			volumeDb = -8f;
+			volumeDb = -12f;
 		}
 		else if (speed >= SprintSpeed - 0.05f)
 		{
 			interval = SprintStepInterval;
-			volumeDb = -1f;
+			volumeDb = -5f;
 		}
 		else
 		{
 			interval = JogStepInterval;
-			volumeDb = -4f;
+			volumeDb = -9f;
 		}
 
 		_footstepTimer += dt;

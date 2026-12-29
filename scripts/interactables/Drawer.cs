@@ -10,7 +10,8 @@ public partial class Drawer : Interactable
 	[Export] public string RequiredKeyId { get; set; } = "";
 	[Export] public string LockedFeedback { get; set; } = "The drawer won't budge.";
 	[Export] public AudioStreamPlayer3D LockedAudio { get; set; }
-	[Export] public AudioStreamPlayer3D SlideAudio { get; set; }
+	[Export] public AudioStreamPlayer3D SlideOpenAudio { get; set; }
+	[Export] public AudioStreamPlayer3D SlideCloseAudio { get; set; }
 
 	private bool _isOpen = false;
 	private bool _isMoving = false;
@@ -24,13 +25,13 @@ public partial class Drawer : Interactable
 		_openPosition = _closedPosition + (Transform.Basis.Orthonormalized() * LocalSlideOffset);
 		_isUnlocked = string.IsNullOrEmpty(RequiredKeyId);
 		LockedAudio ??= GetNodeOrNull<AudioStreamPlayer3D>("LockedAudio");
-		SlideAudio ??= GetNodeOrNull<AudioStreamPlayer3D>("SlideAudio");
+		SlideOpenAudio ??= GetNodeOrNull<AudioStreamPlayer3D>("SlideOpenAudio");
+		SlideCloseAudio ??= GetNodeOrNull<AudioStreamPlayer3D>("SlideCloseAudio");
 	}
 
 	public override string GetPrompt(Player player)
 	{
 		if (_isMoving) return "";
-		// Tidak membocorkan status terkunci sebelum ditarik
 		return _isOpen
 			? $"E to close {DrawerName}"
 			: $"E to open {DrawerName}";
@@ -45,6 +46,8 @@ public partial class Drawer : Interactable
 			if (GameManager.Instance?.HasKey(RequiredKeyId) ?? false)
 			{
 				_isUnlocked = true;
+				string keyName = GameManager.Instance?.GetItemName(RequiredKeyId) ?? RequiredKeyId;
+				GameManager.Instance?.ShowFeedback($"Used {keyName}.");
 			}
 			else
 			{
@@ -68,8 +71,9 @@ public partial class Drawer : Interactable
 		_isMoving = true;
 		_isOpen = !_isOpen;
 
-		if (SlideAudio != null && SlideAudio.Stream != null)
-			SlideAudio.Play();
+		AudioStreamPlayer3D slideSfx = _isOpen ? SlideOpenAudio : (SlideCloseAudio ?? SlideOpenAudio);
+		if (slideSfx != null && slideSfx.Stream != null)
+			slideSfx.Play();
 
 		Vector3 targetPos = _isOpen ? _openPosition : _closedPosition;
 

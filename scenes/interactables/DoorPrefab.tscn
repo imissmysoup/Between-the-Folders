@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://u5ixysmr753w" path="res://scripts/interactables/LockedDoor.cs" id="2_i1i0j"]
 [ext_resource type="PackedScene" uid="uid://ciyex02aeupun" path="res://assets/models/gagang_pintu.glb" id="3_3huoc"]
 [ext_resource type="PackedScene" uid="uid://b7ycqk30fl5a5" path="res://assets/models/daun_pintu.glb" id="3_i1i0j"]
+[ext_resource type="AudioStream" uid="uid://ck16ghihkgjje" path="res://assets/audio/sfx/door_locked.ogg" id="5_hrygf"]
+[ext_resource type="AudioStream" uid="uid://cvnv7b2faoysn" path="res://assets/audio/sfx/door_open.ogg" id="6_wrk6n"]
+[ext_resource type="AudioStream" uid="uid://opvbfp84byda" path="res://assets/audio/sfx/door_close.ogg" id="7_m26i7"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_didx6"]
 size = Vector3(0.89, 2.09, 0.05)
@@ -12,9 +15,12 @@ size = Vector3(0.89, 2.09, 0.05)
 
 [node name="kusen_pintu" parent="." unique_id=1571383116 instance=ExtResource("1_w8pdy")]
 
-[node name="LockedDoor" type="StaticBody3D" parent="." unique_id=747219566]
+[node name="LockedDoor" type="StaticBody3D" parent="." unique_id=747219566 node_paths=PackedStringArray("LockedAudio", "OpenAudio", "CloseAudio")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.445, 0, 0)
 script = ExtResource("2_i1i0j")
+LockedAudio = NodePath("LockedAudio")
+OpenAudio = NodePath("OpenAudio")
+CloseAudio = NodePath("CloseAudio")
 
 [node name="gagang_pintu" parent="LockedDoor" unique_id=848549671 instance=ExtResource("3_3huoc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.795, 1.035, 0)
@@ -27,7 +33,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.445, 1.045, 0)
 shape = SubResource("BoxShape3D_didx6")
 
 [node name="LockedAudio" type="AudioStreamPlayer3D" parent="LockedDoor" unique_id=831981672]
+stream = ExtResource("5_hrygf")
 
 [node name="OpenAudio" type="AudioStreamPlayer3D" parent="LockedDoor" unique_id=655292562]
+stream = ExtResource("6_wrk6n")
 
 [node name="CloseAudio" type="AudioStreamPlayer3D" parent="LockedDoor" unique_id=210918042]
+stream = ExtResource("7_m26i7")

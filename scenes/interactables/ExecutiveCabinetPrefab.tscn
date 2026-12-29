@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://5kp3uy6pg2tp"]
+
+[ext_resource type="PackedScene" uid="uid://dfjlikvrq3j5x" path="res://assets/models/lemari_eksekutif.glb" id="1_65wpj"]
+[ext_resource type="PackedScene" uid="uid://dpv11v682opao" path="res://scenes/interactables/CabinetDrawerUnit.tscn" id="2_h411c"]
+[ext_resource type="PackedScene" uid="uid://dt5bgnporf4xv" path="res://assets/models/pintu_lemari_atas_kayu_kiri.glb" id="2_idstt"]
+[ext_resource type="PackedScene" uid="uid://dh3ra4w64205v" path="res://assets/models/pintu_lemari_atas_kaca_kanan.glb" id="3_4lcoo"]
+[ext_resource type="PackedScene" uid="uid://bt1xkl16j6et5" path="res://scenes/interactables/PintuBawahKiriUnit.tscn" id="3_b0ccn"]
+[ext_resource type="PackedScene" uid="uid://dlbjwdp0xrkfr" path="res://assets/models/pintu_lemari_atas_kaca_kiri.glb" id="4_nwvmy"]
+[ext_resource type="PackedScene" uid="uid://b8l424hecaqhy" path="res://scenes/interactables/PintuBawahKananUnit.tscn" id="4_vpaxg"]
+[ext_resource type="PackedScene" uid="uid://bgn8scl3ie6bl" path="res://assets/models/pintu_lemari_atas_kayu_kanan.glb" id="5_sbby5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_didx6"]
+size = Vector3(3.46, 2.4, 0.14)
+
+[node name="ExecutiveCabinetPrefab" type="Node3D" unique_id=2123509743]
+
+[node name="lemari_eksekutif" parent="." unique_id=528396275 instance=ExtResource("1_65wpj")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="lemari_eksekutif" unique_id=1317332379]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="lemari_eksekutif/StaticBody3D" unique_id=1691027122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.15)
+shape = SubResource("BoxShape3D_didx6")
+
+[node name="TopDrawers" type="Node3D" parent="." unique_id=283094169]
+
+[node name="DoorTopWoodLeft" parent="TopDrawers" unique_id=913198436 instance=ExtResource("2_idstt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.565, 0.86, 0.145)
+
+[node name="DoorTopGlassLeft" parent="TopDrawers" unique_id=215215606 instance=ExtResource("3_4lcoo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.705, 0.86, 0.145)
+
+[node name="DoorTopGlassRight" parent="TopDrawers" unique_id=654808641 instance=ExtResource("4_nwvmy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.705, 0.86, 0.145)
+
+[node name="DoorTopWoodRight" parent="TopDrawers" unique_id=1086504937 instance=ExtResource("5_sbby5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.565, 0.86, 0.145)
+
+[node name="BottomDrawers" type="Node3D" parent="." unique_id=709825475]
+
+[node name="DrawerLeftBottom" parent="BottomDrawers" unique_id=1501997382 instance=ExtResource("2_h411c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.91, 0.112, 0)
+
+[node name="DrawerLeftMid" parent="BottomDrawers" unique_id=68019976 instance=ExtResource("2_h411c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.91, 0.35, 0)
+
+[node name="DrawerLeftTop" parent="BottomDrawers" unique_id=756511811 instance=ExtResource("2_h411c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.91, 0.588, 0)
+
+[node name="DrawerRightBottom" parent="BottomDrawers" unique_id=8081762 instance=ExtResource("2_h411c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.91, 0.112, 0)
+
+[node name="DrawerRightMid" parent="BottomDrawers" unique_id=264250491 instance=ExtResource("2_h411c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.91, 0.588, 0)
+
+[node name="DrawerRightTop" parent="BottomDrawers" unique_id=1186501373 instance=ExtResource("2_h411c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.91, 0.35, 0)
+
+[node name="DoorBotLeftOuter" parent="BottomDrawers" unique_id=1813255710 instance=ExtResource("3_b0ccn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.565, 0.115, 0.2)
+OpenAngle = -95.0
+
+[node name="DoorBotCenterLeft" parent="BottomDrawers" unique_id=1813247167 instance=ExtResource("3_b0ccn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.665, 0.115, 0.2)
+OpenAngle = -95.0
+
+[node name="DoorBotCenterMid" parent="BottomDrawers" unique_id=984675200 instance=ExtResource("4_vpaxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21, 0.115, 0.2)
+OpenAngle = 95.0
+
+[node name="DoorBotCenterRight" parent="BottomDrawers" unique_id=186349066 instance=ExtResource("4_vpaxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.665, 0.115, 0.2)
+OpenAngle = 95.0
+
+[node name="DoorBotRightOuter" parent="BottomDrawers" unique_id=218596782 instance=ExtResource("4_vpaxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.565, 0.115, 0.2)
+OpenAngle = 95.0

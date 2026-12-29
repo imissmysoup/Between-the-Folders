@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://duam2gad3mysv"]
+
+[ext_resource type="PackedScene" uid="uid://bwosbkrx44j5r" path="res://assets/models/pagar_balkon_2m.glb" id="1_kygtb"]
+[ext_resource type="PackedScene" uid="uid://dwx7iv2bkyv77" path="res://scenes/interactables/TiangPagarUnit.tscn" id="2_kygtb"]
+
+[node name="FencePrefab" unique_id=831494752 instance=ExtResource("1_kygtb")]
+
+[node name="TiangPagarUnit" parent="." index="1" unique_id=1715780968 instance=ExtResource("2_kygtb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)

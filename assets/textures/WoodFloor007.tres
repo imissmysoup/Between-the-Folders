@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://inpblx62r2l0"]
+
+[ext_resource type="Texture2D" uid="uid://cwvrakrouhygc" path="res://assets/textures/WoodFloor007/WoodFloor007_1K-JPG_Color.jpg" id="1_v07g5"]
+[ext_resource type="Texture2D" uid="uid://c5i448pl0en6f" path="res://assets/textures/WoodFloor007/WoodFloor007_1K-JPG_NormalGL.jpg" id="2_vtmvo"]
+[ext_resource type="Texture2D" uid="uid://c41dv5au8vjwt" path="res://assets/textures/WoodFloor007/WoodFloor007_1K-JPG_Roughness.jpg" id="3_pwjp3"]
+
+[resource]
+albedo_texture = ExtResource("1_v07g5")
+roughness_texture = ExtResource("3_pwjp3")
+normal_enabled = true
+normal_scale = 3.0
+normal_texture = ExtResource("2_vtmvo")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true

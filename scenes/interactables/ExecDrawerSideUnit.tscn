@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://buh26b0eni26v"]
+
+[ext_resource type="Script" uid="uid://613kht6o8e3k" path="res://scripts/interactables/Drawer.cs" id="1_3tv8d"]
+[ext_resource type="PackedScene" uid="uid://cjnhhh3ei4y7r" path="res://assets/models/laci_eksekutif_samping.glb" id="2_no7o7"]
+[ext_resource type="AudioStream" uid="uid://ck16ghihkgjje" path="res://assets/audio/sfx/door_locked.ogg" id="3_mflv6"]
+[ext_resource type="AudioStream" uid="uid://coxgn8usbkw2d" path="res://assets/audio/sfx/drawer_slideopen.ogg" id="4_pd4vs"]
+[ext_resource type="AudioStream" uid="uid://b2rhyn8lhqn5l" path="res://assets/audio/sfx/drawer_slideclose.ogg" id="5_xiu81"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1gnn7"]
+size = Vector3(0.37, 0.185, 0.05)
+
+[node name="ExecDrawerSideUnit" type="StaticBody3D" unique_id=407035667 node_paths=PackedStringArray("LockedAudio", "SlideOpenAudio", "SlideCloseAudio")]
+script = ExtResource("1_3tv8d")
+LocalSlideOffset = Vector3(0, 0, -0.4)
+LockedAudio = NodePath("LockedAudio")
+SlideOpenAudio = NodePath("SlideOpenAudio")
+SlideCloseAudio = NodePath("SlideCloseAudio")
+
+[node name="laci_eksekutif_samping" parent="." unique_id=1465257253 instance=ExtResource("2_no7o7")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2012131846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.094, -0.375)
+shape = SubResource("BoxShape3D_1gnn7")
+
+[node name="LockedAudio" type="AudioStreamPlayer3D" parent="." unique_id=849247406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0.195)
+stream = ExtResource("3_mflv6")
+pitch_scale = 1.15
+
+[node name="SlideOpenAudio" type="AudioStreamPlayer3D" parent="." unique_id=1778206098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0.195)
+stream = ExtResource("4_pd4vs")
+
+[node name="SlideCloseAudio" type="AudioStreamPlayer3D" parent="." unique_id=55804622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0.195)
+stream = ExtResource("5_xiu81")

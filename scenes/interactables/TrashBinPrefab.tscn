@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dyo85ejbhxwdu"]
+
+[ext_resource type="PackedScene" uid="uid://bvdrq2ow4i26x" path="res://assets/models/tempat_sampah.glb" id="1_w26wx"]
+
+[node name="TrashBinPrefab" unique_id=1950398657 instance=ExtResource("1_w26wx")]

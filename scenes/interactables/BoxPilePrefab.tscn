@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://6uh16e1ck3n3"]
+
+[ext_resource type="PackedScene" uid="uid://d2sqpluid42xn" path="res://assets/models/tumpukan_kardus.glb" id="1_na10x"]
+
+[node name="BoxPilePrefab" unique_id=927677377 instance=ExtResource("1_na10x")]
