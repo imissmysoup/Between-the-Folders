@@ -118,11 +118,11 @@ roughness = 0.65
 [sub_resource type="BoxShape3D" id="BoxShape3D_didx6"]
 size = Vector3(0.89, 2.09, 0.05)
 
-[node name="PhotoGallery" type="Node3D" unique_id=1836778121]
+[node name="ArtGallery" type="Node3D" unique_id=1836778121]
 
 [node name="RoomZone" type="Area3D" parent="." unique_id=982138793]
 script = ExtResource("1_llobc")
-RoomDisplayName = "Photo Gallery"
+RoomDisplayName = "Art Gallery"
 RainVolumeDb = -23.0
 RainCutoffHz = 800.0
 RainReverbWet = 0.4

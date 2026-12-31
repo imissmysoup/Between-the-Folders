@@ -228,24 +228,25 @@ material = ExtResource("6_xr1s2")
 
 [node name="Interactables" type="Node3D" parent="." unique_id=1462894134]
 
-[node name="DoorInvertedPrefab" parent="Interactables" unique_id=1630846688 instance=ExtResource("7_xf8ve")]
+[node name="DoorToGallery" parent="Interactables" unique_id=1630846688 instance=ExtResource("7_xf8ve")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.125, 0, 0)
 
-[node name="LockedDoor" parent="Interactables/DoorInvertedPrefab" index="1" unique_id=747219566]
+[node name="LockedDoor" parent="Interactables/DoorToGallery" index="1" unique_id=747219566]
 transform = Transform3D(1, -8.742278e-08, 0, 8.742278e-08, 1, 0, 0, 0, -1, 0.445, 0, 0)
 RequiredKeyId = "key_3"
 OpenAngle = 120.0
 
-[node name="DoorPlaquePrefab" parent="Interactables/DoorInvertedPrefab/LockedDoor" index="6" unique_id=1518204063 instance=ExtResource("9_nqccc")]
+[node name="DoorPlaquePrefab" parent="Interactables/DoorToGallery/LockedDoor" index="6" unique_id=1518204063 instance=ExtResource("9_nqccc")]
 transform = Transform3D(-1, -8.742278e-08, 8.742278e-08, -8.742278e-08, 1, 0, 8.742278e-08, 7.642742e-15, 1, -0.45, 1.65, 0.032)
-PlaqueText = "Head Archive"
+PlaqueText = "Head Archivist's Office"
+FontSize = 75
 
 [node name="ExecutiveCabinetPrefab" parent="Interactables" unique_id=2123509743 instance=ExtResource("8_0rddu")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 2.3)
 
 [node name="PintuAtasKacaKananUnit" parent="Interactables/ExecutiveCabinetPrefab/TopDrawers" parent_id_path=PackedInt32Array(2123509743, 283094169) index="2" unique_id=711826590 node_paths=PackedStringArray("LockedAudio")]
 RequiredKeyId = "cabinet_key_1"
-LockedAudio = NodePath("../../../DoorInvertedPrefab/LockedDoor/LockedAudio")
+LockedAudio = NodePath("../../../DoorToGallery/LockedDoor/LockedAudio")
 
 [node name="ArchiveLogIII" parent="Interactables/ExecutiveCabinetPrefab/TopDrawers" parent_id_path=PackedInt32Array(2123509743, 283094169) index="4" unique_id=1518811306 instance=ExtResource("9_8uywf")]
 transform = Transform3D(0.32299513, 0, 0.94640076, 0, 1, 0, -0.94640076, 0, 0.32299513, 0.92631006, 0.86, -0.031017303)
@@ -431,8 +432,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14776537, 0.46000004, 2.436
 [node name="chandelier" parent="Lights" unique_id=200566236 instance=ExtResource("23_y1eya")]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 4.4, 0)
 
-[editable path="Interactables/DoorInvertedPrefab"]
-[editable path="Interactables/DoorInvertedPrefab/LockedDoor/daun_pintu_inverted"]
+[editable path="Interactables/DoorToGallery"]
+[editable path="Interactables/DoorToGallery/LockedDoor/daun_pintu_inverted"]
 [editable path="Interactables/ExecutiveCabinetPrefab"]
 [editable path="Interactables/ExecutiveDeskPrefab"]
 [editable path="Interactables/SafeExitKey"]

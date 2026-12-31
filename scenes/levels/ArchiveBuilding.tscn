@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://ghlug2ige27a" path="res://scenes/ui/InventoryMenu.tscn" id="5_e057y"]
 [ext_resource type="PackedScene" uid="uid://b5hu16hv6em6c" path="res://scenes/levels/MainHall.tscn" id="6_vmbt0"]
 [ext_resource type="PackedScene" uid="uid://cqvkpu435h6os" path="res://scenes/levels/StorageRoom.tscn" id="6_xem18"]
-[ext_resource type="PackedScene" uid="uid://cgeyr0esmai2l" path="res://scenes/levels/PhotoGallery.tscn" id="7_arxik"]
+[ext_resource type="PackedScene" uid="uid://cgeyr0esmai2l" path="res://scenes/levels/ArtGallery.tscn" id="7_arxik"]
 [ext_resource type="PackedScene" uid="uid://bh6p1g8c2187b" path="res://scenes/levels/HeadRoom.tscn" id="8_arxik"]
 [ext_resource type="Material" uid="uid://rdc4s3bugt43" path="res://assets/textures/Grass02.tres" id="9_s6q1s"]
 [ext_resource type="PackedScene" uid="uid://bew0i1sd7ve0a" path="res://scenes/interactables/DoorPrefab.tscn" id="14_2psxk"]

@@ -535,15 +535,15 @@ SwingDuration = 0.6
 
 [node name="DoorPlaquePrefab" parent="Interactables/DoorToGallery/LockedDoor" index="0" unique_id=1518204063 instance=ExtResource("18_k7kq1")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.445, 1.549, -0.031)
-PlaqueText = "Photo Gallery"
+PlaqueText = "Art Gallery"
 
 [node name="RoomTitle" parent="Interactables/DoorToGallery/LockedDoor/DoorPlaquePrefab/PlakatPintu" parent_id_path=PackedInt32Array(1518204063, 994655138) index="1" unique_id=1561025270]
-text = "Photo Gallery"
+text = "Art Gallery"
 
 [node name="GalleryKey" parent="Interactables" unique_id=1801030100 instance=ExtResource("19_vok2p")]
 transform = Transform3D(-0.84804803, 0, -0.5299193, 0, 1, 0, 0.5299193, 0, -0.84804803, 4.3892727, 0, -0.21907052)
 KeyId = "key_2"
-KeyName = "Photo Gallery Key"
+KeyName = "Art Gallery Key"
 KeyDescription = "I think someone dropped this key beside the stairs.."
 
 [node name="SwitchPrefab" parent="Interactables" unique_id=857797277 instance=ExtResource("26_myhg2")]
