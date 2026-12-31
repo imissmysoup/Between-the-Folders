@@ -2,7 +2,19 @@
 
 [ext_resource type="PackedScene" uid="uid://oopjkoi5rauu" path="res://assets/models/brankas_bodi.glb" id="1_d62qe"]
 [ext_resource type="Script" uid="uid://b3df6ia6kmwax" path="res://scripts/interactables/SafeBox.cs" id="2_jgwy2"]
+[ext_resource type="AudioStream" uid="uid://bmmnraqt7qcg8" path="res://assets/audio/sfx/safe_beep1.ogg" id="3_jy7tr"]
 [ext_resource type="PackedScene" uid="uid://cmunpubq3mdly" path="res://assets/models/brankas_pintu.glb" id="3_l3e8d"]
+[ext_resource type="AudioStream" uid="uid://xq14nmps5h7t" path="res://assets/audio/sfx/safe_beep2.ogg" id="4_v8mxh"]
+[ext_resource type="AudioStream" uid="uid://dehsd2bt3coyq" path="res://assets/audio/sfx/safe_error.ogg" id="5_ayxdh"]
+[ext_resource type="AudioStream" uid="uid://b5kdqmern3q1x" path="res://assets/audio/sfx/safe_correct.ogg" id="6_cs0tf"]
+[ext_resource type="AudioStream" uid="uid://bu7h1svyt3g1g" path="res://assets/audio/sfx/safe_open.ogg" id="7_wesry"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_d62qe"]
+playback_mode = 1
+random_volume_offset_db = 0.5
+streams_count = 2
+stream_0/stream = ExtResource("3_jy7tr")
+stream_1/stream = ExtResource("4_v8mxh")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jy7tr"]
 size = Vector3(0.50079346, 0.53744507, 0.09655762)
@@ -15,6 +27,11 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -
 [node name="PintuSafe" type="StaticBody3D" parent="." unique_id=1588218402]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.25, -0.065, 0.255)
 script = ExtResource("2_jgwy2")
+CorrectCode = "015"
+KeypadBeepSfx = SubResource("AudioStreamRandomizer_d62qe")
+CodeErrorSfx = ExtResource("5_ayxdh")
+CodeCorrectSfx = ExtResource("6_cs0tf")
+SafeOpenSfx = ExtResource("7_wesry")
 
 [node name="brankas_pintu" parent="PintuSafe" unique_id=1388326091 instance=ExtResource("3_l3e8d")]
 

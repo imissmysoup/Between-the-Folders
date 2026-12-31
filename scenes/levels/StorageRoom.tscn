@@ -146,9 +146,9 @@ size = Vector3(0.9, 0.9, 3.5)
 material = ExtResource("3_tikl7")
 
 [node name="Ceiling_Storage" type="CSGBox3D" parent="Geometry" unique_id=294638112]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.625, -0.061462402)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0038452148, 3.625, -0.11929321)
 use_collision = true
-size = Vector3(8, 0.25, 6.877075)
+size = Vector3(8.22644, 0.25, 6.992737)
 material = ExtResource("3_tikl7")
 
 [node name="Interactables" type="Node3D" parent="." unique_id=1713344331]

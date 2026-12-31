@@ -45,6 +45,9 @@
 [ext_resource type="PackedScene" uid="uid://gc2f48rtkuhl" path="res://scenes/interactables/BenchPrefab.tscn" id="38_agi2h"]
 [ext_resource type="PackedScene" uid="uid://c7jl2olxc5h8k" path="res://assets/models/jam_dinding.glb" id="41_j7jm7"]
 [ext_resource type="PackedScene" uid="uid://dvvpofstnwu4y" path="res://assets/models/mug_kopi.glb" id="43_vyjwp"]
+[ext_resource type="PackedScene" uid="uid://be7nyrhxt7t85" path="res://assets/models/tanaman_besar_pot.glb" id="46_530uo"]
+[ext_resource type="PackedScene" uid="uid://bee15v8eqf84u" path="res://assets/models/tanaman_kecil_meja.glb" id="47_gdr2v"]
+[ext_resource type="PackedScene" uid="uid://cdqa6s5ij4w7p" path="res://assets/models/tanaman_sedang_pakis.glb" id="48_gdr2v"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2jies"]
 size = Vector3(10, 7.25, 15)
@@ -126,7 +129,7 @@ shape = SubResource("BoxShape3D_2jies")
 [node name="MainHall 1" type="CSGBox3D" parent="Geometry" unique_id=235481999 groups=["stone"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12219238, -0.125, 0)
 use_collision = true
-size = Vector3(10.25, 0.25, 15)
+size = Vector3(10.5, 0.25, 15.5)
 material = ExtResource("2_qrfhh")
 
 [node name="Balcony" type="CSGBox3D" parent="Geometry" unique_id=851285706 groups=["wood"]]
@@ -461,6 +464,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.875, 10.06608)
 use_collision = true
 size = Vector3(2.5, 0.25, 4.63216)
 material = ExtResource("20_0llku")
+
+[node name="DoorOverhead" type="CSGCylinder3D" parent="Geometry" unique_id=1491784587]
+transform = Transform3D(-4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, 0, 0, 0, 1, -4.9138436, 1.5957129, -2.25)
+radius = 1.133
+height = 0.25
+sides = 10
+material = ExtResource("13_rpquy")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Geometry/DoorOverhead" unique_id=935001322]
+transform = Transform3D(0.9999732, 2.7397076e-07, -4.156675e-13, -4.2277293e-13, 6.849268e-08, -0.99997336, -1.7484551e-07, 1.5669867, 4.3711385e-08, -0.3965404, 0, 0)
+operation = 2
+calculate_tangents = false
+size = Vector3(-1.937, -1.745, 0.48)
+material = ExtResource("13_rpquy")
 
 [node name="Interactables" type="Node3D" parent="." unique_id=1836726878]
 
@@ -874,6 +891,44 @@ transform = Transform3D(0.57291543, 0, -0.8196145, 0, 1, 0, 0.8196145, 0, 0.5729
 
 [node name="RoundTablePrefab5" parent="Props/RoundTables" unique_id=85523939 instance=ExtResource("24_1gs4j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.593087, 3.7500002, -0.9678086)
+
+[node name="Plants" type="Node3D" parent="Props" unique_id=1713057086]
+
+[node name="tanaman_besar_pot1" parent="Props/Plants" unique_id=781501948 instance=ExtResource("46_530uo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 3.75, -7.2)
+
+[node name="tanaman_besar_pot2" parent="Props/Plants" unique_id=255408109 instance=ExtResource("46_530uo")]
+transform = Transform3D(0.6800301, 0, -0.73318416, 0, 1, 0, 0.73318416, 0, 0.6800301, 4.2, 3.75, -7.2)
+
+[node name="tanaman_besar_pot3" parent="Props/Plants" unique_id=1128810558 instance=ExtResource("46_530uo")]
+transform = Transform3D(-0.9983268, 0, -0.057824373, 0, 1, 0, 0.057824373, 0, -0.9983268, -4.2, 3.75, 7.2)
+
+[node name="tanaman_besar_pot4" parent="Props/Plants" unique_id=1236462254 instance=ExtResource("46_530uo")]
+transform = Transform3D(-0.76445526, 0, -0.64467674, 0, 1, 0, 0.64467674, 0, -0.76445526, 4.2, 3.75, 7.2)
+
+[node name="tanaman_kecil_meja" parent="Props/Plants" unique_id=737530327 instance=ExtResource("47_gdr2v")]
+transform = Transform3D(0.58509386, -0.6365756, -0.502431, 0.7817799, 0.2780325, 0.5581382, -0.21560498, -0.7193536, 0.660337, -1.1283803, 4.5429063, 4.7337074)
+
+[node name="tanaman_kecil_meja2" parent="Props/Plants" unique_id=69159062 instance=ExtResource("47_gdr2v")]
+transform = Transform3D(0.7453119, 0, 0.666716, 0, 1, 0, -0.666716, 0, 0.7453119, -3.280434, 1.0750004, -7.143335)
+
+[node name="tanaman_kecil_meja3" parent="Props/Plants" unique_id=1712461815 instance=ExtResource("47_gdr2v")]
+transform = Transform3D(0.4104228, 0, 0.91189533, 0, 1, 0, -0.91189533, 0, 0.4104228, -4.8693542, 0.78000003, -4.7055016)
+
+[node name="tanaman_sedang_pakis2" parent="Props/Plants" unique_id=585962324 instance=ExtResource("48_gdr2v")]
+transform = Transform3D(0.6116048, 0, 0.79116344, 0, 1, 0, -0.79116344, 0, 0.6116048, 4.298782, 0.77999985, 2.3363752)
+
+[node name="tanaman_besar_pot" parent="Props/Plants" unique_id=1267591196 instance=ExtResource("46_530uo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6610756, 1.1920929e-07, 6.6086097)
+
+[node name="tanaman_besar_pot5" parent="Props/Plants" unique_id=2123238851 instance=ExtResource("46_530uo")]
+transform = Transform3D(0.99270415, 0.041435268, -0.113232724, 0.052629504, 0.69601756, 0.71609336, 0.108483486, -0.71682817, 0.6887588, -1.7033778, 0.065466285, 5.8322496)
+
+[node name="tanaman_besar_pot6" parent="Props/Plants" unique_id=175477354 instance=ExtResource("46_530uo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.685998, 1.1920929e-07, -0.82166827)
+
+[node name="tanaman_besar_pot7" parent="Props/Plants" unique_id=323599820 instance=ExtResource("46_530uo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.210919, 0, 7.202689)
 
 [node name="Lights" type="Node3D" parent="." unique_id=908918650]
 

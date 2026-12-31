@@ -176,10 +176,11 @@ public partial class GameManager : Node
 		IsLocationRevealed = false;
 		IsWakeUpDone = false;
 		IsNoteOpen = false;
+		IsPhotoPuzzleUnlocked = false;
 		_pendingLocationReveal = false;
 		CurrentRoomName = "Storage Room";
 	}
-	
+
 	public void ShowFeedback(string message)
 	{
 		if (!string.IsNullOrEmpty(message))

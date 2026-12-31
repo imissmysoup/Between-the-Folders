@@ -3,15 +3,17 @@
 [ext_resource type="Script" uid="uid://u5ixysmr753w" path="res://scripts/interactables/LockedDoor.cs" id="1_qa5nk"]
 [ext_resource type="PackedScene" uid="uid://bgn8scl3ie6bl" path="res://assets/models/pintu_lemari_atas_kayu_kanan.glb" id="2_nwjep"]
 [ext_resource type="AudioStream" uid="uid://cvnv7b2faoysn" path="res://assets/audio/sfx/door_open.ogg" id="3_dbbvv"]
+[ext_resource type="AudioStream" uid="uid://ck16ghihkgjje" path="res://assets/audio/sfx/door_locked.ogg" id="3_nwjep"]
 [ext_resource type="AudioStream" uid="uid://opvbfp84byda" path="res://assets/audio/sfx/door_close.ogg" id="4_40nce"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1j2ml"]
 size = Vector3(0.42, 1.38, 0.04)
 
-[node name="PintuAtasKananUnit" type="StaticBody3D" unique_id=984675200 node_paths=PackedStringArray("OpenAudio", "CloseAudio")]
+[node name="PintuAtasKananUnit" type="StaticBody3D" unique_id=984675200 node_paths=PackedStringArray("LockedAudio", "OpenAudio", "CloseAudio")]
 script = ExtResource("1_qa5nk")
 RequiredKeyId = ""
 SwingDuration = 0.35
+LockedAudio = NodePath("LockedAudio")
 OpenAudio = NodePath("OpenAudio")
 CloseAudio = NodePath("CloseAudio")
 
@@ -20,6 +22,11 @@ CloseAudio = NodePath("CloseAudio")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=942505208]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21, 0.69, 0)
 shape = SubResource("BoxShape3D_1j2ml")
+
+[node name="LockedAudio" type="AudioStreamPlayer3D" parent="." unique_id=2059609986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0.195)
+stream = ExtResource("3_nwjep")
+pitch_scale = 1.15
 
 [node name="OpenAudio" type="AudioStreamPlayer3D" parent="." unique_id=1180529254]
 stream = ExtResource("3_dbbvv")

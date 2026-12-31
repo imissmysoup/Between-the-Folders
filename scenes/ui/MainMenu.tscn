@@ -1,50 +1,253 @@
 [gd_scene format=3 uid="uid://cmae6xwgrrvlu"]
 
 [ext_resource type="Script" uid="uid://uhvc83gfwdn0" path="res://scripts/ui/MainMenu.cs" id="1_vjtqc"]
+[ext_resource type="AudioStream" uid="uid://c6p4kt4vl1er5" path="res://assets/audio/sfx/ui_click.ogg" id="2_bhu4a"]
+[ext_resource type="PackedScene" uid="uid://cqvkpu435h6os" path="res://scenes/levels/StorageRoom.tscn" id="2_iwbf0"]
+[ext_resource type="AudioStream" uid="uid://v4w13ewqw12o" path="res://assets/audio/ambience/ambience.ogg" id="3_2ysvc"]
+[ext_resource type="FontFile" uid="uid://casd8mrfq3sm1" path="res://assets/ui/georgiab.ttf" id="4_2ysvc"]
+[ext_resource type="FontFile" uid="uid://biyxyp6kwt6nb" path="res://assets/ui/georgia.ttf" id="5_xpiny"]
+[ext_resource type="FontFile" uid="uid://cw7pdc4jep4fg" path="res://assets/ui/georgiaz.ttf" id="7_7mi0g"]
+[ext_resource type="FontFile" uid="uid://qewbjbhsp1q7" path="res://assets/ui/georgiai.ttf" id="8_nqjyj"]
 
-[node name="MainMenu" type="Control" unique_id=1781850241 node_paths=PackedStringArray("StartButton", "QuitButton")]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[sub_resource type="Environment" id="Environment_xpiny"]
+background_mode = 1
+background_color = Color(0.05490196, 0.09019608, 0.14901961, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.17254902, 0.2, 0.2509804, 1)
+ambient_light_energy = 0.25
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.105882354, 0.16862746, 0.26666668, 1)
+fog_density = 1.0
+fog_height_density = 0.06
+fog_depth_curve = 1.2
+fog_depth_begin = 8.5
+fog_depth_end = 30.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bhu4a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nqjyj"]
+bg_color = Color(0.0627451, 0.07450981, 0.09803922, 0.92156863)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.47843137, 0.41568628, 0.30588236, 1)
+corner_detail = 6
+
+[node name="MainMenu" type="Node3D" unique_id=1615258484 node_paths=PackedStringArray("StartButton", "AboutButton", "QuitButton", "AboutPanel", "CloseAboutButton", "AboutBody", "MenuCamera")]
 script = ExtResource("1_vjtqc")
-StartButton = NodePath("VBoxContainer/StartButton")
-QuitButton = NodePath("VBoxContainer/QuitButton")
+StartButton = NodePath("UI/VBoxContainer/StartButton")
+AboutButton = NodePath("UI/VBoxContainer/AboutButton")
+QuitButton = NodePath("UI/VBoxContainer/QuitButton")
+AboutPanel = NodePath("UI/AboutPanel")
+CloseAboutButton = NodePath("UI/AboutPanel/Card/MarginContainer/VBoxContainer/CloseAboutButton")
+AboutBody = NodePath("UI/AboutPanel/Card/MarginContainer/VBoxContainer/AboutBody")
+MenuCamera = NodePath("Camera3D")
+UiClickSfx = ExtResource("2_bhu4a")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=2042119016]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.07058824, 0.07450981, 0.08627451, 1)
+[node name="StorageRoom" parent="." unique_id=7905571 instance=ExtResource("2_iwbf0")]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1020688235]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -23.5
-offset_right = 20.0
-offset_bottom = 23.5
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1656744029]
+transform = Transform3D(-0.7163009, -0.030437116, -0.6971274, 0, 0.99904823, -0.04361921, 0.6977915, -0.031244481, -0.71561915, 1.2265513, 0.80162513, -0.8760984)
+fov = 45.0
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=1199414380]
-layout_mode = 2
-theme_override_font_sizes/font_size = 42
+[node name="MoonLight" type="DirectionalLight3D" parent="." unique_id=1428843926]
+transform = Transform3D(-0.80901706, -0.2938926, 0.5090369, 0, 0.8660254, 0.5, -0.5877852, 0.40450853, -0.7006293, -2.9133444, 9.36202, 15.369291)
+light_color = Color(0.50980395, 0.6784314, 0.8509804, 1)
+light_energy = 0.9
+light_angular_distance = 0.1
+light_specular = 2.758
+shadow_enabled = true
+directional_shadow_max_distance = 30.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=561674797]
+environment = SubResource("Environment_xpiny")
+
+[node name="AmbiencePlayer" type="AudioStreamPlayer" parent="." unique_id=1777954811]
+stream = ExtResource("3_2ysvc")
+volume_db = -22.0
+autoplay = true
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1368934416]
+
+[node name="TitleLabel" type="Label" parent="UI" unique_id=1307553178]
+offset_left = 72.0
+offset_top = 76.0
+offset_right = 555.0
+offset_bottom = 130.0
+theme_override_fonts/font = ExtResource("4_2ysvc")
+theme_override_font_sizes/font_size = 46
 text = "Between the Folders"
 
-[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=166298821]
-layout_mode = 2
-text = "Start"
+[node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=2013022031]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -67.5
+offset_right = 152.0
+offset_bottom = 67.5
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(72, 0)
 
-[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=758245637]
+[node name="StartButton" type="Button" parent="UI/VBoxContainer" unique_id=1752918823]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.85490197, 0.8352941, 0.7921569, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.81960785, 0.69803923, 0.47843137, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5_xpiny")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bhu4a")
+text = "Start"
+flat = true
+alignment = 0
+
+[node name="AboutButton" type="Button" parent="UI/VBoxContainer" unique_id=153544066]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85490197, 0.8352941, 0.7921569, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.81960785, 0.69803923, 0.47843137, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5_xpiny")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bhu4a")
+text = "About"
+flat = true
+alignment = 0
+
+[node name="QuitButton" type="Button" parent="UI/VBoxContainer" unique_id=2107279429]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85490197, 0.8352941, 0.7921569, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.81960785, 0.69803923, 0.47843137, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5_xpiny")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bhu4a")
 text = "Quit"
+flat = true
+alignment = 0
+
+[node name="AboutPanel" type="ColorRect" parent="UI" unique_id=877794480]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.023529412, 0.03529412, 0.05882353, 0.7254902)
+
+[node name="Card" type="PanelContainer" parent="UI/AboutPanel" unique_id=55205412]
+custom_minimum_size = Vector2(620, 460)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-72, 0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_nqjyj")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/AboutPanel/Card" unique_id=42490180]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/AboutPanel/Card/MarginContainer" unique_id=38020861]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="AboutTitle" type="Label" parent="UI/AboutPanel/Card/MarginContainer/VBoxContainer" unique_id=384290470]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95686275, 0.9372549, 0.9019608, 1)
+theme_override_fonts/font = ExtResource("5_xpiny")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bhu4a")
+text = "About"
+
+[node name="AboutBody" type="RichTextLabel" parent="UI/AboutPanel/Card/MarginContainer/VBoxContainer" unique_id=1007232136]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.8392157, 0.81960785, 0.78039217, 1)
+theme_override_fonts/normal_font = ExtResource("5_xpiny")
+theme_override_fonts/bold_font = ExtResource("4_2ysvc")
+theme_override_fonts/bold_italics_font = ExtResource("7_7mi0g")
+theme_override_fonts/italics_font = ExtResource("8_nqjyj")
+theme_override_font_sizes/bold_font_size = 17
+theme_override_font_sizes/bold_italics_font_size = 17
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bhu4a")
+bbcode_enabled = true
+text = "[color=#D1B27A][b]ABOUT THE PROJECT[/b][/color]
+[b]Between the Folders[/b] is a 3D first-person mystery adventure game created as a final project for the [b]Computer Graphics Practicum[/b] ([i]Praktikum Komputer Grafik — Proyek Permainan 3D[/i]), Semester 3.
+
+You wake up trapped inside a dimly lit archive building during a rainy night. Explore four interconnected rooms, uncover clues left behind, solve puzzles, and find the keys to unlock the main door.
+
+[color=#D1B27A][b]CREATOR[/b][/color]
+Name : Ahmad Aisy Fathryan Siswandar
+NIM  : 251511033
+Class: 2B - D3 (Individual Project)
+GitHub: github.com/imissmysoup/Between-the-Folders
+Built with: Godot Engine 4.7.2 (.NET / C#) & Blender 4.3
+
+[color=#D1B27A][b]CONTROLS[/b][/color]
+WASD — Move  |  Shift — Sprint  |  Ctrl — Walk Slowly
+C — Crouch  |  Right Click — Focus Zoom
+E — Interact  |  F — Toggle Flashlight
+Tab — Inventory & Notes  |  Esc — Pause / Close
+
+[color=#D1B27A][b]3D ASSETS[/b][/color]
+All 3D furniture, doors, windows, lighting props, plants, and architectural assets were modeled procedurally by the creator using Blender 4.3 Python scripts.
+
+[color=#D1B27A][b]EXTERNAL ASSETS & CREDITS[/b][/color]
+
+[b]PBR Textures (ambientCG.com — CC0 1.0)[/b]
+• Bricks060, Bricks076A, PaintedBricks004
+• Fabric026, Grass002, Paper003
+• Marble012, Terrazzo019M, Tiles141, Wallpaper001A
+• Wood027, WoodFloor007, WoodFloor008, WoodSiding007
+
+[b]Sound Effects & Ambience[/b]
+• Kenney.nl (CC0 1.0): Impact Sounds, Interface Sounds, RPG Audio, UI Audio
+• Freesound.org:
+  - thepodcastdoctor — Horror Ambience 01 (#487543)
+  - svampen — Rain Heavy Loopable (#334149)
+  - xavimuse — Try of Opening a Door (#232847)
+  - pnmcarrierailfan — Door Squeak Open and Close Mix 2 (#684536)
+  - designerschoice (Nicholas Judy / TDC) — Kitchen Drawer Slide (#806887)
+  - dwoboyle — Folding Metal Chair / Vent Impact (#146983)
+  - fastson — Safe Code Open 01 (#399120)
+
+[b]Gallery & Office Paintings[/b]
+• Mona Lisa — Leonardo da Vinci (1503, Wikimedia Commons, Public Domain)
+• Girl with a Pearl Earring — Johannes Vermeer (1665, Wikimedia Commons, Public Domain)
+• Wanderer above the Sea of Fog — Caspar David Friedrich (1818, Wikimedia Commons, Public Domain)
+• The Starry Night — Vincent van Gogh (1889, Wikimedia Commons, Public Domain)
+• The Scream — Edvard Munch (1893, Wikimedia Commons, Public Domain)
+• The Persistence of Memory — Salvador Dalí (1931, via Singulart)
+
+[b]UI Icons & Fonts[/b]
+• Flashlight Icons — sokellicon (via Canva)
+• Fonts — Georgia (UI & HUD), Lucida Handwriting (In-Game Notes)"
+
+[node name="CloseAboutButton" type="Button" parent="UI/AboutPanel/Card/MarginContainer/VBoxContainer" unique_id=767401772]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95686275, 0.9372549, 0.9019608, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_xpiny")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bhu4a")
+text = "Close"
+flat = true
+alignment = 0

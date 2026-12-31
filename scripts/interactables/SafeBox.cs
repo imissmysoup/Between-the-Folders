@@ -6,6 +6,12 @@ public partial class SafeBox : Interactable
 	[Export] public Node3D DoorPivot { get; set; }    // Opsional: engsel pintu brankas
 	[Export] public Node3D RewardInside { get; set; } // Opsional: Kunci ke-4 di dalam brankas
 
+	[ExportGroup("Audio (Update v3.0)")]
+	[Export] public AudioStream KeypadBeepSfx { get; set; }
+	[Export] public AudioStream CodeErrorSfx { get; set; }
+	[Export] public AudioStream CodeCorrectSfx { get; set; } // safe_correct.ogg (beep benar)
+	[Export] public AudioStream SafeOpenSfx { get; set; }    // safe_open.ogg (selot/pintu besi terbuka)
+	
 	private bool _isUnlocked = false;
 	private bool _isKeypadOpen = false;
 	private string _currentInput = "";
@@ -97,12 +103,18 @@ public partial class SafeBox : Interactable
 
 		_currentInput += digit;
 		UpdateDisplay(Colors.White);
+
+		if (KeypadBeepSfx != null)
+			GameManager.Instance?.PlayOneShotSfx(KeypadBeepSfx, -8f, 0.98f, 1.04f);
 	}
 
 	private void ClearInput()
 	{
 		_currentInput = "";
 		UpdateDisplay(Colors.White);
+
+		if (KeypadBeepSfx != null)
+			GameManager.Instance?.PlayOneShotSfx(KeypadBeepSfx, -8f, 0.92f, 0.96f);
 	}
 
 	private async void SubmitCode()
@@ -112,6 +124,10 @@ public partial class SafeBox : Interactable
 			_isUnlocked = true;
 			_displayLabel.Text = "OPENED";
 			_displayLabel.Modulate = Colors.LightGreen;
+
+			// 1. Bunyi beep benar langsung saat kode diterima
+			if (CodeCorrectSfx != null)
+				GameManager.Instance?.PlayOneShotSfx(CodeCorrectSfx, -4f, 0.99f, 1.01f);
 
 			await ToSignal(GetTree().CreateTimer(0.35f), SceneTreeTimer.SignalName.Timeout);
 			CloseKeypad();
@@ -123,6 +139,9 @@ public partial class SafeBox : Interactable
 			_displayLabel.Modulate = Colors.IndianRed;
 			_currentInput = "";
 
+			if (CodeErrorSfx != null)
+				GameManager.Instance?.PlayOneShotSfx(CodeErrorSfx, -4f, 0.98f, 1.02f);
+
 			await ToSignal(GetTree().CreateTimer(0.5f), SceneTreeTimer.SignalName.Timeout);
 			if (_isKeypadOpen && !_isUnlocked)
 				UpdateDisplay(Colors.White);
@@ -131,7 +150,10 @@ public partial class SafeBox : Interactable
 
 	private void UnlockSafeVisual()
 	{
-		// Matikan collider brankas luar agar kunci di dalamnya bisa dibidik
+		// 2. Bunyi pintu brankas terbuka tepat saat pintu mulai berayun
+		if (SafeOpenSfx != null)
+			GameManager.Instance?.PlayOneShotSfx(SafeOpenSfx, -2f, 0.98f, 1.02f);
+
 		CollisionLayer = 0;
 
 		if (RewardInside is CollisionObject3D col)

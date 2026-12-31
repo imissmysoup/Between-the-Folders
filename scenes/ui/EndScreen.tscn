@@ -1,59 +1,133 @@
 [gd_scene format=3 uid="uid://baqhsrhkoxad7"]
 
 [ext_resource type="Script" uid="uid://ktklq4si3ow7" path="res://scripts/ui/EndScreen.cs" id="1_1ad5n"]
+[ext_resource type="PackedScene" uid="uid://b5hu16hv6em6c" path="res://scenes/levels/MainHall.tscn" id="2_1imq6"]
+[ext_resource type="AudioStream" uid="uid://c6p4kt4vl1er5" path="res://assets/audio/sfx/ui_click.ogg" id="2_54dk8"]
+[ext_resource type="AudioStream" uid="uid://v4w13ewqw12o" path="res://assets/audio/ambience/ambience.ogg" id="3_d7okc"]
+[ext_resource type="FontFile" uid="uid://casd8mrfq3sm1" path="res://assets/ui/georgiab.ttf" id="4_d7okc"]
+[ext_resource type="FontFile" uid="uid://biyxyp6kwt6nb" path="res://assets/ui/georgia.ttf" id="5_gs7ky"]
 
-[node name="EndScreen" type="Control" unique_id=705495006 node_paths=PackedStringArray("PlayAgainButton", "MainMenuButton")]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[sub_resource type="Environment" id="Environment_gs7ky"]
+background_mode = 1
+background_color = Color(0.05490196, 0.09019608, 0.14901961, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.17254902, 0.2, 0.2509804, 1)
+ambient_light_energy = 0.25
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.105882354, 0.16862746, 0.26666668, 1)
+fog_density = 1.0
+fog_height_density = 0.06
+fog_depth_curve = 1.2
+fog_depth_begin = 8.5
+fog_depth_end = 30.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_54dk8"]
+
+[node name="EndScreen" type="Node3D" unique_id=1926855411 node_paths=PackedStringArray("PlayAgainButton", "MainMenuButton", "QuitButton", "EndCamera")]
 script = ExtResource("1_1ad5n")
-PlayAgainButton = NodePath("VBoxContainer/PlayAgainButton")
-MainMenuButton = NodePath("VBoxContainer/MainMenuButton")
+PlayAgainButton = NodePath("UI/VBoxContainer/PlayAgainButton")
+MainMenuButton = NodePath("UI/VBoxContainer/MainMenuButton")
+QuitButton = NodePath("UI/VBoxContainer/QuitButton")
+EndCamera = NodePath("Camera3D")
+UiClickSfx = ExtResource("2_54dk8")
 metadata/_edit_use_anchors_ = true
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=136632372]
-layout_mode = 1
+[node name="MainHall" parent="." unique_id=856665493 instance=ExtResource("2_1imq6")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1828511368]
+transform = Transform3D(-0.4501099, -0.32364863, 0.83225757, 0, 0.9320074, 0.36243936, -0.8929732, 0.16313754, -0.41950575, 4.4518733, 7.5437026, -5.5569277)
+fov = 45.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=136391363]
+environment = SubResource("Environment_gs7ky")
+
+[node name="AmbiencePlayer" type="AudioStreamPlayer" parent="." unique_id=1520570567]
+stream = ExtResource("3_d7okc")
+volume_db = -22.0
+autoplay = true
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1379425597]
+
+[node name="ColorRect" type="ColorRect" parent="UI" unique_id=33702606]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.050543427, 0.050543427, 0.05054342, 1)
-metadata/_edit_use_anchors_ = true
+color = Color(0.24313726, 0.24313726, 0.24313726, 0.39215687)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1453193930]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
+[node name="TitleLabel" type="Label" parent="UI" unique_id=1935931842]
+offset_left = 72.0
+offset_top = 76.0
+offset_right = 555.0
+offset_bottom = 130.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_d7okc")
+theme_override_font_sizes/font_size = 46
+text = "You Escaped!"
+
+[node name="DescLabel" type="Label" parent="UI/TitleLabel" unique_id=996543838]
+layout_mode = 0
+offset_top = 72.0
+offset_right = 621.0
+offset_bottom = 126.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5_gs7ky")
+theme_override_font_sizes/font_size = 22
+text = "What a weird building... good thing you actually escaped!"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=1025120103]
+anchors_preset = 4
 anchor_top = 0.5
-anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
+offset_top = -65.5
+offset_right = 152.0
+offset_bottom = 65.5
 grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(72, 0)
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=2090029264]
+[node name="PlayAgainButton" type="Button" parent="UI/VBoxContainer" unique_id=1724502396]
 layout_mode = 2
-theme_override_font_sizes/font_size = 38
-text = "You have Escaped!"
-horizontal_alignment = 1
-
-[node name="Label2" type="Label" parent="VBoxContainer" unique_id=1279688795]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "You unlocked the main door and escaped the archive."
-horizontal_alignment = 1
-
-[node name="PlayAgainButton" type="Button" parent="VBoxContainer" unique_id=870242337]
-layout_mode = 2
+theme_override_colors/font_color = Color(0.85490197, 0.8352941, 0.7921569, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.81960785, 0.69803923, 0.47843137, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5_gs7ky")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/focus = SubResource("StyleBoxEmpty_54dk8")
 text = "Play Again"
+flat = true
+alignment = 0
 
-[node name="MainMenuButton" type="Button" parent="VBoxContainer" unique_id=33998853]
+[node name="MainMenuButton" type="Button" parent="UI/VBoxContainer" unique_id=879057167]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.85490197, 0.8352941, 0.7921569, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.81960785, 0.69803923, 0.47843137, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5_gs7ky")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/focus = SubResource("StyleBoxEmpty_54dk8")
 text = "Main Menu"
+flat = true
+alignment = 0
+
+[node name="QuitButton" type="Button" parent="UI/VBoxContainer" unique_id=2042407706]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85490197, 0.8352941, 0.7921569, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.81960785, 0.69803923, 0.47843137, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5_gs7ky")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/focus = SubResource("StyleBoxEmpty_54dk8")
+text = "Quit"
+flat = true
+alignment = 0

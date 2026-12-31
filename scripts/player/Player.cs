@@ -442,9 +442,13 @@ public partial class Player : CharacterBody3D
 			AudioStream chosen = GetSurfaceFootstep();
 			if (chosen == null) return;
 
+			bool isCarpet = chosen == CarpetFootstep;
+			FootstepAudio.Bus = isCarpet ? "CarpetFootstep" : "Master";
 			FootstepAudio.Stream = chosen;
-			FootstepAudio.VolumeDb = volumeDb;
-			FootstepAudio.PitchScale = (float)GD.RandRange(0.92, 1.08);
+			FootstepAudio.VolumeDb = isCarpet ? volumeDb - 8f : volumeDb;
+			FootstepAudio.PitchScale = isCarpet
+				? (float)GD.RandRange(0.68, 0.80)
+				: (float)GD.RandRange(0.92, 1.08);
 			FootstepAudio.Play();
 		}
 	}
